@@ -1,28 +1,119 @@
 {
   "repo": "https://github.com/univrs/vudo",
-  "commit": "b7bfdd1c9fed4006cbea82a6f5ee4ca9f07daa4a",
-  "commit_date": "2026-12-05T13:24:40-06:00",
-  "catalog": false,
+  "commit": "9af15675c3409b80df67e9b5cc77276a10272998",
+  "commit_date": "2026-12-05T16:21:38-06:00",
+  "catalog": true,
   "demos": [
     {
       "id": "abi-conformance",
-      "meta": null,
+      "meta": {
+        "id": "abi-conformance",
+        "title": "vudo_world_v1 ABI conformance",
+        "summary": "The browser vudo_world_v1 host passes every shared ABI fixture and the ported native-only checks (browser half of §21.4 item 9).",
+        "spirit": null,
+        "phase": "P3",
+        "rfc": [
+          "§21.4",
+          "§10",
+          "§11",
+          "§14.2"
+        ],
+        "entry": "index.html",
+        "runner": "run.mjs",
+        "order": 20,
+        "tags": [
+          "abi",
+          "conformance",
+          "host"
+        ]
+      },
       "lede": "The browser host (_shared/vudo-host.js) running the shared §21.4 fixtures (worlds/conformance/abi/fixtures.json, unmodified) and the ported native-only checks, against the same WAT guests the native reference host uses. RFC 0.2.2 §21.4, browser half of item 9.",
-      "thumb": null,
+      "thumb": "thumb.webp",
       "runner": true
     },
     {
       "id": "cube",
-      "meta": null,
+      "meta": {
+        "id": "cube",
+        "title": "Cube Spirit",
+        "summary": "The DOL cube Spirit ticks at 60 Hz and renders through WebGPU or WebGL2 behind host_gpu_*; denied rendering and headless replay reach the same state hash and the univrs-dol golden.",
+        "spirit": "cube",
+        "phase": "P4",
+        "rfc": [
+          "§3.5",
+          "§11.2",
+          "§12.1",
+          "§14"
+        ],
+        "entry": "index.html",
+        "runner": "run.mjs",
+        "order": 30,
+        "tags": [
+          "presentation",
+          "webgpu",
+          "webgl2",
+          "replay",
+          "input"
+        ]
+      },
       "lede": "A Spirit ticking at a fixed 60 Hz and presenting through host_gpu_*: real WebGPU or WebGL2 behind the browser vudo_world_v1 host. Deny rendering and the world keeps ticking; replay the recorded input headlessly and the state hash matches. RFC 0003 §3.5, §11.2, §12.1, §14 (P4).",
-      "thumb": null,
+      "thumb": "thumb.webp",
+      "runner": true
+    },
+    {
+      "id": "godseye",
+      "meta": {
+        "id": "godseye",
+        "title": "God's Eye",
+        "summary": "A seeded star system from a 1 m avatar to 10^10 m in i64 sectors: instanced rendering, sector grid, orbit trails, inspector and deterministic time travel, all read from the guest's own exports.",
+        "spirit": "orrery",
+        "phase": "P5",
+        "rfc": [
+          "§4.3",
+          "§5.2",
+          "§12.2",
+          "§12.3",
+          "§12.4",
+          "§21"
+        ],
+        "entry": "index.html",
+        "runner": "run.mjs",
+        "order": 40,
+        "tags": [
+          "spatial",
+          "time-travel",
+          "inspector"
+        ]
+      },
+      "lede": "One seeded star system, from a 1 m avatar to 1010 m, in i64 sectors of 1024 m. Every number on this page is read from the guest's own exports: state_hash_ptr, inspect, snapshot, set_replay. RFC 0003 §3.5 · §8 · §11.2 · §12 · §14 (P5).",
+      "thumb": "thumb.webp",
       "runner": true
     },
     {
       "id": "world-kernel",
-      "meta": null,
+      "meta": {
+        "id": "world-kernel",
+        "title": "World kernel on WASM",
+        "summary": "The Track A kernel compiled to wasm32-unknown-unknown ticks, snapshots and restores the Appendix A world in the browser and reproduces every native golden hash.",
+        "spirit": null,
+        "phase": "P1",
+        "rfc": [
+          "§21.1",
+          "§21.5",
+          "Appendix A"
+        ],
+        "entry": "index.html",
+        "runner": "run.mjs",
+        "order": 10,
+        "tags": [
+          "kernel",
+          "determinism",
+          "snapshot",
+          "golden"
+        ]
+      },
       "lede": "The Appendix A empty world, running in this browser: the Track A Rust kernel (univrs-dol/worlds/kernel) compiled to wasm32-unknown-unknown. Every hash below is computed here, by that code. RFC 0.2.2 §21.1, §21.5, Appendix A.",
-      "thumb": null,
+      "thumb": "thumb.webp",
       "runner": true
     }
   ]
