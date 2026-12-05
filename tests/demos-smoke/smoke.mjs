@@ -3,6 +3,7 @@
 // Loads the SPA routes, /demos and every synced /demos/<id>/ page in headless
 // Chromium. Fails on page errors, console errors, failed requests and HTTP
 // errors. Google Fonts and shine.univrs.io may be absent (offline runs).
+// SMOKE_BASE_URL=<url> checks a deployed site instead of vite preview.
 // SMOKE_SHOTS=<dir> writes a full-page screenshot per route; SMOKE_SCHEME=light
 // switches the preferred colour scheme (default dark, the site's default soul).
 import { createRequire } from 'node:module';
@@ -24,8 +25,11 @@ const optional = (url) => OPTIONAL_HOSTS.some((h) => url.includes(`//${h}/`));
 const index = JSON.parse(readFileSync(join(root, 'public/demos/_index.json'), 'utf8'));
 const demoIds = index.demos.map((d) => d.id);
 
-const server = await preview({ root, logLevel: 'error', preview: { port: 0, host: '127.0.0.1' } });
-const base = server.resolvedUrls.local[0];
+// SMOKE_BASE_URL checks a deployed site (e.g. a Pages preview) instead.
+const server = process.env.SMOKE_BASE_URL
+  ? null
+  : await preview({ root, logLevel: 'error', preview: { port: 0, host: '127.0.0.1' } });
+const base = process.env.SMOKE_BASE_URL ?? server.resolvedUrls.local[0];
 const browser = await chromium.launch();
 let failures = 0;
 const fail = (msg) => { failures++; console.log(`FAIL ${msg}`); };
@@ -109,7 +113,7 @@ try {
   }
 } finally {
   await browser.close();
-  await new Promise((r) => server.httpServer.close(r));
+  if (server) await new Promise((r) => server.httpServer.close(r));
 }
 
 if (failures) {
