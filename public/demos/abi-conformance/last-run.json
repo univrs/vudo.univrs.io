@@ -1,0 +1,53 @@
+{
+  "runner": "demos/abi-conformance/run.mjs",
+  "host": "demos/_shared/vudo-host.js",
+  "node": "v22.22.0",
+  "fixtures_passed": 83,
+  "fixtures_total": 83,
+  "checks_passed": 159,
+  "checks_total": 159,
+  "drift_ok": true,
+  "ok": true,
+  "items": {
+    "1": {
+      "pass": 21,
+      "total": 21
+    },
+    "2": {
+      "pass": 24,
+      "total": 24
+    },
+    "3": {
+      "pass": 17,
+      "total": 17
+    },
+    "4": {
+      "pass": 17,
+      "total": 17
+    },
+    "5": {
+      "pass": 9,
+      "total": 9
+    },
+    "6": {
+      "pass": 12,
+      "total": 12
+    },
+    "7": {
+      "pass": 18,
+      "total": 18
+    },
+    "8": {
+      "pass": 11,
+      "total": 11
+    },
+    "9": {
+      "pass": 19,
+      "total": 19
+    },
+    "10": {
+      "pass": 11,
+      "total": 11
+    }
+  }
+}
