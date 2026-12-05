@@ -39,7 +39,7 @@ export function Navigation() {
             Learn
           </Link>
           <Link
-            to="/demos/game-of-life"
+            to="/demos"
             className={`px-3 py-1.5 text-sm font-medium rounded transition-colors ${
               isDemos
                 ? 'text-[var(--glow-green)] bg-[var(--glow-green)]/10'
