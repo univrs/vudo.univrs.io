@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { MyceliumBackground } from "../components/MyceliumBackground";
 import { VevePattern } from "../components/VevePattern";
 import { Hero } from "../components/Hero";
@@ -32,6 +33,42 @@ function VeveDivider() {
             />
             <div className="h-px flex-1 max-w-[100px] md:max-w-xs bg-gradient-to-l from-transparent to-[#f4d77c]/30" />
         </div>
+    );
+}
+
+function DemosSection() {
+    return (
+        <section className="relative py-12 md:py-20 px-4 md:px-6">
+            <motion.div
+                className="max-w-4xl mx-auto"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+            >
+                <Link
+                    to="/demos"
+                    className="group block p-8 md:p-12 bg-[var(--bg-surface)]/90 border border-[var(--border-color)] rounded-sm hover:border-[#e8c25a]/50 hover:shadow-[0_0_30px_rgba(232,194,90,0.1)] transition-all duration-300"
+                >
+                    <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+                        <VevePattern type="spirit" size={72} className="shrink-0 mx-auto md:mx-0" />
+                        <div className="flex-1 text-center md:text-left">
+                            <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[#b9a06c]/80 mb-3">
+                                Demos · Primitive Spirits
+                            </h2>
+                            <p className="text-xl md:text-2xl text-[var(--text-primary)] font-light mb-2">
+                                Live worlds, running in your browser.
+                            </p>
+                            <p className="text-sm md:text-base text-[var(--text-muted)]">
+                                The seed of the Imaginarium stdlib, each verified by deterministic conformance tests.
+                            </p>
+                        </div>
+                        <span className="text-center text-sm tracking-wider uppercase text-[#e8c25a] group-hover:translate-x-1 transition-transform">
+                            Explore -&gt;
+                        </span>
+                    </div>
+                </Link>
+            </motion.div>
+        </section>
     );
 }
 
@@ -300,6 +337,7 @@ export function Landing() {
 
             <main className="relative z-10 pt-14">
                 <Hero />
+                <DemosSection />
                 <VeveDivider />
                 <PhysarumSection />
                 <VeveDivider />

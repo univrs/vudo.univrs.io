@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { VevePattern } from "./VevePattern";
 
 const containerVariants = {
@@ -102,7 +103,7 @@ export function Hero() {
 
                 <motion.div
                     variants={fadeUpVariants}
-                    className="flex flex-col sm:flex-row items-center justify-center gap-4"
+                    className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-24"
                 >
                     <a
                         href="#imaginarium"
@@ -112,6 +113,13 @@ export function Hero() {
                             Enter the Imaginarium
                         </span>
                     </a>
+
+                    <Link
+                        to="/demos"
+                        className="px-8 py-4 border border-[#f4d77c]/30 rounded-sm text-[#f4d77c] hover:bg-[#f4d77c]/10 hover:border-[#f4d77c]/50 transition-all duration-300 tracking-wider uppercase text-sm"
+                    >
+                        See the Demos
+                    </Link>
 
                     <a
                         href="https://github.com/univrs/dol"
