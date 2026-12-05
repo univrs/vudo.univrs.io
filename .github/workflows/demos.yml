@@ -1,0 +1,76 @@
+name: demos
+
+# Site build + the synced univrs-vudo demos (see DEMOS.md).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  demos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: public/demos/ matches demos.lock.json
+        run: node scripts/sync-demos.mjs --check
+
+      # The runners' vendor-drift half compares vendored fixtures with
+      # univrs-dol. Full history lets vendor-check.mjs fall back to each
+      # lock's source_commit when main has moved on.
+      - name: Check out univrs/dol (vendor drift source)
+        uses: actions/checkout@v4
+        with:
+          repository: univrs/dol
+          ref: main
+          path: _univrs-dol
+          fetch-depth: 0
+
+      - name: Run each synced demo's runner
+        env:
+          UNIVRS_DOL_DIR: ${{ github.workspace }}/_univrs-dol
+        run: |
+          # Runners rewrite last-run.json, so run them on a scratch copy.
+          work="$(mktemp -d)"
+          cp -r public/demos "$work/"
+          status=0
+          for runner in "$work"/demos/*/run.mjs; do
+            id="$(basename "$(dirname "$runner")")"
+            echo "::group::$id"
+            if node "$runner"; then echo "PASS $id"; else echo "::error::runner failed: $id"; status=1; fi
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Install Playwright (Chromium)
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.64.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Smoke test (vite preview + headless Chromium)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          SMOKE_SHOTS: ${{ runner.temp }}/shots
+        run: node tests/demos-smoke/smoke.mjs
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demos-smoke-screenshots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
