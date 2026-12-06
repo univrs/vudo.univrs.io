@@ -11,6 +11,7 @@ This site publishes a pinned copy of them:
 | `/demos/catalog.json` | Upstream catalog (when univrs-vudo ships one) |
 | `/demos/_index.json` | Written by the sync: pin, demo dirs, `demo.json`, page lede, thumbnails |
 | `/demos/game-of-life` | Site-owned React demo (`public/demos/game-of-life/` holds its WASM). The sync never touches it. |
+| `/play`, `/play/<hash>`, `/play/<author>/<name>@<version>` | React player for packages published to a DOLOS node (RFC 0004 D4c): fetched from `https://nexus.univrs.io` (or `?node=<loopback url>`), verified in the browser (`src/lib/play/verify-package.js`), played on `/demos/_shared/`. SPA fallback, like `/demos`. |
 
 Everything in `public/demos/` except `game-of-life/` is generated. Do not edit it by hand: `--check` (run in CI) fails on any difference from `demos.lock.json`.
 

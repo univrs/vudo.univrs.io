@@ -192,6 +192,12 @@ export function Demos() {
               <br />
               Every one is verified by deterministic conformance tests; its badge is the last result of its headless runner.
             </p>
+            <Link
+              to="/play"
+              className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-[#e8c25a]/50 text-[#e8c25a] hover:bg-[#e8c25a]/10 tracking-[0.12em] uppercase text-sm transition-colors"
+            >
+              Play a published Spirit →
+            </Link>
             {pin && (
               <p className="mt-6 font-mono text-xs text-[var(--text-muted)]">
                 synced from{' '}

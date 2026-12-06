@@ -8,6 +8,7 @@ import { CRDT } from './pages/learn/CRDT';
 import { ThermodynamicEconomics } from './pages/learn/ThermodynamicEconomics';
 import { Demos } from './pages/demos/Demos';
 import { GameOfLife } from './pages/demos/game-of-life/GameOfLife';
+import { Play } from './pages/play/Play';
 
 export default function App() {
   return (
@@ -23,6 +24,10 @@ export default function App() {
           <Route path="/learn/thermodynamic-economics" element={<ThermodynamicEconomics />} />
           <Route path="/demos" element={<Demos />} />
           <Route path="/demos/game-of-life" element={<GameOfLife />} />
+          {/* Published Spirits from a DOLOS node, verified in the browser (RFC 0004 D4c) */}
+          <Route path="/play" element={<Play />} />
+          <Route path="/play/:hash" element={<Play />} />
+          <Route path="/play/:author/:spec" element={<Play />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
