@@ -6,11 +6,15 @@
 // SMOKE_BASE_URL=<url> checks a deployed site instead of vite preview.
 // SMOKE_SHOTS=<dir> writes a full-page screenshot per route; SMOKE_SCHEME=light
 // switches the preferred colour scheme (default dark, the site's default soul).
+// /play (RFC 0004 D4c) runs against a local mock node (mock-nexus.mjs) serving
+// Rust-generated signed packages, never against nexus.univrs.io.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { mkdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { preview } from 'vite';
+import { startMockNexus, MISSING_HASH, RATE_LIMITED_HASH } from './mock-nexus.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright'); // resolved via NODE_PATH
@@ -30,12 +34,28 @@ const server = process.env.SMOKE_BASE_URL
   ? null
   : await preview({ root, logLevel: 'error', preview: { port: 0, host: '127.0.0.1' } });
 const base = process.env.SMOKE_BASE_URL ?? server.resolvedUrls.local[0];
+// The /play verifier's unit oracle (Rust-generated fixtures) gates the
+// browser checks: a verifier that accepts tampered packages fails here.
+try {
+  execFileSync(process.execPath, ['--test', join(root, 'tests/play-verify/verify.test.mjs')], { stdio: ['ignore', 'pipe', 'inherit'] });
+  console.log('ok   play verifier unit tests (tests/play-verify)');
+} catch (e) {
+  console.log(e.stdout?.toString() ?? '');
+  console.log('FAIL play verifier unit tests (tests/play-verify)');
+  process.exit(1);
+}
+
 const browser = await chromium.launch();
+const mock = await startMockNexus();
 let failures = 0;
 const fail = (msg) => { failures++; console.log(`FAIL ${msg}`); };
 
-/** Loads `path`, runs `assert(page)`, collects errors. */
-async function visit(path, { settle = 1500, assert } = {}) {
+/**
+ * Loads `path`, runs `assert(page)`, collects errors. `expectHttp` lists
+ * status codes a deliberate error-state check expects (their responses and
+ * the browser's "Failed to load resource" console line are not failures).
+ */
+async function visit(path, { settle = 1500, assert, expectHttp = [] } = {}) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: process.env.SMOKE_SCHEME === 'light' ? 'light' : 'dark' });
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
@@ -44,13 +64,14 @@ async function visit(path, { settle = 1500, assert } = {}) {
     const loc = m.location()?.url ?? '';
     // A blocked optional font/logo logs a console error naming its URL.
     if (optional(loc) || OPTIONAL_HOSTS.some((h) => m.text().includes(h))) return;
+    if (expectHttp.some((c) => m.text().includes(`status of ${c}`))) return;
     errors.push(`console.error: ${m.text()}`);
   });
   page.on('requestfailed', (r) => {
     if (!optional(r.url())) errors.push(`requestfailed: ${r.url()} ${r.failure()?.errorText ?? ''}`);
   });
   page.on('response', (r) => {
-    if (r.status() >= 400 && !optional(r.url())) errors.push(`HTTP ${r.status()}: ${r.url()}`);
+    if (r.status() >= 400 && !optional(r.url()) && !expectHttp.includes(r.status())) errors.push(`HTTP ${r.status()}: ${r.url()}`);
   });
   try {
     const res = await page.goto(new URL(path, base).href, { waitUntil: 'load', timeout: 30000 });
@@ -58,7 +79,7 @@ async function visit(path, { settle = 1500, assert } = {}) {
     await page.waitForTimeout(settle);
     if (assert) await assert(page);
     if (shots) {
-      const name = path === '/' ? 'root' : path.replace(/^\/|\/$/g, '').replace(/\//g, '_');
+      const name = path === '/' ? 'root' : path.split('?')[0].replace(/^\/|\/$/g, '').replace(/\//g, '_').replace(/[^\w.@-]/g, '_').slice(0, 120);
       await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
     }
   } catch (e) {
@@ -89,6 +110,7 @@ try {
         if (!html.includes(`href="/demos/${id}/"`)) throw new Error(`/demos has no card linking /demos/${id}/`);
       }
       if (!html.includes('href="/demos/game-of-life"')) throw new Error('/demos has no Game of Life card');
+      if (!html.includes('href="/play"')) throw new Error('/demos has no "Play a published Spirit" link');
       const badges = await page.$$eval('main a span.uppercase', (s) => s.map((x) => x.textContent?.trim()));
       if (badges.includes('fail')) throw new Error('a demo badge reads fail');
       if (badges.includes('...')) throw new Error('a demo badge never resolved');
@@ -111,8 +133,11 @@ try {
       },
     });
   }
+
+  await playChecks();
 } finally {
   await browser.close();
+  await mock?.close();
   if (server) await new Promise((r) => server.httpServer.close(r));
 }
 
@@ -121,3 +146,69 @@ if (failures) {
   process.exit(1);
 }
 console.log('\nall pages ok');
+
+/** /play against the mock node: verify, play, golden, and the refusal / error states. */
+async function playChecks() {
+  const q = `?node=${encodeURIComponent(mock.url)}`;
+  const golden = readFileSync(join(root, 'public/demos/cube/vendor/script_state_hash.hex'), 'utf8').trim();
+  const badge = (page) => page.getAttribute('[data-testid="play-badge"]', 'data-verified', { timeout: 15000 });
+  const checks = (page) => page.$$eval('[data-check]', (l) => l.map((x) => `${x.getAttribute('data-check')}=${x.getAttribute('data-ok')}`));
+
+  /** A verified world Spirit that plays, ticks and reaches the cube golden. */
+  const plays = (name) => async (page) => {
+    await spa(page);
+    if ((await badge(page)) !== 'true') throw new Error(`badge is not verified: ${await checks(page)}`);
+    const c = await checks(page);
+    if (c.some((x) => x.endsWith('=false'))) throw new Error(`failed checks: ${c}`);
+    const conf = await page.waitForSelector('[data-testid="play-conformance"][data-match]:not([data-match=""])', { timeout: 30000 });
+    const text = await conf.textContent();
+    if ((await conf.getAttribute('data-match')) !== 'true') throw new Error(`conformance mismatch: ${text}`);
+    if (!text.includes(`${golden} @ tick 634`)) throw new Error(`conformance did not reach the golden ${golden} @ 634: ${text}`);
+    const t1 = Number((await page.textContent('[data-testid="play-tick"]')).replace(/\D/g, ''));
+    await page.waitForTimeout(1200);
+    const t2 = Number((await page.textContent('[data-testid="play-tick"]')).replace(/\D/g, ''));
+    if (!(t2 > t1 && t2 > 30)) throw new Error(`not ticking (${t1} -> ${t2})`);
+    const hash = await page.textContent('[data-testid="play-hash"]');
+    if (!/^[0-9a-f]{64}$/.test(hash)) throw new Error(`no live state hash: ${hash}`);
+    if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
+    console.log(`     ${name}: verified (${c.length} checks), tick ${t2}, backend ${await page.textContent('[data-testid="play-backend"]')}, golden ${golden.slice(0, 8)}… @ 634`);
+  };
+  const refused = (why) => async (page) => {
+    await spa(page);
+    const v = await badge(page);
+    if (why === 'unverified' && v !== 'false') throw new Error('a tampered package shows as verified');
+    if (why === 'not-world' && v !== 'true') throw new Error(`the legacy package should verify: ${await checks(page)}`);
+    if (!(await page.$('[data-testid="play-refused"]'))) throw new Error('package was not refused');
+    if (await page.$('canvas[aria-label="Spirit render surface"]')) throw new Error('a refused package got a player');
+    console.log(`     refused (${why}): ${(await checks(page)).filter((x) => x.endsWith('=false')).join(', ')}`);
+  };
+  const errorState = (kind) => async (page) => {
+    await spa(page);
+    await page.waitForSelector(`[data-testid="play-error-${kind}"]`, { timeout: 10000 });
+  };
+
+  await visit(`/play/${mock.world.package_sha256}${q}`, { settle: 500, assert: plays('by hash') });
+  const before = mock.counts.resolve;
+  await visit(`/play/${mock.world.name}${q}`, {
+    settle: 500,
+    assert: async (page) => {
+      await plays('by name')(page);
+      await page.reload({ waitUntil: 'load' });
+      if ((await badge(page)) !== 'true') throw new Error('not verified after reload');
+      if (mock.counts.resolve - before !== 1) throw new Error(`resolve was not cached: ${mock.counts.resolve - before} requests`);
+    },
+  });
+  await visit(`/play/${mock.tampered}${q}`, { settle: 500, assert: refused('unverified') });
+  await visit(`/play/${mock.legacy.package_sha256}${q}`, { settle: 500, assert: refused('not-world') });
+  await visit(`/play/${MISSING_HASH}${q}`, { settle: 500, expectHttp: [404], assert: errorState('not_found') });
+  await visit(`/play/${RATE_LIMITED_HASH}${q}`, { settle: 500, expectHttp: [429], assert: errorState('rate_limited') });
+  await visit(`/play${q}`, {
+    settle: 1500,
+    assert: async (page) => {
+      await spa(page);
+      for (const h of [mock.world.package_sha256, mock.legacy.package_sha256]) {
+        if (!(await page.$(`a[href^="/play/${h}"]`))) throw new Error(`/play does not list announced ${h}`);
+      }
+    },
+  });
+}

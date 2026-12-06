@@ -1,0 +1,112 @@
+[
+  {
+    "content_hash": "b60d4cc5d3b340f9fd4c7d738461705a399071efa880202a728985d8b9323506",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"signature\":null}",
+    "name": "legacy minimal"
+  },
+  {
+    "content_hash": "b60d4cc5d3b340f9fd4c7d738461705a399071efa880202a728985d8b9323506",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":\"\",\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"signature\":null}",
+    "name": "legacy empty description"
+  },
+  {
+    "content_hash": "2c96b373cc20db339e214a49cf7599a1b451d537f99fc38debb5234fe007eb8d",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0,\"prerelease\":\"beta.2\",\"build\":\"build.7\"},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":\"ünïcødé ✓ \\\"quoted\\\"\\n\",\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"signature\":null}",
+    "name": "legacy prerelease+build, unicode"
+  },
+  {
+    "content_hash": "e021631763c047a4920f666976700bb1e48632bdad7162d3694c73d121c93ca1",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[\"network_listen\",\"network_connect\",\"network_broadcast\",\"network_receive\",\"storage_read\",\"storage_write\",\"storage_delete\",\"spawn_sandbox\",\"cross_sandbox_call\",\"sensor_time\",\"sensor_random\",\"sensor_environment\",\"actuator_log\",\"actuator_notify\",\"actuator_credit\"],\"dependencies\":{},\"signature\":null}",
+    "name": "legacy all legacy caps"
+  },
+  {
+    "content_hash": "f8237ccdb3933dc69fe23615b8196886eda88222b60fd511f5518a9e7a52ed46",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":1.0},\"signature\":null}",
+    "name": "legacy cpu_hint #0 1.0"
+  },
+  {
+    "content_hash": "b3dcb9c07165a1adbb401b451746c8ad50b6b772b1ec424c74fd23a1b6ab01a2",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":0.5},\"signature\":null}",
+    "name": "legacy cpu_hint #1 0.5"
+  },
+  {
+    "content_hash": "536324ebba0bfdbc837ffabc3a6a04eb2745e6b508aea3f0c2c72435e729a547",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":0.0001},\"signature\":null}",
+    "name": "legacy cpu_hint #2 0.0001"
+  },
+  {
+    "content_hash": "f2fb8900dff8ad9327023e11898d08aa5ffece46c34f0dd40b6267aade0027ac",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":0.00001},\"signature\":null}",
+    "name": "legacy cpu_hint #3 1e-5"
+  },
+  {
+    "content_hash": "e5e4edea56ad7e513fddf99d6160e867f356c5035085d2c37f5dab36e65beb22",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":1e+16},\"signature\":null}",
+    "name": "legacy cpu_hint #4 1e16"
+  },
+  {
+    "content_hash": "4d39afc83d62da4c3c19edf1f0024521217142b03f8d698b3f717630f309b7c5",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":9999999999999998.0},\"signature\":null}",
+    "name": "legacy cpu_hint #5 9999999999999998.0"
+  },
+  {
+    "content_hash": "284aa9b3f9e9a3ca028cb0356ff15d6e02cb5b0ed46724679449f313ea2239df",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":123456.789},\"signature\":null}",
+    "name": "legacy cpu_hint #6 123456.789"
+  },
+  {
+    "content_hash": "9cae65bcaf8ef8fe5833f167d92e07a0e33fa37e264164306ad462817f984b7e",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":0.30000000000000004},\"signature\":null}",
+    "name": "legacy cpu_hint #7 0.30000000000000004"
+  },
+  {
+    "content_hash": "6421170d13219d120b149bc7007bd4c8240dc65648c8ce3b03399244c0965239",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":0.0},\"signature\":null}",
+    "name": "legacy cpu_hint #8 0.0"
+  },
+  {
+    "content_hash": "893b1a0508f928e2e43c09c9fcdbac0d478f7ccbc7254bb0fd1c1bd2ec19bda4",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":1.5e-7},\"signature\":null}",
+    "name": "legacy cpu_hint #9 1.5e-7"
+  },
+  {
+    "content_hash": "81939aaea58837f5b4dcdf55167d2e66080f4dcb9ba9202f8ab7125eb6fb57e5",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{\"fuel\":18446744073709551615,\"cpu_hint\":2.5e+20},\"signature\":null}",
+    "name": "legacy cpu_hint #10 2.5e20"
+  },
+  {
+    "content_hash": "64e7583cf14853dec57d5e756850ed58b4586a9f8b2ead697cfc13651e775d75",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"resources\":{},\"signature\":null}",
+    "name": "legacy empty resources"
+  },
+  {
+    "content_hash": "b60d4cc5d3b340f9fd4c7d738461705a399071efa880202a728985d8b9323506",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":\"MIT\",\"repository\":\"x\",\"capabilities\":[],\"dependencies\":{},\"signature\":null}",
+    "name": "legacy unsigned license/repository"
+  },
+  {
+    "content_hash": "ca03a8a44769d6230e1d50cfa223f42b172d5e47cd6efeff5986aa95f26cc15c",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"abi\":\"vudo\",\"capabilities\":[],\"dependencies\":{},\"signature\":null}",
+    "name": "v2 abi vudo only"
+  },
+  {
+    "content_hash": "d16134e6d0c16ba51ce14447607a8b734b04eb1e245935c7b16ea03007b81fe0",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"pricing\":{\"base_cost\":100,\"per_fuel_cost\":1,\"per_memory_byte_cost\":0,\"per_storage_read_cost\":10,\"per_storage_write_cost\":100,\"per_network_op_cost\":50,\"min_balance\":1000},\"signature\":null}",
+    "name": "v2 default pricing only"
+  },
+  {
+    "content_hash": "61722b1b17b5aeb22be23ea6ee23ae1adfcfee3eba2b0e1b2af6641b6a71043b",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"capabilities\":[],\"dependencies\":{},\"presentation\":{},\"signature\":null}",
+    "name": "v2 empty presentation"
+  },
+  {
+    "content_hash": "0c648045c52fbede47a7f36c6e9509adde1b029a096bfd347fcf35bab68e2b62",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":\"d\",\"license\":null,\"repository\":null,\"capabilities\":[\"network_listen\",\"network_connect\",\"network_broadcast\",\"network_receive\",\"storage_read\",\"storage_write\",\"storage_delete\",\"spawn_sandbox\",\"cross_sandbox_call\",\"sensor_time\",\"sensor_random\",\"sensor_environment\",\"actuator_log\",\"actuator_notify\",\"actuator_credit\",\"world_time\",\"world_input\",\"world_render\",\"world_physics\",\"world_asset\",\"world_storage\",\"world_identity\",\"world_network\"],\"dependencies\":{},\"resources\":{\"memory_bytes\":1,\"cpu_hint\":0.30000000000000004},\"world\":{\"exports\":[],\"fixed_hz\":30},\"signature\":null}",
+    "name": "v2 world all caps resources"
+  },
+  {
+    "content_hash": "4fff2af736ec93dbd23402a117e0809fae654e50bed23ffb3a4d5ac585a1023b",
+    "manifest_json": "{\"name\":\"v\",\"version\":{\"major\":1,\"minor\":2,\"patch\":3,\"prerelease\":null,\"build\":null},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":null,\"license\":null,\"repository\":null,\"abi\":\"vudo_world_v1\",\"capabilities\":[],\"dependencies\":{},\"presentation\":{\"tags\":[\"a\",\"\"],\"thumbnail\":\"t.webp\"},\"signature\":null}",
+    "name": "v2 presentation tags"
+  }
+]
