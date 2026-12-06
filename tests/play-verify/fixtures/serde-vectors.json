@@ -1,0 +1,35 @@
+{
+  "accepted": [
+    {
+      "content_hash": "e803d7f985fcd5d6d90d47f1e986c9f2124e7818c45e9875fe1d3cd7d61b0afe",
+      "manifest_json": "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"pricing\":{\"per_network_op_cost\":7}}"
+    },
+    {
+      "content_hash": "1cd4b07f350cf23dfc683779d1678aebb9e8e318e1ec333e4a3ffb103ebb153f",
+      "manifest_json": "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"pricing\":null,\"resources\":null,\"abi\":null,\"world\":null,\"presentation\":null}"
+    },
+    {
+      "content_hash": "fcb7ef4b762237a4dbb772fae75e04e919bd3694126020344e27ab00adac8d31",
+      "manifest_json": "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0,\"prerelease\":\"rc.1\"},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"resources\":{\"cpu_hint\":1}}"
+    },
+    {
+      "content_hash": "acd537fa8ecbddc6279c2021c0a5ba8a2a62727089ec64fc462ac78acf6b58b3",
+      "manifest_json": "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"world\":{\"fixed_hz\":60},\"presentation\":{},\"unknown_field\":[1,2,{\"x\":null}]}"
+    },
+    {
+      "content_hash": "e75bf1a6fc806305d5c92a39221cd5a3edc4ad259fa598c91d88888eb18e7191",
+      "manifest_json": "{\"name\":\"é😀\",\"version\":{\"major\":4294967295,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"description\":\"tab\\there\",\"capabilities\":[\"world_render\",\"sensor_time\"]}"
+    }
+  ],
+  "rejected": [
+    "{\"name\":\"p\",\"name\":\"q\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"}",
+    "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"capabilities\":null}",
+    "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"capabilities\":[\"teleport\"]}",
+    "{\"name\":\"p\",\"version\":{\"major\":1.0,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"}",
+    "{\"name\":\"p\",\"version\":{\"major\":4294967296,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"}",
+    "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"world\":{\"exports\":[]}}",
+    "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"pricing\":{\"base_cost\":-1}}",
+    "{\"name\":\"\\ud800\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"}",
+    "{\"name\":\"p\",\"version\":{\"major\":1,\"minor\":0,\"patch\":0},\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",}"
+  ]
+}

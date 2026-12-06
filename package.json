@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test:vudo-host": "NODE_PATH=${NODE_PATH:-$HOME/repos/tools/playwright/node_modules} node tests/vudo-host/run.mjs",
     "test:demos-smoke": "NODE_PATH=${NODE_PATH:-$HOME/repos/tools/playwright/node_modules} node tests/demos-smoke/smoke.mjs",
+    "test:play-verify": "node --test tests/play-verify/verify.test.mjs",
     "demos:sync": "node scripts/sync-demos.mjs",
     "demos:check": "node scripts/sync-demos.mjs --check",
     "deploy": "wrangler pages deploy dist"

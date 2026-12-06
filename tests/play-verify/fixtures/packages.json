@@ -1,0 +1,22 @@
+[
+  {
+    "abi": null,
+    "content_hash": "4b06700a24d786de1e435747873a1aa30a6a06f838d6a10a3ce10f0eaf2d3f08",
+    "content_hash_kind": "legacy",
+    "file": "legacy.package.json",
+    "name": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c/hello-legacy@0.3.1",
+    "note": "legacy content hash; abi absent (not a world Spirit)",
+    "package_sha256": "1615dd364b0d65ecd2734f26d5568d98ef3746610b20947345cec35a046254b8",
+    "wasm_sha256": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476"
+  },
+  {
+    "abi": "vudo_world_v1",
+    "content_hash": "2c11760a28064207ec578f7e8b62d2b075d45f4f5ac696bea38a74064a16ea48",
+    "content_hash_kind": "v2",
+    "file": "world-cube.package.json",
+    "name": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c/cube@0.1.0",
+    "note": "v2 content hash: abi, world, presentation, pricing (u64::MAX), memory_bytes > 2^53",
+    "package_sha256": "60523e2575fed64e17489d6781fcfd95e55c9207b9cd3681b4146ed0f4fb9c08",
+    "wasm_sha256": "4756eb70bff874b5fddb3a47ceaca33016c3f0562e68b956cc1f421aa05564e1"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "manifest": {
+    "name": "hello-legacy",
+    "version": {
+      "major": 0,
+      "minor": 3,
+      "patch": 1,
+      "prerelease": null,
+      "build": null
+    },
+    "author": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "description": "A legacy one-shot Spirit",
+    "license": "MIT",
+    "repository": null,
+    "capabilities": [
+      "sensor_time",
+      "actuator_log"
+    ],
+    "dependencies": {},
+    "resources": {
+      "memory_bytes": 16777216,
+      "fuel": 1000000,
+      "cpu_hint": 0.00001
+    },
+    "signature": "654134237acd40faced7b5ad0840d5a39bbef7b5bfa421d5a6cf287eaff51811465795ecdc86a4571253d43a9b5bac0d9cf473e16da54495d25dea8034d8160b"
+  },
+  "wasm": "AGFzbQEAAAA=",
+  "wasm_signature": "b726c7aa0963d3e7ab562cccdc527a5b701129b228e6ef09e8cf2b84033c1be460a97edeccc4caa0528a439ad719ffb881cf3f7181800635e6d455b1e5254002"
+}
