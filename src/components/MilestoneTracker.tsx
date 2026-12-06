@@ -78,8 +78,8 @@ const phases: Phase[] = [
         id: "phase3",
         name: "Phase 3: DOL -> WASM Pipeline",
         status: "active",
-        description: "DOL -> AST -> WASM (wasm-encoder); DOL 0.8.2 Spirits link and run in the VUDO VM",
-        deliverables: ["Function body codegen", "Gen structs & methods", "Spirit pipeline wired", "VUDO host ABI (15 functions)", "Next: type enforcement + language coverage"],
+        description: "DOL -> AST/HIR -> WASM (wasm-encoder); DOL 0.8.3 Spirits link and run in the VUDO VM",
+        deliverables: ["Function body codegen", "Gen structs & methods", "Spirit pipeline wired", "VUDO host ABI (16 functions)", "Next: type enforcement + language coverage"],
     },
     {
         id: "phase4a",

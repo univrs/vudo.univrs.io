@@ -70,7 +70,7 @@ const roadmapData: YearData[] = [
             {
                 quarter: "Q3",
                 title: "DOL → WASM Compiler",
-                description: "DOL 0.8.2: DOL-compiled Spirits call the 15-function VUDO host ABI and run in the VUDO VM; next: type enforcement + wider language coverage",
+                description: "DOL 0.8.3: DOL-compiled Spirits call the 16-function VUDO host ABI and run in the VUDO VM; next: type enforcement + wider language coverage",
                 status: "current",
             },
             {

@@ -7,7 +7,7 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useCompiler } from "../hooks/useCompiler";
+import { useCompiler, compilerLabel } from "../hooks/useCompiler";
 import calculatorDol from "../dol-examples/playground-calculator.dol?raw";
 import genDol from "../dol-examples/playground-gen.dol?raw";
 import functionDol from "../dol-examples/playground-function.dol?raw";
@@ -113,7 +113,7 @@ const KEYWORDS = new Set([
 ]);
 
 const TYPES = new Set([
-    // v0.8.0 primitive types
+    // primitive types
     "i8",
     "i16",
     "i32",
@@ -540,7 +540,7 @@ function formatStatements(statements: StatementNode[], lines: string[], indent: 
 export function DOLPlayground() {
     const [activeExample, setActiveExample] = useState(0);
     const [code, setCode] = useState(examples[0].code);
-    const { compile, status, result, error, compileTime, isReady } = useCompiler();
+    const { compile, status, result, error, compileTime, isReady, compilerState, dolVersion } = useCompiler();
 
     // Format output from compiler result
     const formattedOutput = useMemo(() => {
@@ -632,8 +632,8 @@ export function DOLPlayground() {
                                         .dol
                                     </span>
                                 </div>
-                                <span className="text-xs text-[#e8c25a]/60 font-mono">
-                                    DOL 0.8.0 (browser build)
+                                <span className="text-xs text-[#e8c25a]/60 font-mono" data-testid="dol-compiler-label">
+                                    {compilerLabel(compilerState, dolVersion)}
                                 </span>
                             </div>
 

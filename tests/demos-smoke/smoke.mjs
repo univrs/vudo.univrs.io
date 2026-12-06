@@ -103,9 +103,18 @@ const spa = async (page) => {
   if (!(await page.$('#root > *'))) throw new Error('SPA did not render');
 };
 
+// The compiler label names the DOL release the loaded wasm reports.
+const dolPin = readFileSync(join(root, 'packages/dol-wasm/Cargo.toml'), 'utf8').match(/^dol = \{ version = "=([^"]+)"/m)[1];
+const dolLabel = async (page) => {
+  await spa(page);
+  const want = `DOL ${dolPin} (browser build)`;
+  await page.waitForFunction((w) => document.querySelector('[data-testid="dol-compiler-label"]')?.textContent?.trim() === w, want, { timeout: 15000 })
+    .catch(async () => { throw new Error(`compiler label is "${await page.textContent('[data-testid="dol-compiler-label"]').catch(() => null)}", want "${want}"`); });
+};
+
 try {
-  await visit('/', { assert: spa });
-  await visit('/editor', { assert: spa });
+  await visit('/', { assert: dolLabel });
+  await visit('/editor', { assert: dolLabel });
   await visit('/learn', { assert: spa });
   await visit('/demos/game-of-life', { settle: 2500, assert: spa });
 

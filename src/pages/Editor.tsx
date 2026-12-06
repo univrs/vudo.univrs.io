@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect, useMemo } from 'react';
 import { DOLEditor } from '../components/editor/DOLEditor';
 import { OutputPanel } from '../components/editor/OutputPanel';
 import { StatusBar } from '../components/editor/StatusBar';
-import { useCompiler, CompileStatus as HookCompileStatus } from '../hooks/useCompiler';
+import { useCompiler, compilerLabel, CompileStatus as HookCompileStatus } from '../hooks/useCompiler';
 import { useIdentity } from '../hooks/useIdentity';
 import { simulateExecution, executeWasm, ExecutionResult } from '../lib/sandbox';
 import editorDefaultDol from '../dol-examples/editor-default.dol?raw';
@@ -334,6 +334,7 @@ export function Editor() {
         status={status}
         compileTime={compileTime}
         error={error || undefined}
+        compilerLabel={compilerLabel(compiler.compilerState, compiler.dolVersion)}
       />
     </div>
   );

@@ -13,6 +13,8 @@ interface StatusBarProps {
   status: "ready" | "compiling" | "success" | "error";
   compileTime?: number;
   error?: string;
+  /** Names the loaded DOL compiler (see compilerLabel in useCompiler). */
+  compilerLabel: string;
 }
 
 export function StatusBar({
@@ -20,6 +22,7 @@ export function StatusBar({
   status,
   compileTime,
   error,
+  compilerLabel,
 }: StatusBarProps) {
   const getStatusText = () => {
     switch (status) {
@@ -96,8 +99,8 @@ export function StatusBar({
         {/* Language indicator */}
         <div className="flex items-center gap-2 px-3 py-1 bg-[var(--border-color)] border border-[var(--border-color)] rounded-sm">
           <div className="w-1.5 h-1.5 rounded-full bg-[var(--glow-green)]" />
-          <span className="text-xs font-mono text-[var(--text-muted)] tracking-wider">
-            DOL 0.8.0 (browser build)
+          <span className="text-xs font-mono text-[var(--text-muted)] tracking-wider" data-testid="dol-compiler-label">
+            {compilerLabel}
           </span>
         </div>
       </div>
