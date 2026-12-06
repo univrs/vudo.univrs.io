@@ -8,6 +8,13 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCompiler } from "../hooks/useCompiler";
+import calculatorDol from "../dol-examples/playground-calculator.dol?raw";
+import genDol from "../dol-examples/playground-gen.dol?raw";
+import functionDol from "../dol-examples/playground-function.dol?raw";
+import sideEffectDol from "../dol-examples/playground-side-effect.dol?raw";
+import systemDol from "../dol-examples/playground-system.dol?raw";
+import traitDol from "../dol-examples/playground-trait.dol?raw";
+import ruleDol from "../dol-examples/playground-rule.dol?raw";
 
 // ═══════════════════════════════════════════════════════════════════
 // EXAMPLES
@@ -21,96 +28,31 @@ interface Example {
 const examples: Example[] = [
     {
         name: "Calculator",
-        code: `// A Gen defines ontological structure
-gen Calculator {
-    calculator has value
-    calculator has history
-    calculator is stateful
-}
-
-docs {
-    A Calculator gen stores a value and tracks history.
-}
-
-// Pure functions compile to WebAssembly
-fun add(a: i64, b: i64) -> i64 {
-    a + b
-}
-
-fun multiply(x: i64, y: i64) -> i64 {
-    x * y
-}
-
-// Main entry point
-fun main() -> i64 {
-    let sum = add(40, 2)
-    sum
-}`,
+        code: calculatorDol,
     },
     {
         name: "Gen",
-        code: `gen Counter {
-    counter has value
-    counter has timestamp
-}
-
-docs {
-    A simple counter gen with value and timestamp.
-}`,
+        code: genDol,
     },
     {
         name: "Function",
-        code: `fun add(a: i64, b: i64) -> i64 {
-    a + b
-}
-
-fun multiply(x: i64, y: i64) -> i64 {
-    x * y
-}
-
-fun main() -> i64 {
-    add(40, 2)
-}`,
+        code: functionDol,
     },
     {
         name: "Side Effect",
-        code: `sex fun log_message(msg: string) {
-    print(msg)
-}`,
+        code: sideEffectDol,
     },
     {
         name: "System",
-        code: `system Counter @ 0.1.0 {
-    requires base >= 0.0.1
-    all counters is tracked
-    each counter has identity
-}
-
-docs {
-    A counter system that tracks all counter instances.
-}`,
+        code: systemDol,
     },
     {
         name: "Trait",
-        code: `trait Identifiable {
-    entity has identity
-    identity is unique
-}
-
-docs {
-    Trait for entities that have unique identity.
-}`,
+        code: traitDol,
     },
     {
         name: "Rule",
-        code: `rule Positive {
-    value is positive
-    value never negative
-}
-
-docs {
-    Ensures values are always positive.
-}`,
+        code: ruleDol,
     },
 ];
 

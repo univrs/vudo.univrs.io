@@ -36,13 +36,21 @@ const server = process.env.SMOKE_BASE_URL
 const base = process.env.SMOKE_BASE_URL ?? server.resolvedUrls.local[0];
 // The /play verifier's unit oracle (Rust-generated fixtures) gates the
 // browser checks: a verifier that accepts tampered packages fails here.
-try {
-  execFileSync(process.execPath, ['--test', join(root, 'tests/play-verify/verify.test.mjs')], { stdio: ['ignore', 'pipe', 'inherit'] });
-  console.log('ok   play verifier unit tests (tests/play-verify)');
-} catch (e) {
-  console.log(e.stdout?.toString() ?? '');
-  console.log('FAIL play verifier unit tests (tests/play-verify)');
-  process.exit(1);
+// The committed DOL browser build must be the recorded dol release, and every
+// DOL example the site shows must compile with it.
+for (const [name, args] of [
+  ['play verifier unit tests (tests/play-verify)', ['--test', join(root, 'tests/play-verify/verify.test.mjs')]],
+  ['DOL browser build (scripts/check-dol-wasm.mjs)', [join(root, 'scripts/check-dol-wasm.mjs')]],
+  ['DOL examples compile (tests/dol-examples)', ['--test', join(root, 'tests/dol-examples/compile.test.mjs')]],
+]) {
+  try {
+    execFileSync(process.execPath, args, { stdio: ['ignore', 'pipe', 'inherit'] });
+    console.log(`ok   ${name}`);
+  } catch (e) {
+    console.log(e.stdout?.toString() ?? '');
+    console.log(`FAIL ${name}`);
+    process.exit(1);
+  }
 }
 
 const browser = await chromium.launch();

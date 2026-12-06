@@ -1,0 +1,3 @@
+sex fun log_message(msg: string) {
+    print(msg)
+}

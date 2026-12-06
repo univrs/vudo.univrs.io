@@ -1,0 +1,17 @@
+gen EnergySystemMetrics {
+    has total_output_kwh: f64
+    has total_input_kwh: f64
+    has component_count: i32
+
+    rule positive_output {
+        this.total_output_kwh >= 0.0
+    }
+
+    fun system_eroei() -> f64 {
+        return this.total_output_kwh / this.total_input_kwh
+    }
+
+    fun is_viable() -> bool {
+        return this.system_eroei() >= 7.0
+    }
+}

@@ -1,33 +1,14 @@
 import Editor, { Monaco } from '@monaco-editor/react';
 import { dolLanguageConfig, dolTokensProvider, DOL_LANGUAGE_ID } from '../../editor/dol-language';
 import { vudoTheme } from '../../editor/dol-theme';
+import editorCounterDol from '../../dol-examples/editor-counter.dol?raw';
 
 interface DOLEditorProps {
   value: string;
   onChange: (value: string) => void;
 }
 
-const DEFAULT_CODE = `// DOL v0.8.0 - Define a Gen with fields and methods
-gen Counter {
-  has value: i32 = 0
-
-  // Pure function - no side effects
-  fun get() -> i32 {
-    return this.value
-  }
-
-  // Effectful function - mutates state
-  sex fun increment() {
-    this.value = this.value + 1
-  }
-}
-
-// Top-level effectful function
-sex fun main() {
-  let c = Counter { value: 0 }
-  c.increment()
-  println(c.get())
-}`;
+const DEFAULT_CODE = editorCounterDol;
 
 export function DOLEditor({ value, onChange }: DOLEditorProps) {
   const handleEditorWillMount = (monaco: Monaco) => {

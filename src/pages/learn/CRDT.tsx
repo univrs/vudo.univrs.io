@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import crdtUserDol from '../../dol-examples/learn-crdt-user.dol?raw';
 
 type Section = 'intro' | 'types' | 'architecture' | 'problems' | 'dol';
 
@@ -376,18 +377,7 @@ function DOLSection() {
       <CodeBlock
         title="DOL Schema with CRDT Annotations"
         language="dol"
-        code={`gen User {
-  id: UUID @crdt(immutable)           // Set once, never changes
-  name: String @crdt(lww)             // Last writer wins
-  tags: Set<String> @crdt(or_set)     // Add wins over remove
-  balance: Int @crdt(pn_counter)      // Increments accumulate
-  bio: RichText @crdt(peritext)       // Rich text merge
-}
-
-constraint NonNegativeBalance on User {
-  require: self.balance >= 0
-  on_merge_violation: reject_operation
-}`}
+        code={crdtUserDol.trimEnd()}
       />
 
       <CodeBlock

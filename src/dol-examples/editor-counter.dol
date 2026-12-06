@@ -1,0 +1,21 @@
+// DOL v0.8.0 - Define a Gen with fields and methods
+gen Counter {
+  has value: i32 = 0
+
+  // Pure function - no side effects
+  fun get() -> i32 {
+    return this.value
+  }
+
+  // Effectful function - mutates state
+  sex fun increment() {
+    this.value = this.value + 1
+  }
+}
+
+// Top-level effectful function
+sex fun main() {
+  let c = Counter { value: 0 }
+  c.increment()
+  println(c.get())
+}

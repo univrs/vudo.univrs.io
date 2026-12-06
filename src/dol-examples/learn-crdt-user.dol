@@ -1,0 +1,12 @@
+gen User {
+  id: UUID @crdt(immutable)           // Set once, never changes
+  name: String @crdt(lww)             // Last writer wins
+  tags: Set<String> @crdt(or_set)     // Add wins over remove
+  balance: Int @crdt(pn_counter)      // Increments accumulate
+  bio: RichText @crdt(peritext)       // Rich text merge
+}
+
+constraint NonNegativeBalance on User {
+  require: self.balance >= 0
+  on_merge_violation: reject_operation
+}
