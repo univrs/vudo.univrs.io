@@ -1,6 +1,7 @@
 // Compile fixtures/host_spirit.dol -> fixtures/host_spirit.wasm with dol 0.8.2.
 //
-// Requires a Node-target build of packages/dol-wasm (path dep on ../univrs-dol):
+// Requires a Node-target build of packages/dol-wasm (now pinned to a crates.io
+// dol release; the committed fixture was built with dol 0.8.2):
 //   wasm-pack build packages/dol-wasm --target nodejs --out-dir <repo>/tmp/dol-wasm-node
 // Then: node tests/vudo-host/build-fixture.mjs
 import { readFileSync, writeFileSync } from 'node:fs';

@@ -12,11 +12,12 @@ const { chromium } = require('playwright'); // resolved via NODE_PATH
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
-// Canonical ABI: univrs-vudo vudo/vudo_vm/src/linker.rs (create_linker).
+// Canonical ABI: univrs-vudo vudo/vudo_vm/src/linker.rs (create_linker);
+// dol 0.8.3 src/wasm/host_abi.rs HOST_FUNCTIONS (adds host_network_recv).
 const CANONICAL = [
   'host_time_now', 'host_random_bytes', 'host_log',
   'host_storage_read', 'host_storage_write', 'host_storage_delete',
-  'host_network_connect', 'host_network_listen', 'host_network_broadcast',
+  'host_network_connect', 'host_network_listen', 'host_network_broadcast', 'host_network_recv',
   'host_credit_balance', 'host_credit_transfer', 'host_credit_reserve',
   'host_credit_release', 'host_credit_consume', 'host_credit_available',
 ];
@@ -42,7 +43,7 @@ try {
   };
 
   check('harness ran', () => assert.equal(r.ok, true, r.error));
-  check('host exposes exactly the 15 canonical vudo fns', () =>
+  check(`host exposes exactly the ${CANONICAL.length} canonical vudo fns`, () =>
     assert.deepEqual([...r.hostImportNames].sort(), [...CANONICAL].sort()));
   check('Spirit imports only from module "vudo"', () => {
     assert.ok(r.spiritImports.length > 0);
@@ -71,8 +72,8 @@ try {
     assert.equal(r.abi.host_log_bad_level, '-1');
     assert.equal(r.abi.host_log_oob, '-1');
   });
-  check('ABI: all 12 browser-unsupported fns return CAPABILITY_DENIED (-1)', () => {
-    assert.equal(DENIED.length, 12);
+  check('ABI: all 13 browser-unsupported fns return CAPABILITY_DENIED (-1)', () => {
+    assert.equal(DENIED.length, 13);
     for (const n of DENIED) assert.equal(r.abi[n], '-1', n);
   });
   check('no page errors', () => assert.deepEqual(pageErrors, []));
