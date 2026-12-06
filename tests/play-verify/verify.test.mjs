@@ -61,9 +61,10 @@ for (const impl of IMPLS) {
     assert.equal(v.manifest.pricing.min_balance, 18446744073709551615n);
     assert.equal(v.manifest.resources.memory_bytes, 9007199254740993n);
     assert.deepEqual(v.manifest.presentation.tags, ['presentation', 'input', 'webgpu']);
-    // The vendored cube.wasm, byte for byte.
-    const cube = readFileSync(join(dir, '../../../public/demos/cube/vendor/cube.wasm'));
-    assert.equal(Buffer.compare(Buffer.from(v.wasm), cube), 0);
+    // The fixture's wasm is pinned by WORLD.wasm_sha256 (checked above), not by
+    // whatever cube.wasm is vendored today: revendoring must not break it.
+    const { createHash } = await import('node:crypto');
+    assert.equal(createHash('sha256').update(Buffer.from(v.wasm)).digest('hex'), WORLD.wasm_sha256);
   });
 
   // Negative oracles: anything an attacker or relay could change is rejected.

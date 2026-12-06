@@ -1,7 +1,7 @@
 {
   "repo": "https://github.com/univrs/vudo",
-  "commit": "9af15675c3409b80df67e9b5cc77276a10272998",
-  "commit_date": "2026-12-05T16:21:38-06:00",
+  "commit": "0bd1bc28a0a6a669a62628c7760d42edc6024940",
+  "commit_date": "2026-12-05T22:47:44-06:00",
   "catalog": true,
   "demos": [
     {
@@ -65,7 +65,7 @@
       "meta": {
         "id": "godseye",
         "title": "God's Eye",
-        "summary": "A seeded star system from a 1 m avatar to 10^10 m in i64 sectors: instanced rendering, sector grid, orbit trails, inspector and deterministic time travel, all read from the guest's own exports.",
+        "summary": "Three primitive worlds on one host: the orrery (a star system from 1 m to 10^10 m in i64 sectors, with inspector and time travel), the cube, and hello-dol, written entirely in DOL. Per-world provenance, oracle and nexus runs.",
         "spirit": "orrery",
         "phase": "P5",
         "rfc": [
@@ -85,8 +85,39 @@
           "inspector"
         ]
       },
-      "lede": "One seeded star system, from a 1 m avatar to 1010 m, in i64 sectors of 1024 m. Every number on this page is read from the guest's own exports: state_hash_ptr, inspect, snapshot, set_replay. RFC 0003 §3.5 · §8 · §11.2 · §12 · §14 (P5).",
+      "lede": "Three primitive worlds on one browser host: the orrery (default) and the cube (world.dol + Rust) and hello-dol (written entirely in DOL). The orrery is one seeded star system, from a 1 m avatar to 1010 m, in i64 sectors of 1024 m. The tick, entity count, state hash, camera sector and local position and the WorldId come from the guest's own exports (world_tick, state_hash_ptr, inspect, world_id_ptr); time travel uses snapshot, restore and set_replay. The fps, zoom, precision and timings are this page's own measurements. A world that does not export one of these says so. RFC 0003 §3.5 · §8 · §9.2 · §11.2 · §12 · §14 (P5).",
       "thumb": "thumb.webp",
+      "runner": true
+    },
+    {
+      "id": "player",
+      "meta": {
+        "id": "player",
+        "title": "World player (vudo serve)",
+        "summary": "The page vudo serve embeds: a world Spirit with WebGPU/WebGL2, live input, HUD hash, inspector and timeline, and the vudo.toml sessions replayed rendered against their goldens.",
+        "spirit": "cube",
+        "phase": "P5",
+        "rfc": [
+          "§3.5",
+          "§8",
+          "§11.2",
+          "§14"
+        ],
+        "entry": "index.html",
+        "runner": "run.mjs",
+        "order": 50,
+        "tags": [
+          "player",
+          "vudo-serve",
+          "webgpu",
+          "webgl2",
+          "replay",
+          "inspector",
+          "time-travel"
+        ]
+      },
+      "lede": "The project's world Spirit in the browser vudo_world_v1 host: WebGPU, or WebGL2 when WebGPU is missing, live input, the committed state hash every frame, and the vudo.toml sessions replayed on a manual clock against their goldens, exactly as vudo test drives them. RFC 0004 D1c; RFC 0003 §3.5, §8, §11.2, §14.",
+      "thumb": null,
       "runner": true
     },
     {

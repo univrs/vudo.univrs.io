@@ -15,14 +15,29 @@
 //     "loading", ...) after the settle timeout, or no `.badge.ok` at all.
 // Screenshots go to DIR (default demos/.smoke/), uploaded as a CI artifact.
 //
+// `godseye-worlds` loads each God's Eye world (orrery, cube, hello-dol)
+// through the page's world picker, plays its scripted session in the page
+// to the world's golden, and hello-dol's ticks session to the recorded
+// nexus run ("matches nexus").
+//
+// World player pages (`window.__player`, demos/player and `vudo serve`)
+// must also finish their autoplayed vudo.toml session at its golden tick
+// and state hash with a GPU backend rendering. The `vudo-serve` page is the
+// real server: a world-template project with the vendored cube.wasm as its
+// build output, served by the `vudo` binary from $VUDO_BIN or
+// vudo/target/{debug,release}/vudo. Without a binary that page is skipped
+// (SMOKE_REQUIRE_VUDO=1 makes that a failure).
+//
 // Playwright: `playwright` or `playwright-core` from demos/node_modules
 // (`npm --prefix demos ci`), else $PLAYWRIGHT_DIR, else the shared install
 // at ~/repos/tools/playwright (local machines only).
 
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
 import { DEMOS_DIR, demoDirs, loadDemo } from './build-catalog.mjs';
 
@@ -76,6 +91,37 @@ function serve() {
   }));
 }
 
+/**
+ * `vudo serve` on a world-template project whose build output is the
+ * vendored cube.wasm. @returns {Promise<{url:string, close:() => void}|string>} a reason string when skipped
+ */
+async function vudoServe() {
+  const root = join(DEMOS_DIR, '..');
+  const bins = process.env.VUDO_BIN ? [process.env.VUDO_BIN]
+    : ['debug', 'release'].map((p) => join(root, 'vudo/target', p, 'vudo')).filter((b) => existsSync(b)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+  const bin = bins[0];
+  if (!bin || !existsSync(bin)) return 'no vudo binary (set VUDO_BIN or `cargo build -p vudo_cli` in vudo/)';
+  const tmp = mkdtempSync(join(tmpdir(), 'vudo-serve-smoke-'));
+  const env = { ...process.env, HOME: tmp };
+  if (spawnSync(bin, ['serve', '--help'], { env }).status !== 0) return `${bin} has no \`serve\` command (stale build?)`;
+  const made = spawnSync(bin, ['new', 'served-world', '--template', 'world'], { cwd: tmp, env, encoding: 'utf8' });
+  if (made.status !== 0) throw new Error(`vudo new failed: ${made.stderr}`);
+  const proj = join(tmp, 'served-world');
+  copyFileSync(join(DEMOS_DIR, 'cube/vendor/cube.wasm'), join(proj, 'served-world.wasm'));
+  const child = spawn(bin, ['serve', '--port', '0'], { cwd: proj, env, stdio: ['ignore', 'pipe', 'inherit'] });
+  const url = await new Promise((ok, fail) => {
+    let out = '';
+    child.stdout.on('data', (d) => {
+      out += d;
+      const m = /http:\/\/127\.0\.0\.1:\d+\//.exec(out);
+      if (m) ok(m[0]);
+    });
+    child.on('exit', (c) => fail(new Error(`vudo serve exited (${c}):\n${out}`)));
+  });
+  console.log(`vudo-serve: ${bin} serving ${proj} at ${url}`);
+  return { url, close: () => { child.kill(); rmSync(tmp, { recursive: true, force: true }); } };
+}
+
 const chromium = await loadChromium();
 mkdirSync(outDir, { recursive: true });
 const srv = await serve();
@@ -91,6 +137,18 @@ for (const dir of demoDirs()) {
   if (!meta || errors.length) { pages.push({ name: dir, url: '' }); continue; }
   pages.push({ name: dir, url: `${srv.url}${dir}/${meta.entry}?backend=webgl2` });
 }
+/** @type {{url:string, close:() => void}|null} */
+let served = null;
+if (!only.length || only.includes('vudo-serve')) {
+  const v = await vudoServe();
+  if (typeof v === 'string') {
+    console.log(`SKIP  vudo-serve: ${v}`);
+    if (process.env.SMOKE_REQUIRE_VUDO === '1') pages.push({ name: 'vudo-serve', url: '' });
+  } else {
+    served = v;
+    pages.push({ name: 'vudo-serve', url: `${v.url}?backend=webgl2` });
+  }
+}
 
 /** @type {{name:string, ok:boolean, badges:string, problems:string[]}[]} */
 const results = [];
@@ -98,7 +156,7 @@ for (const pg of pages.filter((p) => !only.length || only.includes(p.name))) {
   /** @type {string[]} */
   const problems = [];
   if (!pg.url) {
-    results.push({ name: pg.name, ok: false, badges: '-', problems: ['invalid or missing demo.json (see build-catalog --check)'] });
+    results.push({ name: pg.name, ok: false, badges: '-', problems: [pg.name === 'vudo-serve' ? 'no vudo binary (SMOKE_REQUIRE_VUDO=1)' : 'invalid or missing demo.json (see build-catalog --check)'] });
     continue;
   }
   const pageT0 = Date.now();
@@ -153,9 +211,15 @@ for (const pg of pages.filter((p) => !only.length || only.includes(p.name))) {
       else if (TRANSIENT.test(x.text) && !x.cls.includes('ok')) problems.push(`[${theme}] badge ${x.id || '?'} never settled: "${x.text}"`);
     }
     if (!b.some((x) => x.cls.includes('ok'))) problems.push(`[${theme}] no badge reads ok/pass`);
-    // animations: 'disabled' stops the SVG grain animation; on SwiftShader a
-    // full-page shot with it running can take over 30 s.
-    await page.screenshot({ path: join(outDir, `${pg.name}-${theme}.png`), fullPage: true, animations: 'disabled', timeout: 60_000 });
+    // The screenshot is a review artifact, not the oracle (the badges are).
+    // On CPU-only runners (SwiftShader) a full-page raster of a long page can
+    // exceed any sane timeout, which made CI fail intermittently even though
+    // every badge passed. So: viewport only, and a slow shot is a warning.
+    try {
+      await page.screenshot({ path: join(outDir, `${pg.name}-${theme}.png`), animations: 'disabled', timeout: 30_000 });
+    } catch (e) {
+      console.warn(`  warning: ${pg.name} [${theme}] screenshot skipped: ${String(e.message ?? e).split('\n')[0]}`);
+    }
     return b;
   };
 
@@ -163,6 +227,22 @@ for (const pg of pages.filter((p) => !only.length || only.includes(p.name))) {
     const resp = await page.goto(pg.url, { waitUntil: 'load', timeout: 30_000 });
     if (!resp || !resp.ok()) problems.push(`entry returned ${resp?.status()}`);
     const b = await judge('dark');
+    // World player: the autoplayed session ends on its golden, rendered.
+    const pl = await page.evaluate(() => {
+      const p = /** @type {any} */ (window).__player;
+      if (!p) return null;
+      const s = p.session;
+      return { session: s, golden: p.project.sessions.find((/** @type {any} */ x) => x.name === s?.name)?.golden ?? null, backend: p.backend, headless: p.headless };
+    });
+    if (pl) {
+      const s = pl.session, g = pl.golden;
+      if (!s || !s.done) problems.push('player: autoplayed session did not finish');
+      else if (!g) problems.push(`player: session ${s.name} has no golden`);
+      else if (s.hash !== g.state_hash || (g.tick != null && s.tick !== g.tick)) problems.push(`player: ${s.name} reached ${s.hash} @ ${s.tick}, golden ${g.state_hash} @ ${g.tick}`);
+      if (pl.backend === 'none') problems.push('player: no GPU backend; the session must replay with rendering on');
+      if (!pl.headless.length || pl.headless.some((/** @type {any} */ h) => !h.ok)) problems.push(`player: headless goldens ${JSON.stringify(pl.headless)}`);
+      if (s?.done) console.log(`${pg.name}: session ${s.name} -> ${s.hash.slice(0, 16)} @ tick ${s.tick} on ${pl.backend}; headless ${pl.headless.map((/** @type {any} */ h) => `${h.name} ${h.ok ? 'ok' : 'FAIL'}`).join(', ')}`);
+    }
     if (await page.$('.theme-toggle')) {
       await page.click('.theme-toggle');
       await page.waitForTimeout(400);
@@ -179,8 +259,90 @@ for (const pg of pages.filter((p) => !only.length || only.includes(p.name))) {
   await ctx.close();
 }
 
+// God's Eye worlds: load each world through the page's world picker
+// (#guest) and play its sessions in the page until they reach the world's
+// golden: the scripted session (?session=oracle) for every world, and the
+// ticks session for hello-dol, whose recorded nexus run must then show as
+// "matches nexus". Every badge must stay free of `.badge.bad`.
+if (!only.length || only.includes('godseye-worlds')) {
+  const WORLDS = [
+    { id: 'orrery', golden: 'vendor/script_state_hash.hex', tick: 739, session: 'oracle', nexus: 'none' },
+    { id: 'cube', golden: 'vendor/cube_script_state_hash.hex', tick: 634, session: 'oracle', nexus: 'match' },
+    { id: 'hello-dol', golden: 'vendor/hello_script_state_hash.hex', tick: 621, session: 'oracle', nexus: 'none' },
+    { id: 'hello-dol', golden: 'vendor/hello_ticks_600_state_hash.hex', tick: 600, session: 'ticks', nexus: 'match' },
+  ];
+  // "matches nexus" only if a recorded run is for the vendored wasm; an
+  // older build's run stays as history ("no node run for this build yet").
+  const nx = JSON.parse(readFileSync(join(DEMOS_DIR, 'godseye/nexus-runs.json'), 'utf8'));
+  // The same holds for every world: expect "match" exactly when a run of its
+  // vendored wasm in that session is recorded.
+  const wasmOf = { orrery: 'orrery.wasm', cube: 'cube.wasm', 'hello-dol': 'hello.wasm' };
+  for (const w of WORLDS) {
+    const sha = createHash('sha256').update(readFileSync(join(DEMOS_DIR, 'godseye/vendor', wasmOf[/** @type {'orrery'|'cube'|'hello-dol'} */ (w.id)]))).digest('hex');
+    const session = w.session === 'oracle' ? 'scripted' : 'ticks';
+    if (nx.runs.some((/** @type {any} */ r) => r.world === w.id && r.session === session && r.wasm_sha256 === sha)) w.nexus = 'match';
+    else if (w.nexus === 'match') w.nexus = 'none';
+  }
+  /** @type {string[]} */
+  const problems = [];
+  const t0 = Date.now();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+  await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    const s = document.createElement('style');
+    s.textContent = '.grain-overlay{display:none!important}';
+    document.head.append(s);
+  }));
+  const page = await ctx.newPage();
+  let where = 'godseye';
+  page.on('console', (m) => { if (m.type() === 'error' && !ALLOWED_OFFLINE.test(m.location()?.url ?? '')) problems.push(`[${where}] console error: ${m.text()}`); });
+  page.on('pageerror', (e) => problems.push(`[${where}] page error: ${e.message}`));
+  page.on('response', (r) => { if (r.status() >= 400 && !ALLOWED_OFFLINE.test(r.url())) problems.push(`[${where}] HTTP ${r.status()}: ${r.url()}`); });
+  /** Picks `value` in a select that reloads the page. @param {string} sel @param {string} value */
+  const pick = async (sel, value) => {
+    if (await page.$eval(sel, (/** @type {HTMLSelectElement} */ e, v) => e.value === v, value)) return;
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.selectOption(sel, value)]);
+  };
+  /** @type {string[]} */
+  const summary = [];
+  try {
+    await page.goto(`${srv.url}godseye/index.html?backend=webgl2`, { waitUntil: 'load', timeout: 30_000 });
+    for (const w of WORLDS) {
+      where = `${w.id}/${w.session}`;
+      await page.waitForFunction(() => !!(/** @type {any} */ (window).__godseye), null, { timeout: 60_000 });
+      await pick('#session', w.session);
+      await page.waitForFunction(() => !!(/** @type {any} */ (window).__godseye), null, { timeout: 60_000 });
+      await pick('#guest', w.id);
+      await page.waitForFunction(() => /** @type {any} */ (window).__godseye?.session?.done === true, null, { timeout: 300_000, polling: 500 });
+      await page.waitForTimeout(600); // let the HUD repaint
+      const got = await page.evaluate(() => { const g = /** @type {any} */ (window).__godseye; return { world: g.world.id, tick: g.tick, hash: g.hash, session: g.session, nexus: g.nexus, oracle: g.oracle, backend: g.backend, missing: g.world.missing }; });
+      const want = readFileSync(join(DEMOS_DIR, 'godseye', w.golden), 'utf8').trim();
+      const b = await page.$$eval('.badge', (els) => els.map((e) => ({ id: e.id, cls: [...e.classList].filter((c) => c !== 'badge').join(' '), text: (e.textContent ?? '').trim() })));
+      const ok = got.world === w.id && got.tick === w.tick && got.hash === want;
+      if (!ok) problems.push(`[${where}] reached ${got.world} ${got.hash.slice(0, 16)} @ ${got.tick}, golden ${want.slice(0, 16)} @ ${w.tick}`);
+      if (got.oracle?.mismatch || got.oracle?.match === 0) problems.push(`[${where}] headless oracle: ${JSON.stringify(got.oracle)}`);
+      if (got.nexus.state !== w.nexus) problems.push(`[${where}] nexus verdict ${got.nexus.state}, want ${w.nexus} (${got.nexus.reason})`);
+      if (got.backend === 'none') problems.push(`[${where}] no GPU backend`);
+      for (const x of b) if (x.cls.includes('bad')) problems.push(`[${where}] badge ${x.id || '?'} is bad: "${x.text}"`);
+      const nb = b.find((x) => x.id === 'nexus-badge');
+      if (w.nexus === 'match' && !nb?.cls.split(' ').includes('ok')) problems.push(`[${where}] nexus badge not ok: "${nb?.text}"`);
+      if (w.id === 'hello-dol' && !b.some((x) => x.id === 'tl-badge' && /not exported/.test(x.text))) problems.push(`[${where}] time travel does not say "not exported by this world"`);
+      summary.push(`${w.id}/${w.session}: ${got.hash.slice(0, 16)} @ ${got.tick} ${ok ? '= golden' : 'MISMATCH'}, oracle ${got.oracle?.match ?? 0} matched, nexus ${got.nexus.state}; "${nb?.text}"`);
+      try {
+        await page.screenshot({ path: join(outDir, `godseye-${w.id}-${w.session}.png`), animations: 'disabled', timeout: 30_000 });
+      } catch (e) { console.warn(`  warning: godseye ${where} screenshot skipped: ${String(/** @type {any} */ (e).message ?? e).split('\n')[0]}`); }
+    }
+  } catch (e) {
+    problems.push(`[${where}] exception: ${/** @type {Error} */ (e).message.split('\n')[0]}`);
+  }
+  for (const l of summary) console.log(`godseye-worlds: ${l}`);
+  console.log(`godseye-worlds: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  results.push({ name: 'godseye-worlds', ok: problems.length === 0, badges: summary.map((l) => l.split(':')[0]).join(', '), problems });
+  await ctx.close();
+}
+
 await browser.close();
 srv.close();
+served?.close();
 
 const w = Math.max(...results.map((r) => r.name.length));
 console.log(`\n${'page'.padEnd(w)}  result  badges`);
