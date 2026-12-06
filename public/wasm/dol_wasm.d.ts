@@ -55,12 +55,20 @@ export function compile_to_wasm(source: string): any;
 export function compile_to_wasm_bytes(source: string): Uint8Array;
 
 /**
+ * Get the version of the DOL compiler (the `dol` crate, lib `metadol`)
+ * compiled into this module, e.g. `"0.8.3"`.
+ */
+export function dol_version(): string;
+
+/**
  * Format DOL source code (stub for future implementation)
  */
 export function format_dol(source: string): string;
 
 /**
- * Get the version of the DOL compiler
+ * Get the version of these bindings (the `dol-wasm` crate).
+ *
+ * For the version of the DOL compiler itself use [`dol_version`].
  */
 export function get_version(): string;
 
@@ -79,14 +87,15 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
   readonly memory: WebAssembly.Memory;
-  readonly init: () => void;
-  readonly compile_dol: (a: number, b: number) => [number, number, number];
   readonly compile_and_validate: (a: number, b: number) => [number, number, number];
-  readonly get_version: () => [number, number];
-  readonly validate_dol: (a: number, b: number) => number;
-  readonly format_dol: (a: number, b: number) => [number, number];
+  readonly compile_dol: (a: number, b: number) => [number, number, number];
   readonly compile_to_wasm: (a: number, b: number) => [number, number, number];
   readonly compile_to_wasm_bytes: (a: number, b: number) => [number, number, number, number];
+  readonly dol_version: () => [number, number];
+  readonly format_dol: (a: number, b: number) => [number, number];
+  readonly init: () => void;
+  readonly validate_dol: (a: number, b: number) => number;
+  readonly get_version: () => [number, number];
   readonly __wbindgen_malloc: (a: number, b: number) => number;
   readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
   readonly __wbindgen_free: (a: number, b: number, c: number) => void;

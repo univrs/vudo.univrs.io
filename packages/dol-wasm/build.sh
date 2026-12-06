@@ -38,25 +38,59 @@ mkdir -p "$OUT_DIR"
 echo "Building dol-wasm..."
 echo ""
 
-# Build the WASM module
+# Build into a scratch dir (wasm-pack also writes package.json/.gitignore/README)
+# and copy only the browser artifacts the site serves.
 cd "$SCRIPT_DIR"
-wasm-pack build --target web --out-dir "$OUT_DIR"
+# Note: wasm-bindgen 0.2.106 is not byte-deterministic (rebuilds of the same
+# inputs can differ in the .wasm), so build-info.json records the hashes of the
+# committed build rather than promising bit-for-bit rebuilds.
+TMP_OUT="$SCRIPT_DIR/target/wasm-pack-web"
+rm -rf "$TMP_OUT"
+wasm-pack build --release --target web --out-dir "$TMP_OUT" -- --locked
+for f in dol_wasm.js dol_wasm_bg.wasm dol_wasm.d.ts; do
+    cp "$TMP_OUT/$f" "$OUT_DIR/$f"
+done
 
+# Record what was built and with which toolchain. scripts/check-dol-wasm.mjs
+# (npm run test:dol-wasm) verifies the committed files against this.
+DOL_VERSION="$(awk '/^name = "dol"$/{f=1;next} f&&/^version = /{gsub(/"/,"",$3);print $3;exit}' Cargo.lock)"
+WASM_BINDGEN_VERSION="$(awk '/^name = "wasm-bindgen"$/{f=1;next} f&&/^version = /{gsub(/"/,"",$3);print $3;exit}' Cargo.lock)"
+CRATE_VERSION="$(awk -F'"' '/^version = /{print $2;exit}' Cargo.toml)"
+DOL_VERSION="$DOL_VERSION" CRATE_VERSION="$CRATE_VERSION" WASM_BINDGEN_VERSION="$WASM_BINDGEN_VERSION" \
+RUSTC_VERSION="$(rustc --version)" WASM_PACK_VERSION="$(wasm-pack --version)" OUT_DIR="$OUT_DIR" \
+node --input-type=module -e '
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+const e = process.env;
+const sha = (f) => createHash("sha256").update(readFileSync(`${e.OUT_DIR}/${f}`)).digest("hex");
+const info = {
+  dol_version: e.DOL_VERSION,
+  dol_source: "crates.io",
+  dol_wasm_version: e.CRATE_VERSION,
+  rustc: e.RUSTC_VERSION,
+  wasm_pack: e.WASM_PACK_VERSION,
+  wasm_bindgen: e.WASM_BINDGEN_VERSION,
+  build: "packages/dol-wasm/build.sh (wasm-pack build --release --target web -- --locked)",
+  sha256: Object.fromEntries(["dol_wasm_bg.wasm", "dol_wasm.js", "dol_wasm.d.ts"].map((f) => [f, sha(f)])),
+};
+writeFileSync(`${e.OUT_DIR}/build-info.json`, JSON.stringify(info, null, 2) + "\n");
+'
 echo ""
 echo "================================"
 echo "Build complete!"
 echo "================================"
 echo ""
 echo "Output files:"
-ls -la "$OUT_DIR"
+ls -la "$OUT_DIR"/dol_wasm* "$OUT_DIR/build-info.json"
+cat "$OUT_DIR/build-info.json"
 echo ""
 echo "You can now import the WASM module in your JavaScript/TypeScript code:"
 echo ""
-echo "  import init, { compile_dol, validate_dol, get_version } from '/wasm/dol_wasm.js';"
+echo "  import init, { compile_dol, validate_dol, dol_version } from '/wasm/dol_wasm.js';"
 echo ""
 echo "  async function main() {"
 echo "    await init();"
-echo "    console.log('DOL Compiler', get_version()); // v0.7.0"
+echo "    console.log('DOL', dol_version()); // e.g. 0.8.3"
 echo "    const result = compile_dol('gen Counter { has value: i32  fun get() -> i32 { return self.value } }');"
 echo "    console.log(result);"
 echo "  }"

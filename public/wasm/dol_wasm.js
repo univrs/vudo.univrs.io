@@ -194,6 +194,24 @@ export function compile_to_wasm_bytes(source) {
 }
 
 /**
+ * Get the version of the DOL compiler (the `dol` crate, lib `metadol`)
+ * compiled into this module, e.g. `"0.8.3"`.
+ * @returns {string}
+ */
+export function dol_version() {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const ret = wasm.dol_version();
+        deferred1_0 = ret[0];
+        deferred1_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
  * Format DOL source code (stub for future implementation)
  * @param {string} source
  * @returns {string}
@@ -214,7 +232,9 @@ export function format_dol(source) {
 }
 
 /**
- * Get the version of the DOL compiler
+ * Get the version of these bindings (the `dol-wasm` crate).
+ *
+ * For the version of the DOL compiler itself use [`dol_version`].
  * @returns {string}
  */
 export function get_version() {
