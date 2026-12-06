@@ -1,4 +1,4 @@
-;; Imports all 15 VUDO host functions with the exact signatures registered in
+;; Imports all 16 VUDO host functions with the exact signatures registered in
 ;; univrs-vudo vudo/vudo_vm/src/linker.rs, and exports a caller for each.
 ;; Calling through WASM enforces i32/i64 result types at the JS boundary.
 ;; Rebuild: wasm-tools parse abi_all.wat -o abi_all.wasm
@@ -12,6 +12,7 @@
   (import "vudo" "host_network_connect"   (func $n_connect (param i32 i32) (result i64)))
   (import "vudo" "host_network_listen"    (func $n_listen (param i32) (result i64)))
   (import "vudo" "host_network_broadcast" (func $n_broadcast (param i32 i32) (result i64)))
+  (import "vudo" "host_network_recv"      (func $n_recv (param i32 i32) (result i32)))
   (import "vudo" "host_credit_balance"    (func $c_balance (param i32) (result i64)))
   (import "vudo" "host_credit_transfer"   (func $c_transfer (param i32 i32 i64) (result i32)))
   (import "vudo" "host_credit_reserve"    (func $c_reserve (param i32 i64) (result i64)))
@@ -38,6 +39,7 @@
   (func (export "host_network_connect") (result i64) (call $n_connect (i32.const 136) (i32.const 5)))
   (func (export "host_network_listen") (result i64) (call $n_listen (i32.const 8080)))
   (func (export "host_network_broadcast") (result i64) (call $n_broadcast (i32.const 136) (i32.const 5)))
+  (func (export "host_network_recv") (result i32) (call $n_recv (i32.const 512) (i32.const 64)))
   (func (export "host_credit_balance") (result i64) (call $c_balance (i32.const 64)))
   (func (export "host_credit_transfer") (result i32)
     (call $c_transfer (i32.const 64) (i32.const 64) (i64.const 1)))

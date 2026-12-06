@@ -441,7 +441,7 @@ pub fn compile_dol(source: &str) -> Result<JsValue, JsValue> {
                 errors: vec![],
                 warnings: vec![],
                 metadata: CompileMetadata {
-                    version: env!("CARGO_PKG_VERSION").to_string(),
+                    version: env!("DOL_VERSION").to_string(),
                     gene_count,
                     trait_count,
                     constraint_count,
@@ -461,7 +461,7 @@ pub fn compile_dol(source: &str) -> Result<JsValue, JsValue> {
                 errors: vec![convert_parse_error(&err)],
                 warnings: vec![],
                 metadata: CompileMetadata {
-                    version: env!("CARGO_PKG_VERSION").to_string(),
+                    version: env!("DOL_VERSION").to_string(),
                     gene_count: 0,
                     trait_count: 0,
                     constraint_count: 0,
@@ -497,7 +497,7 @@ pub fn compile_and_validate(source: &str) -> Result<JsValue, JsValue> {
                 errors: vec![],
                 warnings,
                 metadata: CompileMetadata {
-                    version: env!("CARGO_PKG_VERSION").to_string(),
+                    version: env!("DOL_VERSION").to_string(),
                     gene_count: if matches!(decl, Declaration::Gene(_)) {
                         1
                     } else {
@@ -537,7 +537,7 @@ pub fn compile_and_validate(source: &str) -> Result<JsValue, JsValue> {
                 errors: vec![convert_parse_error(&err)],
                 warnings: vec![],
                 metadata: CompileMetadata {
-                    version: env!("CARGO_PKG_VERSION").to_string(),
+                    version: env!("DOL_VERSION").to_string(),
                     gene_count: 0,
                     trait_count: 0,
                     constraint_count: 0,
@@ -553,10 +553,58 @@ pub fn compile_and_validate(source: &str) -> Result<JsValue, JsValue> {
     }
 }
 
-/// Get the version of the DOL compiler
+/// Get the version of these bindings (the `dol-wasm` crate).
+///
+/// For the version of the DOL compiler itself use [`dol_version`].
 #[wasm_bindgen]
 pub fn get_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
+}
+
+/// Get the version of the DOL compiler (the `dol` crate, lib `metadol`)
+/// compiled into this module, e.g. `"0.8.3"`.
+#[wasm_bindgen]
+pub fn dol_version() -> String {
+    env!("DOL_VERSION").to_string()
+}
+
+/// Result of parsing a `Spirit.dol` package manifest
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ManifestResult {
+    /// Whether the manifest parsed
+    pub success: bool,
+    /// Spirit name (on success)
+    pub name: Option<String>,
+    /// Spirit version (on success)
+    pub version: Option<String>,
+    /// Spirit docs (on success)
+    pub docs: Option<String>,
+    /// Parse error (on failure)
+    pub error: Option<CompileError>,
+}
+
+/// Parse a `Spirit.dol` package manifest with metadol's manifest parser
+/// (the format `dol-build` reads).
+#[wasm_bindgen]
+pub fn parse_spirit_manifest(source: &str) -> Result<JsValue, JsValue> {
+    let result = match metadol::manifest::parse_spirit_manifest(source) {
+        Ok(m) => ManifestResult {
+            success: true,
+            name: Some(m.name),
+            version: Some(m.version.to_string()),
+            docs: m.docs,
+            error: None,
+        },
+        Err(err) => ManifestResult {
+            success: false,
+            name: None,
+            version: None,
+            docs: None,
+            error: Some(convert_parse_error(&err)),
+        },
+    };
+    serde_wasm_bindgen::to_value(&result)
+        .map_err(|e| JsValue::from_str(&format!("Serialization error: {}", e)))
 }
 
 /// Validate DOL source without full compilation
@@ -768,5 +816,13 @@ gen Unclosed {
     fn test_version() {
         let version = get_version();
         assert!(!version.is_empty());
+    }
+
+    /// The reported DOL version is the exact version pinned in Cargo.toml.
+    #[test]
+    fn dol_version_matches_cargo_toml_pin() {
+        let manifest = include_str!("../Cargo.toml");
+        let pin = format!("dol = {{ version = \"={}\"", dol_version());
+        assert!(manifest.contains(&pin), "Cargo.toml does not pin {pin}");
     }
 }

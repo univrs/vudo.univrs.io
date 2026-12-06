@@ -1,0 +1,46 @@
+// DOL Playground - Try editing this code!
+
+// A Gen defines ontological structure
+gen Calculator {
+    calculator has value
+    calculator has history
+    calculator is stateful
+}
+
+docs {
+    A Calculator gen stores a value and tracks computation history.
+}
+
+// Pure functions compile to WebAssembly
+fun add(a: i64, b: i64) -> i64 {
+    return a + b
+}
+
+fun multiply(x: i64, y: i64) -> i64 {
+    return x * y
+}
+
+// Side effects are explicit: only `sex` code may change state
+sex var last_result: i64 = 0
+
+sex fun record_result(result: i64) -> i64 {
+    last_result = result
+    return result
+}
+
+// Traits define behavioral contracts
+trait Computable {
+    computable is pure
+    computable requires determinism
+}
+
+docs {
+    A computation whose result depends only on its inputs.
+}
+
+// Main entry point (calls a `sex` function, so it is `sex` too)
+sex fun main() -> i64 {
+    let sum = add(40, 2)
+    let product = multiply(6, 7)
+    return record_result(sum + product)
+}

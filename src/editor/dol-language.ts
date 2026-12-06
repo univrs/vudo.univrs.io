@@ -103,12 +103,12 @@ const dolKeywords = {
     'manifest', 'incarnate', 'transcend', 'from', 'as', 'pub', 'use',
   ],
 
-  // Types & Data (20+ keywords) - v0.8.0 keywords first, legacy after
+  // Types & Data (20+ keywords) - current keywords (since 0.8.0) first, legacy after
   types: [
-    'gen', 'gene',  // gen = v0.8.0, gene = legacy
-    'trait', 'rule', 'constraint',  // rule = v0.8.0, constraint = legacy
-    'system', 'evo', 'evolves',  // evo = v0.8.0, evolves = legacy
-    'docs', 'exegesis',  // docs = v0.8.0, exegesis = legacy
+    'gen', 'gene',  // gen = current, gene = legacy
+    'trait', 'rule', 'constraint',  // rule = current, constraint = legacy
+    'system', 'evo', 'evolves',  // evo = current, evolves = legacy
+    'docs', 'exegesis',  // docs = current, exegesis = legacy
     'impl', 'self', 'Self', 'where', 'for',
     'enum', 'struct', 'union', 'type', 'const', 'static', 'mut',
     'let', 'ref', 'move', 'has',

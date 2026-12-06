@@ -1,6 +1,7 @@
 // src/lib/vudo-host.ts
 //
-// In-browser `vudo` WASM import module for DOL 0.8.2 host-calling Spirits.
+// In-browser `vudo` WASM import module for host-calling DOL Spirits
+// (DOL >= 0.8.2; host_network_recv since 0.8.3).
 //
 // ABI source of truth: univrs-vudo `vudo/vudo_vm/src/linker.rs` (`create_linker`),
 // mirrored by univrs-dol `src/wasm/host_abi.rs`. Module name, function names
@@ -18,6 +19,7 @@
 //   host_network_connect     (ap, al) -> i64           DENIED (-1n): no sockets in a browser
 //   host_network_listen      (port) -> i64             DENIED (-1n)
 //   host_network_broadcast   (mp, ml) -> i64           DENIED (-1n): no peer mesh
+//   host_network_recv        (bp, bcap) -> i32         DENIED (-1): no peer mesh
 //   host_credit_balance      (acct) -> i64             DENIED (-1n): no credit ledger
 //   host_credit_transfer     (from, to, amt) -> i32    DENIED (-1)
 //   host_credit_reserve      (acct, amt) -> i64        DENIED (-1n)
@@ -129,6 +131,7 @@ export function createVudoHost(options: VudoHostOptions = {}): VudoHost {
     host_network_connect: denied64('host_network_connect'),
     host_network_listen: denied64('host_network_listen'),
     host_network_broadcast: denied64('host_network_broadcast'),
+    host_network_recv: denied32('host_network_recv'),
 
     host_credit_balance: denied64('host_credit_balance'),
     host_credit_transfer: denied32('host_credit_transfer'),

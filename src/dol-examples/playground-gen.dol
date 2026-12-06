@@ -1,0 +1,8 @@
+gen Counter {
+    counter has value
+    counter has timestamp
+}
+
+docs {
+    A simple counter gen with value and timestamp.
+}

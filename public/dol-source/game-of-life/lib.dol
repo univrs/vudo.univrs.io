@@ -6,7 +6,7 @@ pub use genes.grid.{ Grid, GridConfig }
 pub use spells.rules.{ next_state, apply_b3s23 }
 pub use spells.grid_ops.{ create_grid, tick, get_cell, set_cell }
 pub use spells.patterns.{ Pattern, glider, blinker, block, gosper_glider_gun, place_pattern }
-pub use sex.browser.*
+pub use effects.browser.*
 
 docs {
   Game of Life Spirit - A cellular automaton implementation.

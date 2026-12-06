@@ -1,20 +1,21 @@
 [package]
 name = "dol-wasm"
-version = "0.8.0"
+version = "0.8.3"
 edition = "2021"
 description = "DOL language compiler targeting WebAssembly - thin bindings over metadol"
 authors = ["VUDO Team"]
 license = "MIT"
 
+build = "build.rs"
+
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# Core DOL compiler - single source of truth
-# For local development:
-dol = { path = "../../../univrs-dol", features = ["serde", "wasm-compile"] }
-# For releases, use crates.io:
-# dol = { version = "0.7", features = ["serde", "wasm-compile"] }
+# Core DOL compiler - single source of truth. Pinned to the published crate
+# (exact version) so the browser build is reproducible; build.rs reads the
+# resolved version from Cargo.lock and exposes it as `dol_version()`.
+dol = { version = "=0.8.3", default-features = false, features = ["serde", "wasm-compile"] }
 
 # Serialization
 serde = { version = "1.0", features = ["derive"] }

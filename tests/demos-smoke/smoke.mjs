@@ -36,13 +36,21 @@ const server = process.env.SMOKE_BASE_URL
 const base = process.env.SMOKE_BASE_URL ?? server.resolvedUrls.local[0];
 // The /play verifier's unit oracle (Rust-generated fixtures) gates the
 // browser checks: a verifier that accepts tampered packages fails here.
-try {
-  execFileSync(process.execPath, ['--test', join(root, 'tests/play-verify/verify.test.mjs')], { stdio: ['ignore', 'pipe', 'inherit'] });
-  console.log('ok   play verifier unit tests (tests/play-verify)');
-} catch (e) {
-  console.log(e.stdout?.toString() ?? '');
-  console.log('FAIL play verifier unit tests (tests/play-verify)');
-  process.exit(1);
+// The committed DOL browser build must be the recorded dol release, and every
+// DOL example the site shows must compile with it.
+for (const [name, args] of [
+  ['play verifier unit tests (tests/play-verify)', ['--test', join(root, 'tests/play-verify/verify.test.mjs')]],
+  ['DOL browser build (scripts/check-dol-wasm.mjs)', [join(root, 'scripts/check-dol-wasm.mjs')]],
+  ['DOL examples compile (tests/dol-examples)', ['--test', join(root, 'tests/dol-examples/compile.test.mjs')]],
+]) {
+  try {
+    execFileSync(process.execPath, args, { stdio: ['ignore', 'pipe', 'inherit'] });
+    console.log(`ok   ${name}`);
+  } catch (e) {
+    console.log(e.stdout?.toString() ?? '');
+    console.log(`FAIL ${name}`);
+    process.exit(1);
+  }
 }
 
 const browser = await chromium.launch();
@@ -95,9 +103,18 @@ const spa = async (page) => {
   if (!(await page.$('#root > *'))) throw new Error('SPA did not render');
 };
 
+// The compiler label names the DOL release the loaded wasm reports.
+const dolPin = readFileSync(join(root, 'packages/dol-wasm/Cargo.toml'), 'utf8').match(/^dol = \{ version = "=([^"]+)"/m)[1];
+const dolLabel = async (page) => {
+  await spa(page);
+  const want = `DOL ${dolPin} (browser build)`;
+  await page.waitForFunction((w) => document.querySelector('[data-testid="dol-compiler-label"]')?.textContent?.trim() === w, want, { timeout: 15000 })
+    .catch(async () => { throw new Error(`compiler label is "${await page.textContent('[data-testid="dol-compiler-label"]').catch(() => null)}", want "${want}"`); });
+};
+
 try {
-  await visit('/', { assert: spa });
-  await visit('/editor', { assert: spa });
+  await visit('/', { assert: dolLabel });
+  await visit('/editor', { assert: dolLabel });
   await visit('/learn', { assert: spa });
   await visit('/demos/game-of-life', { settle: 2500, assert: spa });
 

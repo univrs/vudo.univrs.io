@@ -2,50 +2,12 @@ import { useState, useCallback, useEffect, useMemo } from 'react';
 import { DOLEditor } from '../components/editor/DOLEditor';
 import { OutputPanel } from '../components/editor/OutputPanel';
 import { StatusBar } from '../components/editor/StatusBar';
-import { useCompiler, CompileStatus as HookCompileStatus } from '../hooks/useCompiler';
+import { useCompiler, compilerLabel, CompileStatus as HookCompileStatus } from '../hooks/useCompiler';
 import { useIdentity } from '../hooks/useIdentity';
 import { simulateExecution, executeWasm, ExecutionResult } from '../lib/sandbox';
+import editorDefaultDol from '../dol-examples/editor-default.dol?raw';
 
-const DEFAULT_CODE = `// DOL Playground - Try editing this code!
-
-// A Gen defines ontological structure
-gen Calculator {
-    calculator has value
-    calculator has history
-    calculator is stateful
-}
-
-docs {
-    A Calculator gen stores a value and tracks computation history.
-}
-
-// Pure functions compile to WebAssembly
-fun add(a: i64, b: i64) -> i64 {
-    return a + b
-}
-
-fun multiply(x: i64, y: i64) -> i64 {
-    return x * y
-}
-
-// Side-effect functions for I/O
-sex fun log_result(result: i64) {
-    emit calculation_complete(result)
-}
-
-// Traits define behavioral contracts
-trait Computable {
-    computable is pure
-    computable requires determinism
-}
-
-// Main entry point
-fun main() {
-    let sum = add(40, 2)
-    let product = multiply(6, 7)
-    log_result(sum)
-    return sum
-}`;
+const DEFAULT_CODE = editorDefaultDol;
 
 type CompileStatus = 'ready' | 'compiling' | 'success' | 'error';
 
@@ -372,6 +334,7 @@ export function Editor() {
         status={status}
         compileTime={compileTime}
         error={error || undefined}
+        compilerLabel={compilerLabel(compiler.compilerState, compiler.dolVersion)}
       />
     </div>
   );

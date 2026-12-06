@@ -1,0 +1,8 @@
+trait Identifiable {
+    entity has identity
+    identity is unique
+}
+
+docs {
+    Trait for entities that have unique identity.
+}
