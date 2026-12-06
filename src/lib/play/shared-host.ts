@@ -32,8 +32,19 @@ export const loadWebGL2 = () => load(`${SHARED}gpu-webgl2.js`);
 /**
  * A known conformance session for a published wasm: the cube demo's scripted
  * input (demos/cube/scripts.js) and the univrs-dol golden it must reach.
- * Matched by the SHA-256 of the vendored cube.wasm in demos/cube/vendor.lock.json.
+ * Matched by the SHA-256 of the vendored cube.wasm in demos/cube/vendor.lock.json,
+ * or of another cube build known to reach the same golden (KNOWN_CUBE_BUILDS).
  */
+
+/**
+ * Other builds of the cube world verified to reach the cube golden
+ * (b4bffdcb… @ tick 634) with the scripted session. Revendoring changes the
+ * vendored wasm; published packages keep their own bytes, so they are listed.
+ */
+export const KNOWN_CUBE_BUILDS: Record<string, string> = {
+  '4756eb70bff874b5fddb3a47ceaca33016c3f0562e68b956cc1f421aa05564e1': 'univrs-dol cube.wasm before world_id_ptr (dol 420e819); vendored at univrs-vudo 9af1567',
+  '9d7016e1d6e59f709ac7e0a4c3b591affa6f56a228d847e12e133c0ad47d016b': 'vudo new --template world at univrs-vudo 7035c8c; published as cube@0.1.0 (package 559d6935…), node run 2026-12-06 reached the golden',
+};
 export interface Conformance {
   id: string;
   wasmSha256: string;
@@ -46,7 +57,7 @@ export async function findConformance(wasmSha256: string): Promise<Conformance |
   try {
     const lock = await (await fetch('/demos/cube/vendor.lock.json')).json();
     const entry = (lock.files as { vendored: string; sha256: string }[]).find((f) => f.vendored === 'vendor/cube.wasm');
-    if (!entry || entry.sha256 !== wasmSha256) return null;
+    if (!entry || (entry.sha256 !== wasmSha256 && !(wasmSha256 in KNOWN_CUBE_BUILDS))) return null;
     const { GUESTS } = await load('/demos/cube/guests.js');
     const golden = (GUESTS as { id: string; golden?: { file: string; tick: number } }[]).find((g) => g.id === 'cube')?.golden;
     if (!golden) return null;

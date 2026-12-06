@@ -1,7 +1,7 @@
 {
   "repo": "https://github.com/univrs/vudo",
-  "commit": "9af15675c3409b80df67e9b5cc77276a10272998",
-  "commit_date": "2026-12-05T16:21:38-06:00",
+  "commit": "5a2e9294971b119e34c4ec4b7f3cfa00a2ffbd40",
+  "commit_date": "2026-12-05T20:55:40-06:00",
   "catalog": true,
   "demos": [
     {
@@ -85,8 +85,39 @@
           "inspector"
         ]
       },
-      "lede": "One seeded star system, from a 1 m avatar to 1010 m, in i64 sectors of 1024 m. Every number on this page is read from the guest's own exports: state_hash_ptr, inspect, snapshot, set_replay. RFC 0003 §3.5 · §8 · §11.2 · §12 · §14 (P5).",
+      "lede": "One seeded star system, from a 1 m avatar to 1010 m, in i64 sectors of 1024 m. The tick, entity count, state hash, camera sector and local position and the WorldId come from the guest's own exports (world_tick, state_hash_ptr, inspect, world_id_ptr); time travel uses snapshot, restore and set_replay. The fps, zoom, precision and timings are this page's own measurements. RFC 0003 §3.5 · §8 · §9.2 · §11.2 · §12 · §14 (P5).",
       "thumb": "thumb.webp",
+      "runner": true
+    },
+    {
+      "id": "player",
+      "meta": {
+        "id": "player",
+        "title": "World player (vudo serve)",
+        "summary": "The page vudo serve embeds: a world Spirit with WebGPU/WebGL2, live input, HUD hash, inspector and timeline, and the vudo.toml sessions replayed rendered against their goldens.",
+        "spirit": "cube",
+        "phase": "P5",
+        "rfc": [
+          "§3.5",
+          "§8",
+          "§11.2",
+          "§14"
+        ],
+        "entry": "index.html",
+        "runner": "run.mjs",
+        "order": 50,
+        "tags": [
+          "player",
+          "vudo-serve",
+          "webgpu",
+          "webgl2",
+          "replay",
+          "inspector",
+          "time-travel"
+        ]
+      },
+      "lede": "The project's world Spirit in the browser vudo_world_v1 host: WebGPU, or WebGL2 when WebGPU is missing, live input, the committed state hash every frame, and the vudo.toml sessions replayed on a manual clock against their goldens, exactly as vudo test drives them. RFC 0004 D1c; RFC 0003 §3.5, §8, §11.2, §14.",
+      "thumb": null,
       "runner": true
     },
     {
