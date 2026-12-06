@@ -258,6 +258,22 @@ export function init() {
 }
 
 /**
+ * Parse a `Spirit.dol` package manifest with metadol's manifest parser
+ * (the format `dol-build` reads).
+ * @param {string} source
+ * @returns {any}
+ */
+export function parse_spirit_manifest(source) {
+    const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.parse_spirit_manifest(ptr0, len0);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * Validate DOL source without full compilation
  * Returns true if the source is syntactically valid
  * @param {string} source

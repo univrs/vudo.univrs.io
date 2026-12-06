@@ -568,6 +568,45 @@ pub fn dol_version() -> String {
     env!("DOL_VERSION").to_string()
 }
 
+/// Result of parsing a `Spirit.dol` package manifest
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ManifestResult {
+    /// Whether the manifest parsed
+    pub success: bool,
+    /// Spirit name (on success)
+    pub name: Option<String>,
+    /// Spirit version (on success)
+    pub version: Option<String>,
+    /// Spirit docs (on success)
+    pub docs: Option<String>,
+    /// Parse error (on failure)
+    pub error: Option<CompileError>,
+}
+
+/// Parse a `Spirit.dol` package manifest with metadol's manifest parser
+/// (the format `dol-build` reads).
+#[wasm_bindgen]
+pub fn parse_spirit_manifest(source: &str) -> Result<JsValue, JsValue> {
+    let result = match metadol::manifest::parse_spirit_manifest(source) {
+        Ok(m) => ManifestResult {
+            success: true,
+            name: Some(m.name),
+            version: Some(m.version.to_string()),
+            docs: m.docs,
+            error: None,
+        },
+        Err(err) => ManifestResult {
+            success: false,
+            name: None,
+            version: None,
+            docs: None,
+            error: Some(convert_parse_error(&err)),
+        },
+    };
+    serde_wasm_bindgen::to_value(&result)
+        .map_err(|e| JsValue::from_str(&format!("Serialization error: {}", e)))
+}
+
 /// Validate DOL source without full compilation
 /// Returns true if the source is syntactically valid
 #[wasm_bindgen]

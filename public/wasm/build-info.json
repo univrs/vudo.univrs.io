@@ -7,8 +7,8 @@
   "wasm_bindgen": "0.2.106",
   "build": "packages/dol-wasm/build.sh (wasm-pack build --release --target web -- --locked)",
   "sha256": {
-    "dol_wasm_bg.wasm": "3126e41c409695e76e7935ce64b823b1b44326ef71820d0e7d1e700bab92931a",
-    "dol_wasm.js": "edabfa5d06b744dd7d1b264becbcf9c33136360e25c0546d85fb5a42a8807fa4",
-    "dol_wasm.d.ts": "5bb48f16ec9935357e9404bfe741512beddcf7ec738b74e4e0805535c6d88d94"
+    "dol_wasm_bg.wasm": "25bcc3fc693025bbac87cfdada05fcb23538b7ca31e68017d611f2ceb4eb5495",
+    "dol_wasm.js": "33ccef6b7446d665c6cd59f3a5d14ef99283fcb46c30cfdf052c3afc45724a79",
+    "dol_wasm.d.ts": "743cb65dbb2de2d68abdba97336d84389bc60f354d65200a654ce455c8bdc52f"
   }
 }

@@ -78,6 +78,12 @@ export function get_version(): string;
 export function init(): void;
 
 /**
+ * Parse a `Spirit.dol` package manifest with metadol's manifest parser
+ * (the format `dol-build` reads).
+ */
+export function parse_spirit_manifest(source: string): any;
+
+/**
  * Validate DOL source without full compilation
  * Returns true if the source is syntactically valid
  */
@@ -94,6 +100,7 @@ export interface InitOutput {
   readonly dol_version: () => [number, number];
   readonly format_dol: (a: number, b: number) => [number, number];
   readonly init: () => void;
+  readonly parse_spirit_manifest: (a: number, b: number) => [number, number, number];
   readonly validate_dol: (a: number, b: number) => number;
   readonly get_version: () => [number, number];
   readonly __wbindgen_malloc: (a: number, b: number) => number;
