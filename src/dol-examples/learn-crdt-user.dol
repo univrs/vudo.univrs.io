@@ -1,12 +1,17 @@
 gen User {
-  id: UUID @crdt(immutable)           // Set once, never changes
-  name: String @crdt(lww)             // Last writer wins
-  tags: Set<String> @crdt(or_set)     // Add wins over remove
-  balance: Int @crdt(pn_counter)      // Increments accumulate
-  bio: RichText @crdt(peritext)       // Rich text merge
-}
+  @crdt(immutable) has id: string          // Set once, never changes
+  @crdt(lww) has name: string              // Last writer wins
+  @crdt(or_set) has tags: Set<string>      // Add wins over remove
+  @crdt(pn_counter) has balance: i64       // Increments accumulate
+  @crdt(peritext) has bio: string          // Rich text merge
 
-constraint NonNegativeBalance on User {
-  require: self.balance >= 0
-  on_merge_violation: reject_operation
+  // A merge that would drive the balance negative is rejected
+  rule non_negative_balance {
+    balance >= 0
+  }
+
+  docs {
+    A user profile replicated across peers. Each field's @crdt annotation
+    names the strategy that merges concurrent edits to it.
+  }
 }

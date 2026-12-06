@@ -1,3 +1,7 @@
-sex fun log_message(msg: string) {
-    print(msg)
+// A bodiless `sex fun` imports a VUDO host function
+sex fun host_log(level: i64, msg: string) -> i64
+
+// Side effects are explicit: only `sex` functions may call the host
+sex fun log_message(msg: string) -> i64 {
+    return host_log(1, msg)
 }
