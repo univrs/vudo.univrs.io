@@ -9,6 +9,16 @@ export interface CompileResult {
   ast?: object;
 }
 
+/** Whether the in-browser DOL compiler (public/wasm/dol_wasm*) loaded. */
+export type CompilerState = 'loading' | 'loaded' | 'unavailable';
+
+/** Label naming the loaded DOL compiler, e.g. "DOL 0.8.3 (browser build)". */
+export function compilerLabel(state: CompilerState, dolVersion: string | null): string {
+  if (state === 'loading') return 'Loading DOL compiler…';
+  if (state === 'unavailable') return 'DOL compiler not loaded';
+  return dolVersion ? `DOL ${dolVersion} (browser build)` : 'DOL (browser build)';
+}
+
 export interface UseCompilerReturn {
   compile: (source: string) => Promise<void>;
   status: CompileStatus;
@@ -16,6 +26,10 @@ export interface UseCompilerReturn {
   error: string | null;
   compileTime: number | null;
   isReady: boolean;
+  /** Load state of the DOL compiler WASM inside the worker. */
+  compilerState: CompilerState;
+  /** DOL release reported by the loaded compiler (`dol_version()`). */
+  dolVersion: string | null;
 }
 
 export function useCompiler(): UseCompilerReturn {
@@ -24,6 +38,8 @@ export function useCompiler(): UseCompilerReturn {
   const [error, setError] = useState<string | null>(null);
   const [compileTime, setCompileTime] = useState<number | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const [compilerState, setCompilerState] = useState<CompilerState>('loading');
+  const [dolVersion, setDolVersion] = useState<string | null>(null);
 
   const workerRef = useRef<Worker | null>(null);
   const requestIdRef = useRef(0);
@@ -39,7 +55,10 @@ export function useCompiler(): UseCompilerReturn {
       workerRef.current.onmessage = (e) => {
         const { type, success, output, error: workerError, compileTime: time } = e.data;
 
-        if (type === 'result') {
+        if (type === 'compiler') {
+          setCompilerState(e.data.loaded ? 'loaded' : 'unavailable');
+          setDolVersion(e.data.version ?? null);
+        } else if (type === 'result') {
           setCompileTime(time);
           if (success) {
             setResult(output);
@@ -57,12 +76,14 @@ export function useCompiler(): UseCompilerReturn {
         console.error('Worker error:', e);
         setError('Compiler worker failed');
         setStatus('error');
+        setCompilerState('unavailable');
       };
 
       setIsReady(true);
     } catch (err) {
       console.error('Failed to create worker:', err);
       setIsReady(false);
+      setCompilerState('unavailable');
     }
 
     return () => {
@@ -117,5 +138,7 @@ export function useCompiler(): UseCompilerReturn {
     error,
     compileTime,
     isReady,
+    compilerState,
+    dolVersion,
   };
 }

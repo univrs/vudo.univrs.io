@@ -1,0 +1,14 @@
+{
+  "dol_version": "0.8.3",
+  "dol_source": "crates.io",
+  "dol_wasm_version": "0.8.3",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "wasm_pack": "wasm-pack 0.13.1",
+  "wasm_bindgen": "0.2.106",
+  "build": "packages/dol-wasm/build.sh (wasm-pack build --release --target web -- --locked)",
+  "sha256": {
+    "dol_wasm_bg.wasm": "25bcc3fc693025bbac87cfdada05fcb23538b7ca31e68017d611f2ceb4eb5495",
+    "dol_wasm.js": "33ccef6b7446d665c6cd59f3a5d14ef99283fcb46c30cfdf052c3afc45724a79",
+    "dol_wasm.d.ts": "743cb65dbb2de2d68abdba97336d84389bc60f354d65200a654ce455c8bdc52f"
+  }
+}

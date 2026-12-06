@@ -1,0 +1,8 @@
+rule Positive {
+    value is positive
+    value never negative
+}
+
+docs {
+    Ensures values are always positive.
+}

@@ -12,6 +12,7 @@ import {
   analyzeEcosystem,
   EnergySystemMetrics,
 } from '../../lib/wasm/thermodynamic';
+import eroeiDol from '../../dol-examples/learn-eroei.dol?raw';
 
 export function ThermodynamicEconomics() {
   const [wasmReady, setWasmReady] = useState(false);
@@ -107,23 +108,7 @@ function IntroSection({ onNext }: { onNext: () => void }) {
 
       <CodeBlock
         title="DOL Schema (eroei.dol)"
-        code={`gen EnergySystemMetrics {
-    has total_output_kwh: f64
-    has total_input_kwh: f64
-    has component_count: i32
-
-    rule positive_output {
-        this.total_output_kwh >= 0.0
-    }
-
-    fun system_eroei() -> f64 {
-        return this.total_output_kwh / this.total_input_kwh
-    }
-
-    fun is_viable() -> bool {
-        return this.system_eroei() >= 7.0
-    }
-}`}
+        code={eroeiDol.trimEnd()}
       />
 
       <CodeBlock

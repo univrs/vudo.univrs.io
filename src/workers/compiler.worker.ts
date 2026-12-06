@@ -53,7 +53,7 @@ async function executeWasm(bytecode: Uint8Array, ast: object[]): Promise<Executi
             console.log(`[WASM] emit event ${eventId}: ${value}`);
           }
         },
-        // DOL 0.8.2 host-calling Spirits import from module "vudo"
+        // Host-calling Spirits (DOL >= 0.8.2) import from module "vudo"
         [VUDO_MODULE]: host.imports,
       }
     );
@@ -344,11 +344,12 @@ self.onmessage = async (e: MessageEvent<CompileRequest>) => {
   }
 };
 
-// Simple DOL v0.8.0 syntax validator as fallback
+// Simple DOL syntax validator as fallback (used only when the DOL compiler
+// WASM fails to load)
 function validateDolSyntax(source: string): { valid: boolean; error?: string; ast?: object[] } {
   // Check for spirit, gen/gene declaration
   const hasSpirit = source.includes('spirit');
-  const hasGen = /\bgen\s/.test(source) || source.includes('gene');  // Support both v0.8.0 'gen' and legacy 'gene'
+  const hasGen = /\bgen\s/.test(source) || source.includes('gene');  // Support both 'gen' and legacy 'gene'
   const hasFun = /\bfun\s/.test(source);
   const hasSexFun = /\bsex\s+fun\s/.test(source);
 
@@ -388,13 +389,13 @@ function validateDolSyntax(source: string): { valid: boolean; error?: string; as
   const hasMatches = source.matchAll(/has\s+(\w+)\s*:/g);
   const fields = Array.from(hasMatches).map(m => ({ type: 'Field', name: m[1] }));
 
-  // Parse rules/constraints (support both v0.8.0 'rule' and legacy 'constraint')
+  // Parse rules/constraints (support both 'rule' and legacy 'constraint')
   const ruleMatches = source.matchAll(/(?:rule|constraint)\s+(\w+)\s*{/g);
   const rules = Array.from(ruleMatches).map(m => ({ type: 'Rule', name: m[1] }));
 
   // Parse spirit with version
   const spiritMatch = source.match(/spirit\s+(\w+)\s*(@[\d.]+)?/);
-  // Support both v0.8.0 'gen' and legacy 'gene'
+  // Support both 'gen' and legacy 'gene'
   const genMatch = source.match(/(?:gen|gene)\s+(\w+)/);
 
   if (spiritMatch) {
@@ -420,5 +421,12 @@ function validateDolSyntax(source: string): { valid: boolean; error?: string; as
 
   return { valid: true, ast };
 }
+
+// Load the compiler eagerly and report which DOL release it is, so the UI
+// shows the real version (or that the compiler failed to load).
+initWasm().then((loaded) => {
+  const version = loaded && typeof wasmModule?.dol_version === 'function' ? String(wasmModule.dol_version()) : null;
+  self.postMessage({ type: 'compiler', loaded, version });
+});
 
 export {};

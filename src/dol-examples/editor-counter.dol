@@ -1,0 +1,32 @@
+// DOL 0.8.3 - A Gen with fields and methods, plus explicit side effects
+gen Counter {
+  has value: i64
+
+  // Methods read the gen's fields by name and stay pure
+  fun get() -> i64 {
+    return value
+  }
+
+  fun next() -> i64 {
+    return value + 1
+  }
+
+  docs {
+    A counter whose methods read its value without side effects.
+  }
+}
+
+// Mutable state lives in an explicit `sex var`
+sex var ticks: i64 = 0
+
+// Effectful function - mutates state, so it must be marked `sex`
+sex fun tick() -> i64 {
+  ticks = ticks + 1
+  return ticks
+}
+
+// Entry point
+sex fun main() -> i64 {
+  let c = Counter { value: 41 }
+  return c.value + tick()
+}
