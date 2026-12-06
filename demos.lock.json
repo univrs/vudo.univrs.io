@@ -1,9 +1,9 @@
 {
   "repo": "https://github.com/univrs/vudo",
-  "commit": "5a2e9294971b119e34c4ec4b7f3cfa00a2ffbd40",
-  "synced_at": "2026-12-06T02:57:00.613Z",
+  "commit": "f3a86586a6fe7cfcf1c95d1b053165305de8207c",
+  "synced_at": "2026-12-06T04:30:54.905Z",
   "files": {
-    "_index.json": "de9f2fcb52e9a0713354730f8f653f6e41216c7dc88cca9e3e1e2cfbf1c577d3",
+    "_index.json": "13cb5e96044aee466e140eda8894424aa76eabac22b3fb863d4c2fa3fbbbaf59",
     "_shared/abi-toml.js": "790c9333c7d719e225d622feb46b5a088b6d92fb817bf5eacbe4377fbb721f3d",
     "_shared/browser-io.js": "46d2df4f4e3180b0b3167c42f283515e7e933521d3aa13d560b48233f36ac342",
     "_shared/gpu-common.js": "8117a44b5aeb751fdb3f2f7daf5d6134d7b34b94bfcd114f0b450a1fc88083f8",
@@ -117,7 +117,7 @@
     "player/last-run.json": "6298e14e651c87e21ce3bc00267fe06d855457135a3f58bfaae9ca04c629d540",
     "player/player.js": "6b303b43bfa43cbac20f30cbf806b89903e9d6c9ed441a43d0bcfd272340845b",
     "player/project.json": "303b9873d9feb58fa2a6f34cffe224c51239fafa71d668e8e4f1009beccdc713",
-    "player/run.mjs": "1398399d03c818b26f923c666bb0b680939045a24bfab01de6260bd206aa3831",
+    "player/run.mjs": "9563dd99e9670d13a21f1cc65a1c5e530296c9f800f1bcf4e4b4e32adef93505",
     "player/session.js": "57389a14bc31c9aa92d920a72a0a04889772fa3d6ea7377a9432a2b541c05767",
     "player/session.script.json": "56160f2e8d30817ea5c84a27c7512345516a18ab836834a1ca086e26e05cdd53",
     "revendor.mjs": "b5cbe00bdb9b3db414a138ecb65d5e68cdcf91cdc8c4833c2293ee21bffc851b",
