@@ -1,7 +1,19 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-const tutorials = [
+type Tutorial = {
+  id: string;
+  title: string;
+  description: string;
+  difficulty: string;
+  duration: string;
+  tags: string[];
+  icon: string;
+  featured: boolean;
+  comingSoon?: boolean;
+};
+
+const tutorials: Tutorial[] = [
   {
     id: 'crdt',
     title: 'Local-First & CRDTs',
@@ -25,13 +37,12 @@ const tutorials = [
   {
     id: 'spirit-architecture',
     title: 'Spirit Architecture',
-    description: 'Understand how Spirits compile from DOL to Rust to WASM and execute in the VUDO runtime.',
+    description: 'Follow a Spirit from DOL through the vudo CLI: build, sign, publish, then host it on nexus.univrs.io, play it verified in your browser, and grow Sprouts.',
     difficulty: 'Advanced',
-    duration: '30 min',
-    tags: ['Spirits', 'WASM', 'Runtime'],
+    duration: '35 min',
+    tags: ['Spirits', 'vudo CLI', 'Nexus', 'Sprouts'],
     icon: '🔮',
     featured: false,
-    comingSoon: true,
   },
 ];
 
@@ -98,17 +109,19 @@ export function Learn() {
         >
           <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">The Spirit Pipeline</h2>
           <p className="text-sm text-[var(--text-muted)] mb-6">
-            Planned — not implemented end-to-end: the demos here run WASM built from hand-written Rust
-            that implements their DOL schemas, not from <code>dol-codegen</code> output.
+            Live today: DOL compiles straight to WASM, <code>vudo publish</code> signs it, and nexus.univrs.io hosts it.{' '}
+            <Link to="/learn/spirit-architecture" className="text-[#e8c25a] hover:underline">Walk through it →</Link>
           </p>
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center">
-            <PipelineStep icon="📜" label="DOL Schema" sublabel="Type-safe definitions" />
+            <PipelineStep icon="📜" label="DOL Source" sublabel="main.dol / world.dol" />
             <Arrow />
-            <PipelineStep icon="🦀" label="Rust Codegen" sublabel="Native performance" />
+            <PipelineStep icon="📦" label="WASM Module" sublabel="vudo build, no Rust step" />
             <Arrow />
-            <PipelineStep icon="📦" label="WASM Module" sublabel="56 KB bundle" />
+            <PipelineStep icon="✍️" label="Signed Package" sublabel="vudo publish, Ed25519" />
             <Arrow />
-            <PipelineStep icon="🌐" label="Browser/CLI" sublabel="Universal runtime" />
+            <PipelineStep icon="🍄" label="Nexus Mesh" sublabel="nexus.univrs.io" />
+            <Arrow />
+            <PipelineStep icon="🌐" label="Browser/Node" sublabel="/play · vudo summon" />
           </div>
         </motion.div>
       </section>

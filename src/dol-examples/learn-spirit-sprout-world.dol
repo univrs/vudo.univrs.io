@@ -1,0 +1,25 @@
+// worlds/spirits/sprout/world.dol (excerpt): DOL declares the world's
+// shapes and constants; the build turns them into Rust constants.
+module spirit.sprout @ 0.1.0
+
+gen sprout.session {
+  has ticks: u32 = 360
+  has dt_us: i64 = 16667
+}
+
+docs {
+  The growth session of seed-script.mjs: ticks + 1 frames of dt_us each.
+  The first frame delivers the seed and starts the clock, and every later
+  frame runs one tick (16667 us x 60 is 1000020 units, so the remainder
+  never adds a tick within the session). The session ends on tick ticks.
+}
+
+rule sprout.deterministic {
+  state_hash matches seed
+}
+
+docs {
+  Integer only: the network depends only on the seed and the tick it was
+  committed on, so every host (native, vudo run and test, the browser
+  host, a nexus node) reaches the same state hash for the same session.
+}
