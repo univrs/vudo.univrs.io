@@ -137,6 +137,8 @@ try {
       for (const want of ['href="/play/c0e6d2699ca2e4a9b4cc8c2c69e895bac2ae20e0d9b6fb577b53fc9d61f3fa93"', 'vudo publish', 'imagine.univrs.io', 'Not yet']) {
         if (!html.includes(want)) throw new Error(`/learn/spirit-architecture is missing ${want}`);
       }
+      // RFC 0005 0.1.3: Phase 1b (email change, recovery addresses, account deletion) is live.
+      if (/account deletion are not built yet/.test(html)) throw new Error('/learn/spirit-architecture still says Phase 1b is not built');
     },
   });
   await visit('/demos/game-of-life', { settle: 2500, assert: spa });
