@@ -6,6 +6,7 @@ import { Editor } from './pages/Editor';
 import { Learn } from './pages/learn/Learn';
 import { CRDT } from './pages/learn/CRDT';
 import { ThermodynamicEconomics } from './pages/learn/ThermodynamicEconomics';
+import { SpiritArchitecture } from './pages/learn/SpiritArchitecture';
 import { Demos } from './pages/demos/Demos';
 import { GameOfLife } from './pages/demos/game-of-life/GameOfLife';
 import { Play } from './pages/play/Play';
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/learn" element={<Learn />} />
           <Route path="/learn/crdt" element={<CRDT />} />
           <Route path="/learn/thermodynamic-economics" element={<ThermodynamicEconomics />} />
+          <Route path="/learn/spirit-architecture" element={<SpiritArchitecture />} />
           <Route path="/demos" element={<Demos />} />
           <Route path="/demos/game-of-life" element={<GameOfLife />} />
           {/* Published Spirits from a DOLOS node, verified in the browser (RFC 0004 D4c) */}

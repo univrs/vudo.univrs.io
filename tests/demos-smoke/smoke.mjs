@@ -115,7 +115,30 @@ const dolLabel = async (page) => {
 try {
   await visit('/', { assert: dolLabel });
   await visit('/editor', { assert: dolLabel });
-  await visit('/learn', { assert: spa });
+  await visit('/learn', {
+    assert: async (page) => {
+      await spa(page);
+      if (!(await page.$('a[href="/learn/spirit-architecture"]'))) throw new Error('/learn has no Spirit Architecture link');
+      if ((await page.content()).includes('Coming Soon')) throw new Error('/learn still shows a Coming Soon card');
+    },
+  });
+  // Spirit Architecture: every tab renders; links point at the real player and mesh.
+  await visit('/learn/spirit-architecture', {
+    assert: async (page) => {
+      await spa(page);
+      const tabs = await page.$$('[data-testid="spirit-tab"]');
+      if (tabs.length !== 7) throw new Error(`expected 7 tabs, found ${tabs.length}`);
+      let html = '';
+      for (const tab of tabs) {
+        await tab.click();
+        if (!(await page.$('[data-testid="spirit-section"] h2'))) throw new Error(`tab "${await tab.textContent()}" rendered no section`);
+        html += await page.content();
+      }
+      for (const want of ['href="/play/c0e6d2699ca2e4a9b4cc8c2c69e895bac2ae20e0d9b6fb577b53fc9d61f3fa93"', 'vudo publish', 'imagine.univrs.io', 'Not yet']) {
+        if (!html.includes(want)) throw new Error(`/learn/spirit-architecture is missing ${want}`);
+      }
+    },
+  });
   await visit('/demos/game-of-life', { settle: 2500, assert: spa });
 
   await visit('/demos', {
