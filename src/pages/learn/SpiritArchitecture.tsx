@@ -5,7 +5,8 @@ import helloSpiritDol from '../../dol-examples/learn-spirit-hello.dol?raw';
 import sproutWorldDol from '../../dol-examples/learn-spirit-sprout-world.dol?raw';
 
 // Every fact on this page is checked against code on main (univrs/vudo,
-// univrs/dol, univrs/network, imagine) or the live mesh on 2026-12-06.
+// univrs/dol, univrs/network, imagine) or the live mesh on 2026-12-06;
+// identity (Section 6) follows RFC 0005 0.1.2 and the dol identity guide (2026-12-07).
 // Commands come from univrs/vudo docs/tutorials, which were run verbatim.
 
 type Section = 'spirit' | 'dol' | 'build' | 'publish' | 'nexus' | 'sprouts' | 'gaps';
@@ -50,7 +51,7 @@ export function SpiritArchitecture() {
           </p>
           <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#e8c25a]/10 text-[#e8c25a] text-sm">
             <span className="w-2 h-2 rounded-full bg-[#e8c25a]" />
-            Live on nexus.univrs.io · DOL 0.8.3 · checked 2026-12-06
+            Live on nexus.univrs.io · DOL 0.8.3 · checked 2026-12-07
           </div>
         </motion.div>
       </section>
@@ -456,16 +457,19 @@ function SproutsSection({ onNext }: { onNext: () => void }) {
       </div>
 
       <div className="space-y-3">
-        <FlowStep n={1} title="Summon" body="On imagine.univrs.io you ask for a Sprout. The server draws a random seed, so a birth is anonymous and nothing in it is derived from your email." />
-        <FlowStep n={2} title="Watch it grow" body="Your browser runs sprout.wasm on that seed and draws the network as it grows." />
-        <FlowStep n={3} title="Witness" body="A nexus node replays the same session and returns its state hash. The page says the two runs are identical only when the hashes match. Witnessing records a birth; it never makes anyone the owner." />
-        <FlowStep n={4} title="Share" body={'Share links use the public sprout_id, which is SHA-256("univrs.sprout.id.v1" ‖ 0x00 ‖ seed), at /sprout/<sprout_id>. The seed itself stays out of the URL.'} />
+        <FlowStep n={1} title="Summon, anonymously" body="On imagine.univrs.io you can grow a Sprout without signing in. The server draws a random seed, so nothing about the birth is derived from your email." />
+        <FlowStep n={2} title="Or sign in for a lasting Sprout" body="Sign in with a 6-digit code sent to your email. Only after the code checks out does the server derive your lasting seed from that verified email, so the same email always grows the same Sprout. Your Sprouts are listed on /me, each one private, unlisted or public." />
+        <FlowStep n={3} title="Watch it grow" body="Your browser runs sprout.wasm on the seed and draws the network as it grows." />
+        <FlowStep n={4} title="Witness" body="A nexus node runs the same published package (sprout@0.1.0, pinned by its content hash) on the same seed. The page says the two runs are identical only when the state hashes match. Witnessing proves the Sprout grew honestly; it never makes anyone the owner." />
+        <FlowStep n={5} title="Share" body={'Share links use the public sprout_id, which is SHA-256("univrs.sprout.id.v1" ‖ 0x00 ‖ seed), at /sprout/<sprout_id>. The seed itself stays out of the URL.'} />
       </div>
 
       <InfoBox title="A Spirit is never an identity" variant="info">
-        Identity is specified in RFC 0005. A Sprout is linked <em>to</em> an account but is never the account. Watching
-        or witnessing a Sprout gives no ownership. Ownership comes only from claiming it after you verify a credential
-        such as an email code. This keeps seeds, hashes and share links from ever being used as logins.
+        Identity is specified in RFC 0005. Your account, your email and your Sprout are three different things: a
+        Sprout belongs <em>to</em> an account but is never the account, and watching or witnessing one gives no
+        ownership. A lasting seed is only ever derived after you prove you control the email. That closes the hole
+        where anyone could grow, or unmask, the Sprout behind someone else's address. Your email never appears in a
+        Sprout page, a network record or a log.
       </InfoBox>
 
       <a
@@ -516,8 +520,10 @@ const GAPS: { area: string; items: string[] }[] = [
   {
     area: 'Sprouts and identity',
     items: [
+      'Email codes are the only way to sign in. Whoever controls your mailbox can sign in as you, until passkeys arrive (RFC 0005 Phase 2).',
+      'Changing your email, recovery addresses and self-service account deletion are not built yet (Phase 1b and later).',
       'An anonymously born Sprout cannot be claimed yet. The claim mechanism is still an open question in RFC 0005.',
-      'Passkeys, pairwise identities and signed name records are later phases of RFC 0005.',
+      'Nodes still gate writes with a shared login. Signed identity assertions, per-service pseudonyms and namespaces for author keys are later phases.',
     ],
   },
 ];
@@ -553,7 +559,9 @@ function GapsSection() {
         <a href="https://github.com/univrs/vudo/tree/main/docs/tutorials" target="_blank" rel="noreferrer" className="text-[#e8c25a] hover:underline">univrs/vudo docs/tutorials</a>.
         The design is in the DOL RFCs:{' '}
         <a href="https://github.com/univrs/dol/blob/main/worlds/RFC/0004-spirit-developer-path.md" target="_blank" rel="noreferrer" className="text-[#e8c25a] hover:underline">RFC 0004</a>{' '}
-        (the Spirit developer path). For worlds you can open right now, see <Link to="/demos" className="text-[#e8c25a] hover:underline">Demos</Link>.
+        (the Spirit developer path) and{' '}
+        <a href="https://github.com/univrs/dol/blob/main/worlds/RFC/0005-principal-identity.md" target="_blank" rel="noreferrer" className="text-[#e8c25a] hover:underline">RFC 0005</a>{' '}
+        (identity). For worlds you can open right now, see <Link to="/demos" className="text-[#e8c25a] hover:underline">Demos</Link>.
       </InfoBox>
     </motion.div>
   );
