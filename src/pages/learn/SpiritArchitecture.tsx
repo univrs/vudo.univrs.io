@@ -6,7 +6,7 @@ import sproutWorldDol from '../../dol-examples/learn-spirit-sprout-world.dol?raw
 
 // Every fact on this page is checked against code on main (univrs/vudo,
 // univrs/dol, univrs/network, imagine) or the live mesh on 2026-12-06;
-// identity (Section 6) follows RFC 0005 0.1.2 and the dol identity guide (2026-12-07).
+// identity (Sections 6-7) follows RFC 0005 0.1.3 and the dol identity guide (2026-12-07).
 // Commands come from univrs/vudo docs/tutorials, which were run verbatim.
 
 type Section = 'spirit' | 'dol' | 'build' | 'publish' | 'nexus' | 'sprouts' | 'gaps';
@@ -521,7 +521,6 @@ const GAPS: { area: string; items: string[] }[] = [
     area: 'Sprouts and identity',
     items: [
       'Email codes are the only way to sign in. Whoever controls your mailbox can sign in as you, until passkeys arrive (RFC 0005 Phase 2).',
-      'Changing your email, recovery addresses and self-service account deletion are not built yet (Phase 1b and later).',
       'An anonymously born Sprout cannot be claimed yet. The claim mechanism is still an open question in RFC 0005.',
       'Nodes still gate writes with a shared login. Signed identity assertions, per-service pseudonyms and namespaces for author keys are later phases.',
     ],
