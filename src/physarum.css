@@ -44,21 +44,21 @@
 
 /* Light mode overrides for Physarum components */
 .light {
-    --vudo-void: #faf8f0;
-    --vudo-substrate: #f4efe2;
-    --vudo-mycelium: #7a6a32;
-    --vudo-cytoplasm: #b9a06c;
+    --vudo-void: #fdfdfd;
+    --vudo-substrate: #f7f7f7;
+    --vudo-mycelium: #5f4100;
+    --vudo-cytoplasm: #4d3202;
     --vudo-inactive: #d4cab0;
 
     --vudo-compute: #7a6a32;
     --vudo-storage: #b9a06c;
     --vudo-bandwidth: #5a1320;
 
-    --vudo-text: #221d12;
-    --vudo-text-dim: #4a4232;
+    --vudo-text: #06070a;
+    --vudo-text-dim: #2c2e31;
     --vudo-border: rgba(122, 106, 50, 0.3);
     --vudo-glow: rgba(122, 106, 50, 0.2);
-    --vudo-surface: #ffffff;
+    --vudo-surface: #fdfdfd;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

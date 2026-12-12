@@ -1,6 +1,15 @@
 import { motion } from "framer-motion";
 import { VevePattern } from "./VevePattern";
 
+// Phase colours are the dark-theme values of these theme variables; text uses the
+// variable so light mode gets its darker, legible counterpart.
+const TEXT_COLOR: Record<string, string> = {
+    "#e8c25a": "var(--glow-green)",
+    "#b9a06c": "var(--glow-purple)",
+    "#f4d77c": "var(--glow-gold)",
+};
+const textColor = (hex: string) => TEXT_COLOR[hex] ?? hex;
+
 interface Milestone {
     quarter: string;
     title: string;
@@ -163,7 +172,7 @@ function MilestoneCard({
             <div className={isActive ? "opacity-100" : "opacity-60"}>
                 <span
                     className="text-xs tracking-wider uppercase"
-                    style={{ color }}
+                    style={{ color: textColor(color) }}
                 >
                     {milestone.quarter} {isComplete && "✓"}
                 </span>
@@ -201,7 +210,7 @@ function YearSection({ data, index }: { data: YearData; index: number }) {
                 <div>
                     <h3
                         className="text-3xl font-light tracking-wider"
-                        style={{ color: data.color }}
+                        style={{ color: textColor(data.color) }}
                     >
                         YEAR {data.year}: {data.name}
                     </h3>

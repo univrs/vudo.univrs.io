@@ -19,15 +19,15 @@
 }
 
 .light {
-    --bg-primary: #faf8f0;
-    --bg-surface: #ffffff;
-    --text-primary: #221d12;
-    --text-secondary: #4a4232;
-    --text-muted: #6b6353;
-    --glow-green: #7a6a32;
-    --glow-purple: #b9a06c;
-    --glow-gold: #7a6a32;
-    --border-color: rgba(122, 106, 50, 0.3);
+    --bg-primary: #fdfdfd;
+    --bg-surface: #f7f7f7;
+    --text-primary: #06070a;
+    --text-secondary: #2c2e31;
+    --text-muted: #3d3f43;
+    --glow-green: #5f4100;
+    --glow-purple: #503f22;
+    --glow-gold: #4d3202;
+    --border-color: #dedede;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -276,3 +276,40 @@ a {
 .demo-badge-fail { color: #f08a78; border-color: rgba(224, 108, 90, 0.6); background: rgba(224, 108, 90, 0.1); }
 .light .demo-badge-pass { color: #2f6b2f; border-color: rgba(47, 107, 47, 0.45); background: rgba(47, 107, 47, 0.08); }
 .light .demo-badge-fail { color: #a8321f; border-color: rgba(168, 50, 31, 0.5); background: rgba(168, 50, 31, 0.08); }
+
+/* ═══════════════════════════════════════════════════════════════
+   Light mode legibility: remaining hard-coded dark-theme text colours
+   (shared Univrs light palette; every value >= 7:1 on the light surfaces)
+   ═══════════════════════════════════════════════════════════════ */
+.light .text-\[\#e8c25a\]\/90 { color: var(--glow-green); }
+.light .text-\[\#b9a06c\],
+.light .text-\[\#b9a06c\]\/80 { color: var(--glow-purple); }
+.light .text-\[\#f4d77c\],
+.light .text-\[\#f4d77c\]\/80 { color: var(--glow-gold); }
+.light .text-red-400,
+.light .text-red-500 { color: #8f2a1a; }
+.light .text-green-400 { color: #2b5e2b; }
+.light .text-yellow-400,
+.light .text-yellow-500,
+.light .text-amber-400 { color: #5e4a00; }
+.light .text-cyan-300,
+.light .text-cyan-400 { color: #0b5563; }
+.light .text-blue-400 { color: #1d4f91; }
+.light .text-pink-400 { color: #7d2350; }
+.light .text-purple-400 { color: #5b3a8c; }
+/* Solid black code panels (thermodynamic economics) become light panels */
+.light .bg-black { background-color: #f3f3f3; }
+/* Dark demo panels (game of life) become light panels; cyan label darkened */
+.light .bg-\[\#1a1a12\] { background-color: var(--bg-surface); }
+.light .hover\:bg-\[\#1a1a12\]\/80:hover { background-color: #efefef; }
+.light .text-\[\#00bfff\] { color: #0b5563; }
+.light .bg-\[\#0c0c0a\]\/50 { background-color: var(--bg-surface); }
+.light .bg-black\/30,
+.light .bg-black\/40,
+.light .bg-black\/50 { background-color: rgba(0, 0, 0, 0.04); }
+.light .text-\[\#b9a06c\]\/70 { color: var(--glow-purple); }
+.light .text-\[\#f08a78\],
+.light .text-\[\#ff4444\] { color: #8f2a1a; }
+.light .text-\[\#9fd89f\] { color: #2b5e2b; }
+/* Dimmed (future/coming-soon) items: 60% opacity is too faint for dark text on light */
+.light .opacity-60 { opacity: 0.85; }

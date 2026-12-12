@@ -14,7 +14,8 @@
     "test:dol-examples": "node --test tests/dol-examples/compile.test.mjs",
     "demos:sync": "node scripts/sync-demos.mjs",
     "demos:check": "node scripts/sync-demos.mjs --check",
-    "deploy": "wrangler pages deploy dist"
+    "deploy": "wrangler pages deploy dist",
+    "test:light": "node --test tests/light-mode/contrast.test.mjs"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
