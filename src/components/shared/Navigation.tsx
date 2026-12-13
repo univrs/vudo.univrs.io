@@ -16,21 +16,21 @@ export function Navigation() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-surface)]/95 backdrop-blur-sm border-b border-[var(--border-color)]">
       <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
         {/* Left: Logo */}
-        <Link to="/" className="flex items-center gap-2 text-[var(--glow-green)] font-bold text-xl tracking-tight font-display">
+        <Link to="/" aria-label="VUDO home" className="flex shrink-0 items-center gap-2 text-[var(--glow-green)] font-bold text-xl tracking-tight font-display">
           <img
             src="/sunlion-medallion.webp"
             alt=""
             className="w-8 h-8 rounded-full"
             style={{ animation: 'spin 220s linear infinite' }}
           />
-          VUDO
+          <span className="hidden sm:inline">VUDO</span>
         </Link>
 
-        {/* Center: Navigation Links */}
-        <div className="flex items-center gap-4">
+        {/* Center: Navigation Links (scroll sideways on phones instead of spilling off-screen) */}
+        <div className="flex min-w-0 items-center gap-1 sm:gap-4 mx-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link
             to="/learn"
-            className={`px-3 py-1.5 text-sm font-medium rounded transition-colors ${
+            className={`inline-flex shrink-0 items-center px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
               isLearn
                 ? 'text-[var(--glow-green)] bg-[var(--glow-green)]/10'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]'
@@ -40,7 +40,7 @@ export function Navigation() {
           </Link>
           <Link
             to="/demos"
-            className={`px-3 py-1.5 text-sm font-medium rounded transition-colors ${
+            className={`inline-flex shrink-0 items-center px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
               isDemos
                 ? 'text-[var(--glow-green)] bg-[var(--glow-green)]/10'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]'
@@ -50,7 +50,7 @@ export function Navigation() {
           </Link>
           <Link
             to="/editor"
-            className={`px-3 py-1.5 text-sm font-medium rounded transition-colors ${
+            className={`inline-flex shrink-0 items-center px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
               isEditor
                 ? 'text-[var(--glow-green)] bg-[var(--glow-green)]/10'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]'
@@ -62,7 +62,7 @@ export function Navigation() {
             href="https://learn.univrs.io"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 text-sm font-medium rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)] flex items-center gap-1"
+            className="inline-flex shrink-0 items-center gap-1 px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]"
           >
             Docs
             <svg className="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -71,14 +71,14 @@ export function Navigation() {
           </a>
           <a
             href="/about.html"
-            className="px-3 py-1.5 text-sm font-medium rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]"
+            className="inline-flex shrink-0 items-center px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]"
           >
             About
           </a>
         </div>
 
         {/* Right: Connect + Theme Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {isLoading ? (
             <span className="px-3 py-1 text-xs font-mono text-[var(--text-muted)]">
               ...
@@ -86,11 +86,12 @@ export function Navigation() {
           ) : nodeId ? (
             <button
               onClick={() => setShowId(!showId)}
-              className="px-3 py-1 text-xs font-mono rounded border border-[var(--glow-green)]/40 text-[var(--glow-green)] hover:bg-[var(--glow-green)]/5 transition-colors flex items-center gap-2"
+              className="px-3 py-1 text-xs font-mono rounded border border-[var(--glow-green)]/40 text-[var(--glow-green)] hover:bg-[var(--glow-green)]/5 transition-colors flex items-center justify-center gap-2"
               title={nodeId}
+              aria-label={showId ? `Node ${nodeId}` : 'Connected'}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--glow-green)] animate-pulse" />
-              {showId ? nodeId.slice(0, 8) + '...' : 'Connected'}
+              <span className="hidden sm:inline">{showId ? nodeId.slice(0, 8) + '...' : 'Connected'}</span>
             </button>
           ) : (
             <button className="px-3 py-1 text-xs font-medium rounded border border-[var(--glow-green)]/40 text-[var(--glow-green)]/80 hover:text-[var(--glow-green)] hover:border-[var(--glow-green)]/60 hover:bg-[var(--glow-green)]/5 transition-colors">
