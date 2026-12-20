@@ -4,6 +4,7 @@
 // This runs on dist/demos/ after the build instead: it maps the shared soul tokens and the few hard-coded
 // colours, removes the mycelium canvas, uses the site's light/dark switch, and swaps the gold lion for this site's.
 // Colours that carry meaning (entity kinds in _shared/overlay.js, the Nexus Polis lines) are left alone.
+import { versionLinks } from './version-links.mjs';
 import { copyFileSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -97,5 +98,8 @@ export function dressDemos(dir) {
 export const nexusDemos = () => ({
   name: 'nexus-demos',
   apply: 'build',
-  closeBundle: () => dressDemos(join(process.cwd(), 'dist/demos')),
+  closeBundle: () => {
+    dressDemos(join(process.cwd(), 'dist/demos'));
+    versionLinks(join(process.cwd(), 'dist'));
+  },
 });
