@@ -39,7 +39,9 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  .wrap{position:relative}
+  /* 3D network of nodes and edges behind this page only */
+  #universe{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:2}
 
   /* ── typography roles ── */
   .eyebrow{
@@ -63,6 +65,7 @@
     justify-content:center;
     text-align:center;
     padding:7rem 1.5rem 4rem;
+    perspective:1100px;
   }
   .hero-stage{
     transform-style:preserve-3d;
@@ -251,6 +254,7 @@
     <script src="/nexus-theme.js" data-auto></script>
 </head>
 <body>
+<canvas id="universe" aria-hidden="true"></canvas>
 
 <div class="wrap">
 <!-- ════ HERO ════ -->
@@ -308,19 +312,19 @@
       <p>Where industrial capitalism rewards competition, extraction, and hierarchy, mycelial systems reward <strong>cooperation, regeneration, and circulation</strong>. Creditworthiness is measured by your verifiable contribution to community health — reputation instead of bureaucracy, mutual credit instead of central debt. This is not fantasy. It is documented, at scale, for decades:</p>
     </div>
     <div class="cards">
-      <article class="card" tabindex="0">
+      <article class="card tilt" tabindex="0">
         <p class="flag">🇮🇹 Sardinia · Sardex</p>
         <p class="num"><span class="count" data-to="50" data-prefix="€" data-suffix="M+">€0</span></p>
         <p class="name">Interest-free mutual credit</p>
         <p class="desc">4,000+ businesses transacting yearly with 1:1 Euro tax equivalency.</p>
       </article>
-      <article class="card" tabindex="0">
+      <article class="card tilt" tabindex="0">
         <p class="flag">🇪🇸 Basque Country · Mondragon</p>
         <p class="num"><span class="count" data-to="70000" data-suffix="+">0</span></p>
         <p class="name">Worker-owners</p>
         <p class="desc">257 cooperatives with 3:1–9:1 wage ratios, where corporations run 350:1.</p>
       </article>
-      <article class="card" tabindex="0">
+      <article class="card tilt" tabindex="0">
         <p class="flag">🇨🇭 Switzerland · WIR Bank</p>
         <p class="num"><span class="count" data-to="90" data-suffix="+ yrs">0</span></p>
         <p class="name">Democratic banking</p>
@@ -368,14 +372,14 @@
   <section class="movement reveal">
     <div class="mhead"><span class="numeral">✦</span><h2>The ethos, in <em>plain words</em></h2></div>
     <div class="ethos">
-      <div class="tenet"><p class="t-n">01</p><h3>Flow over ownership</h3><p>You are a channel through which thoughts and resources pass — not a vault that hoards them.</p></div>
-      <div class="tenet"><p class="t-n">02</p><h3>Regenerate, don't extract</h3><p>Every system should leave its environment richer than it found it.</p></div>
-      <div class="tenet"><p class="t-n">03</p><h3>Distribute infrastructure</h3><p>We change topology, not just policy. Power follows the network's shape.</p></div>
-      <div class="tenet"><p class="t-n">04</p><h3>Trust is the currency</h3><p>Reputation, contribution, and care are the collateral of a mycelial economy.</p></div>
-      <div class="tenet"><p class="t-n">05</p><h3>Sovereignty is plural</h3><p>Data, identity, finance, computation, knowledge, creativity — owned by those who live them.</p></div>
-      <div class="tenet"><p class="t-n">06</p><h3>Federate at human scale</h3><p>Many small, healthy communities woven together — like Mondragon, not one vast hierarchy.</p></div>
-      <div class="tenet"><p class="t-n">07</p><h3>Build for the displaced</h3><p>The test of any tool is whether it serves someone who has lost stable institutions.</p></div>
-      <div class="tenet"><p class="t-n">08</p><h3>Let emergence surprise you</h3><p>Success is when something arises that we could not have designed.</p></div>
+      <div class="tenet tilt"><p class="t-n">01</p><h3>Flow over ownership</h3><p>You are a channel through which thoughts and resources pass — not a vault that hoards them.</p></div>
+      <div class="tenet tilt"><p class="t-n">02</p><h3>Regenerate, don't extract</h3><p>Every system should leave its environment richer than it found it.</p></div>
+      <div class="tenet tilt"><p class="t-n">03</p><h3>Distribute infrastructure</h3><p>We change topology, not just policy. Power follows the network's shape.</p></div>
+      <div class="tenet tilt"><p class="t-n">04</p><h3>Trust is the currency</h3><p>Reputation, contribution, and care are the collateral of a mycelial economy.</p></div>
+      <div class="tenet tilt"><p class="t-n">05</p><h3>Sovereignty is plural</h3><p>Data, identity, finance, computation, knowledge, creativity — owned by those who live them.</p></div>
+      <div class="tenet tilt"><p class="t-n">06</p><h3>Federate at human scale</h3><p>Many small, healthy communities woven together — like Mondragon, not one vast hierarchy.</p></div>
+      <div class="tenet tilt"><p class="t-n">07</p><h3>Build for the displaced</h3><p>The test of any tool is whether it serves someone who has lost stable institutions.</p></div>
+      <div class="tenet tilt"><p class="t-n">08</p><h3>Let emergence surprise you</h3><p>Success is when something arises that we could not have designed.</p></div>
     </div>
   </section>
 
@@ -432,6 +436,162 @@
   }, {threshold:0.6});
   document.querySelectorAll('.count').forEach(el=>cio.observe(el));
 })();
+
+/* universe:start */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ───────── 3D network on canvas ───────── */
+  const canvas = document.getElementById('universe');
+  const ctx = canvas.getContext('2d');
+  let wide, W, H, DPR, cx, cy, R;
+  let nodes = [], edges = [], particles = [];
+  let line, gold, ink;                              // theme colours as "r g b"
+  function colours(){
+    const css = getComputedStyle(document.documentElement);
+    [line, gold, ink] = ['--nx-tint-rgb','--nx-champagne-rgb','--nx-ink-rgb'].map(k=>css.getPropertyValue(k).trim());
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    wide = innerWidth;                              // phones resize as the address bar hides: ignore height-only changes
+    W = canvas.width = innerWidth * DPR;
+    H = canvas.height = innerHeight * DPR;
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
+    cx = W/2; cy = H*0.46; R = Math.min(W,H)*0.85; // wide enough to surround the title
+  }
+
+  function build(){
+    nodes = []; edges = []; particles = [];
+    const N = innerWidth < 700 ? 46 : 80;
+    // distribute points in a 3d shell (fibonacci sphere) + jitter
+    for(let i=0;i<N;i++){
+      const phi = Math.acos(1 - 2*(i+0.5)/N);
+      const theta = Math.PI*(1+Math.sqrt(5))*i;
+      const r = R*(0.55 + Math.random()*0.5);
+      nodes.push({
+        x: r*Math.sin(phi)*Math.cos(theta),
+        y: r*Math.sin(phi)*Math.sin(theta),
+        z: r*Math.cos(phi),
+        pulse: Math.random()*Math.PI*2,
+        need: Math.random()           // dimmer nodes "need" nutrients
+      });
+    }
+    // connect each node to nearest neighbours → mycelial threads
+    for(let i=0;i<nodes.length;i++){
+      const d = nodes.map((n,j)=>({j,dist:dist3(nodes[i],n)})).filter(o=>o.j!==i);
+      d.sort((a,b)=>a.dist-b.dist);
+      const k = 2 + (Math.random()*2|0);
+      for(let m=0;m<k;m++){
+        const j = d[m].j;
+        if(!edges.some(e=>(e.a===j&&e.b===i)||(e.a===i&&e.b===j)))
+          edges.push({a:i,b:j});
+      }
+    }
+    // nutrient particles travelling along edges toward the needier node
+    const P = innerWidth < 700 ? 16 : 30;
+    for(let i=0;i<P;i++) particles.push(spawn());
+  }
+  function spawn(){
+    const e = edges[(Math.random()*edges.length)|0];
+    // flow from the less-needy (brighter) to the more-needy (dimmer) node
+    const from = nodes[e.a].need > nodes[e.b].need ? e.b : e.a;
+    const to   = from===e.a ? e.b : e.a;
+    return {from, to, t:Math.random(), spd:0.0025+Math.random()*0.004};
+  }
+  function dist3(a,b){const dx=a.x-b.x,dy=a.y-b.y,dz=a.z-b.z;return Math.sqrt(dx*dx+dy*dy+dz*dz);}
+
+  let ax=0, ay=0, tax=0, tay=0, t=0;
+  function project(n, ca,sa,cb,sb){
+    // rotate around Y then X
+    let x = n.x*ca - n.z*sa;
+    let z = n.x*sa + n.z*ca;
+    let y = n.y*cb - z*sb;
+    z = n.y*sb + z*cb;
+    const persp = 620*DPR / (620*DPR + z + R);
+    return {sx: cx + x*persp, sy: cy + y*persp, scale: persp, z};
+  }
+
+  function frame(){
+    t += 0.004;
+    // gentle auto-rotation + easing toward pointer-driven tilt
+    ax += 0.0016; ay += (tay - ay)*0.05; const bx = -0.5 + (tax)*0.4 + Math.sin(t*0.4)*0.05;
+    const ca=Math.cos(ax+ay), sa=Math.sin(ax+ay), cb=Math.cos(bx), sb=Math.sin(bx);
+    ctx.clearRect(0,0,W,H);
+    // step back behind the long text once the opening has scrolled past
+    ctx.globalAlpha = Math.max(0.35, 1 - scrollY/innerHeight*0.65);
+
+    const pr = nodes.map(n=>project(n,ca,sa,cb,sb));
+
+    // edges (threads)
+    ctx.lineWidth = DPR*0.6;
+    for(const e of edges){
+      const A=pr[e.a], B=pr[e.b];
+      const depth = (A.scale+B.scale)/2;
+      ctx.strokeStyle = `rgb(${line} / ${0.12+depth*0.28})`;
+      ctx.beginPath(); ctx.moveTo(A.sx,A.sy); ctx.lineTo(B.sx,B.sy); ctx.stroke();
+    }
+    // nodes (spores)
+    for(let i=0;i<nodes.length;i++){
+      const p=pr[i], n=nodes[i];
+      const glow = 0.5+0.5*Math.sin(t*2+n.pulse);
+      const rad = (2.3+glow*1.6)*p.scale*DPR;
+      const bright = 0.25 + (1-n.need)*0.5;
+      ctx.beginPath();
+      ctx.fillStyle=`rgb(${i%3 ? gold : ink} / ${Math.min(1,(bright+0.25)*p.scale)})`;
+      ctx.arc(p.sx,p.sy,rad,0,7); ctx.fill();
+    }
+    // nutrient particles flowing toward needier nodes
+    for(const part of particles){
+      part.t += part.spd;
+      if(part.t>=1){ Object.assign(part, spawn()); }
+      const A=pr[part.from], B=pr[part.to];
+      const x=A.sx+(B.sx-A.sx)*part.t, y=A.sy+(B.sy-A.sy)*part.t;
+      const sc=A.scale+(B.scale-A.scale)*part.t;
+      ctx.beginPath();
+      ctx.fillStyle=`rgb(${ink} / ${0.7*sc})`;
+      ctx.arc(x,y,2.0*sc*DPR,0,7); ctx.fill();
+    }
+
+    if (!reduce) requestAnimationFrame(frame);
+  }
+
+  // pointer tilt for the whole network
+  window.addEventListener('pointermove', e=>{
+    tax = (e.clientX/innerWidth - 0.5);
+    tay = (e.clientY/innerHeight - 0.5)*0.6;
+  }, {passive:true});
+
+  function init(){ colours(); resize(); build(); if(reduce){frame();} else {requestAnimationFrame(frame);} }
+  let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ if(innerWidth===wide) return; resize();build(); if(reduce) frame(); },200);});
+  document.addEventListener('nx-theme',()=>{ colours(); if(reduce) frame(); });
+  init();
+
+  /* ───────── hero 3D parallax ───────── */
+  const stage = document.getElementById('heroStage');
+  const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine && !reduce){
+    window.addEventListener('pointermove', e=>{
+      const rx = (e.clientY/innerHeight - 0.5)*-9;
+      const ry = (e.clientX/innerWidth - 0.5)*12;
+      stage.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }, {passive:true});
+  }
+
+  /* ───────── 3D tilt on cards / tenets ───────── */
+  if(fine && !reduce){
+    document.querySelectorAll('.tilt').forEach(card=>{
+      card.addEventListener('pointermove', e=>{
+        const r=card.getBoundingClientRect();
+        const px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+        card.style.transform=`rotateX(${py*-10}deg) rotateY(${px*12}deg) translateZ(6px)`;
+  });
+      card.addEventListener('pointerleave', ()=>{ card.style.transform=''; });
+    });
+  }
+})();
+/* universe:end */
 </script>
 </body>
 </html>
