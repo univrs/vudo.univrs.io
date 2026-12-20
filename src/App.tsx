@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ThemeProvider } from './contexts/ThemeContext';
 import { Navigation } from './components/shared/Navigation';
 import { Landing } from './pages/Landing';
 import { Editor } from './pages/Editor';
@@ -13,7 +12,6 @@ import { Play } from './pages/play/Play';
 
 export default function App() {
   return (
-    <ThemeProvider>
       <BrowserRouter>
         <Navigation />
         <Routes>
@@ -32,6 +30,5 @@ export default function App() {
           <Route path="/play/:author/:spec" element={<Play />} />
         </Routes>
       </BrowserRouter>
-    </ThemeProvider>
   );
 }

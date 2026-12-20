@@ -15,7 +15,7 @@
     "demos:sync": "node scripts/sync-demos.mjs",
     "demos:check": "node scripts/sync-demos.mjs --check",
     "deploy": "wrangler pages deploy dist",
-    "test:light": "node --test tests/light-mode/contrast.test.mjs",
+    "test:palette": "node --test tests/palette/palette.test.mjs",
     "test:nav": "NODE_PATH=${NODE_PATH:-$HOME/repos/tools/playwright/node_modules} node tests/nav-alignment/nav.mjs"
   },
   "dependencies": {

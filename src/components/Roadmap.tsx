@@ -1,15 +1,6 @@
 import { motion } from "framer-motion";
 import { VevePattern } from "./VevePattern";
 
-// Phase colours are the dark-theme values of these theme variables; text uses the
-// variable so light mode gets its darker, legible counterpart.
-const TEXT_COLOR: Record<string, string> = {
-    "#e8c25a": "var(--glow-green)",
-    "#b9a06c": "var(--glow-purple)",
-    "#f4d77c": "var(--glow-gold)",
-};
-const textColor = (hex: string) => TEXT_COLOR[hex] ?? hex;
-
 interface Milestone {
     quarter: string;
     title: string;
@@ -30,7 +21,7 @@ const roadmapData: YearData[] = [
         year: 1,
         name: "GENESIS",
         tagline: "The language that writes itself",
-        color: "#e8c25a",
+        color: "#7D6530",
         milestones: [
             {
                 quarter: "Q1",
@@ -62,7 +53,7 @@ const roadmapData: YearData[] = [
         year: 2,
         name: "MANIFESTATION",
         tagline: "The machine that runs Spirits",
-        color: "#b9a06c",
+        color: "#7D6530",
         milestones: [
             {
                 quarter: "Q1",
@@ -94,7 +85,7 @@ const roadmapData: YearData[] = [
         year: 3,
         name: "EMERGENCE",
         tagline: "The garden that grows itself",
-        color: "#f4d77c",
+        color: "#7D6530",
         milestones: [
             {
                 quarter: "Q1",
@@ -145,17 +136,17 @@ function MilestoneCard({
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
         >
-            <div className="absolute left-[11px] top-6 bottom-0 w-px bg-white/10" />
+            <div className="absolute left-[11px] top-6 bottom-0 w-px bg-[var(--bg-hover)]" />
 
             <div
                 className="absolute left-0 top-1.5 w-6 h-6 rounded-full border-2 flex items-center justify-center"
                 style={{
-                    borderColor: isActive ? color : "rgba(255,255,255,0.2)",
+                    borderColor: isActive ? color : "rgba(201, 179, 126, 0.2)",
                     backgroundColor: isComplete ? color : isCurrent ? color + "20" : "transparent",
                 }}
             >
                 {isComplete && (
-                    <svg className="w-3 h-3 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <svg className="w-3 h-3 text-[#F8F7F2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                 )}
@@ -172,12 +163,12 @@ function MilestoneCard({
             <div className={isActive ? "opacity-100" : "opacity-60"}>
                 <span
                     className="text-xs tracking-wider uppercase"
-                    style={{ color: textColor(color) }}
+                    style={{ color: color }}
                 >
                     {milestone.quarter} {isComplete && "✓"}
                 </span>
-                <h4 className="text-lg text-white mt-1">{milestone.title}</h4>
-                <p className="text-sm text-white/50 mt-1">
+                <h4 className="text-lg text-[var(--text-primary)] mt-1">{milestone.title}</h4>
+                <p className="text-sm text-[var(--text-muted)] mt-1">
                     {milestone.description}
                 </p>
             </div>
@@ -210,11 +201,11 @@ function YearSection({ data, index }: { data: YearData; index: number }) {
                 <div>
                     <h3
                         className="text-3xl font-light tracking-wider"
-                        style={{ color: textColor(data.color) }}
+                        style={{ color: data.color }}
                     >
                         YEAR {data.year}: {data.name}
                     </h3>
-                    <p className="text-white/50 italic mt-1">
+                    <p className="text-[var(--text-muted)] italic mt-1">
                         &quot;{data.tagline}&quot;
                     </p>
                 </div>
@@ -244,10 +235,10 @@ export function Roadmap() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-sm tracking-[0.3em] uppercase text-[#f4d77c]/80 mb-4">
+                    <h2 className="text-sm tracking-[0.3em] uppercase text-[#7D6530] mb-4">
                         The Path to Imaginarium
                     </h2>
-                    <p className="text-3xl md:text-4xl text-white/90 font-light">
+                    <p className="text-3xl md:text-4xl text-[var(--text-primary)] font-light">
                         Three years from seed to garden
                     </p>
                 </motion.div>
@@ -272,11 +263,11 @@ export function Roadmap() {
                     <VevePattern
                         type="loa"
                         size={100}
-                        color="#f4d77c"
+                        color="#7D6530"
                         className="mx-auto mb-6"
                         delay={1}
                     />
-                    <p className="text-xl text-white/60 italic">
+                    <p className="text-xl text-[var(--text-muted)] italic">
                         &quot;Systems designed to evolve and adapt to
                         change.&quot;
                     </p>

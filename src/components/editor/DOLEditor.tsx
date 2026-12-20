@@ -18,20 +18,20 @@ export function DOLEditor({ value, onChange }: DOLEditorProps) {
     monaco.languages.setMonarchTokensProvider(DOL_LANGUAGE_ID, dolTokensProvider);
 
     // Register VUDO theme
-    monaco.editor.defineTheme('vudo-dark', vudoTheme);
+    monaco.editor.defineTheme('vudo', vudoTheme);
   };
 
   return (
     <Editor
       height="100%"
       language={DOL_LANGUAGE_ID}
-      theme="vudo-dark"
+      theme="vudo"
       value={value || DEFAULT_CODE}
       onChange={(v) => onChange(v || '')}
       beforeMount={handleEditorWillMount}
       options={{
         fontSize: 14,
-        fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
+        fontFamily: "Inter, system-ui, sans-serif",
         minimap: { enabled: false },
         scrollBeyondLastLine: false,
         padding: { top: 16, bottom: 16 },

@@ -77,7 +77,7 @@ export function OutputPanel({ output, error, isCompiling, isExecuting = false }:
       }
       // Default
       return (
-        <div key={index} className="text-[var(--glow-green)]/80">
+        <div key={index} className="text-[var(--glow-green)]">
           {line}
         </div>
       );
@@ -95,7 +95,7 @@ export function OutputPanel({ output, error, isCompiling, isExecuting = false }:
           {isWorking ? (
             <>
               <motion.div
-                className="w-2 h-2 rounded-full bg-amber-400"
+                className="w-2 h-2 rounded-full bg-[#0B1F44]"
                 animate={{ opacity: [1, 0.3, 1] }}
                 transition={{
                   duration: 0.6,

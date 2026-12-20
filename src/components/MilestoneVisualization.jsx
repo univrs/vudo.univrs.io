@@ -7,8 +7,8 @@ const MilestoneVisualization = () => {
     { id: 1, name: "Parser", status: "complete", tests: 150, color: "#22c55e" },
     { id: 2, name: "HIR + VM", status: "complete", tests: 868, color: "#22c55e" },
     { id: 3, name: "MLIR → WASM", status: "complete", tests: 50, color: "#22c55e" },
-    { id: 4, name: "ENR Network", status: "active", tests: 0, color: "#f59e0b" },
-    { id: 5, name: "Imaginarium", status: "pending", tests: 0, color: "#6b7280" },
+    { id: 4, name: "ENR Network", status: "active", tests: 0, color: "#7D6530" },
+    { id: 5, name: "Imaginarium", status: "pending", tests: 0, color: "#6B7280" },
   ];
   
   const enrSubsystems = [
@@ -27,7 +27,7 @@ const MilestoneVisualization = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 p-8 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 p-8 text-[var(--text-primary)]">
       {/* Header */}
       <div className="text-center mb-12">
         <div className="text-6xl mb-4">🍄</div>
@@ -41,7 +41,7 @@ const MilestoneVisualization = () => {
       </div>
 
       {/* Proof Section */}
-      <div className="max-w-2xl mx-auto mb-12 bg-black/40 rounded-xl p-6 border border-green-500/30">
+      <div className="max-w-2xl mx-auto mb-12 bg-[var(--bg-hover)] rounded-xl p-6 border border-green-500/30">
         <div className="font-mono text-sm">
           <div className="text-gray-500">$ wasmtime run --invoke add add.wasm 5 7</div>
           <div className="text-green-400 text-3xl font-bold mt-2">12</div>
@@ -89,7 +89,7 @@ const MilestoneVisualization = () => {
         <h2 className="text-xl font-semibold mb-6 text-center">Repository Ecosystem</h2>
         <div className="grid grid-cols-4 gap-4">
           {repos.map(repo => (
-            <div key={repo.name} className="bg-black/30 rounded-lg p-4 border border-purple-500/30">
+            <div key={repo.name} className="bg-[var(--bg-hover)] rounded-lg p-4 border border-purple-500/30">
               <div className="text-2xl mb-2">{repo.status}</div>
               <div className="font-mono text-sm text-purple-300">{repo.name}</div>
               <div className="text-xs text-gray-500 mt-1">{repo.desc}</div>
@@ -108,7 +108,7 @@ const MilestoneVisualization = () => {
           {enrSubsystems.map(sys => (
             <div 
               key={sys.name}
-              className={`bg-black/30 rounded-lg p-4 border text-center ${
+              className={`bg-[var(--bg-hover)] rounded-lg p-4 border text-center ${
                 sys.status === 'active' ? 'border-amber-500/50' : 'border-gray-600/30'
               }`}
             >

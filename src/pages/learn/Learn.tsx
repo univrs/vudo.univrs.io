@@ -57,7 +57,7 @@ export function Learn() {
           transition={{ duration: 0.5 }}
         >
           <h1 className="text-4xl md:text-5xl font-bold text-[var(--text-primary)] mb-4">
-            Learn <span className="text-[#e8c25a]">VUDO</span>
+            Learn <span className="text-[#7D6530]">VUDO</span>
           </h1>
           <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
             Interactive tutorials built around DOL schemas, Rust and WASM.
@@ -79,17 +79,17 @@ export function Learn() {
               {tutorial.comingSoon ? (
                 <div className="h-full p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] opacity-60">
                   <TutorialCardContent tutorial={tutorial} />
-                  <div className="mt-4 inline-block px-3 py-1 rounded-full bg-white/10 text-white/50 text-xs">
+                  <div className="mt-4 inline-block px-3 py-1 rounded-full bg-[var(--bg-hover)] text-[var(--text-muted)] text-xs">
                     Coming Soon
                   </div>
                 </div>
               ) : (
                 <Link
                   to={`/learn/${tutorial.id}`}
-                  className="block h-full p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] hover:border-[#e8c25a]/50 hover:shadow-[0_0_30px_rgba(232,194,90,0.1)] transition-all duration-300 group"
+                  className="block h-full p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] hover:border-[#C9B37E]/50 transition-all duration-300 group"
                 >
                   <TutorialCardContent tutorial={tutorial} />
-                  <div className="mt-4 text-[#e8c25a] text-sm group-hover:translate-x-1 transition-transform">
+                  <div className="mt-4 text-[#7D6530] text-sm group-hover:translate-x-1 transition-transform">
                     Start Tutorial →
                   </div>
                 </Link>
@@ -110,7 +110,7 @@ export function Learn() {
           <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">The Spirit Pipeline</h2>
           <p className="text-sm text-[var(--text-muted)] mb-6">
             Live today: DOL compiles straight to WASM, <code>vudo publish</code> signs it, and nexus.univrs.io hosts it.{' '}
-            <Link to="/learn/spirit-architecture" className="text-[#e8c25a] hover:underline">Walk through it →</Link>
+            <Link to="/learn/spirit-architecture" className="text-[#7D6530] hover:underline">Walk through it →</Link>
           </p>
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center">
             <PipelineStep icon="📜" label="DOL Source" sublabel="main.dol / world.dol" />
@@ -135,7 +135,7 @@ function TutorialCardContent({ tutorial }: { tutorial: typeof tutorials[0] }) {
       <div className="flex items-start justify-between mb-4">
         <span className="text-3xl">{tutorial.icon}</span>
         {tutorial.featured && (
-          <span className="px-2 py-1 rounded-full bg-[#e8c25a]/20 text-[#e8c25a] text-xs font-medium">
+          <span className="px-2 py-1 rounded-full bg-[var(--bg-hover)] text-[#7D6530] text-xs font-medium">
             Featured
           </span>
         )}
@@ -153,7 +153,7 @@ function TutorialCardContent({ tutorial }: { tutorial: typeof tutorials[0] }) {
       </div>
       <div className="flex flex-wrap gap-2 mt-3">
         {tutorial.tags.map(tag => (
-          <span key={tag} className="px-2 py-0.5 rounded bg-white/5 text-[var(--text-muted)] text-xs">
+          <span key={tag} className="px-2 py-0.5 rounded bg-[var(--bg-hover)] text-[var(--text-muted)] text-xs">
             {tag}
           </span>
         ))}
@@ -174,6 +174,6 @@ function PipelineStep({ icon, label, sublabel }: { icon: string; label: string; 
 
 function Arrow() {
   return (
-    <span className="text-[#e8c25a] text-2xl hidden md:block">→</span>
+    <span className="text-[#7D6530] text-2xl hidden md:block">→</span>
   );
 }
