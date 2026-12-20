@@ -90,7 +90,7 @@ echo "  import init, { compile_dol, validate_dol, dol_version } from '/wasm/dol_
 echo ""
 echo "  async function main() {"
 echo "    await init();"
-echo "    console.log('DOL', dol_version()); // e.g. 0.8.3"
+echo "    console.log('DOL', dol_version()); // e.g. 0.8.4"
 echo "    const result = compile_dol('gen Counter { has value: i32  fun get() -> i32 { return self.value } }');"
 echo "    console.log(result);"
 echo "  }"

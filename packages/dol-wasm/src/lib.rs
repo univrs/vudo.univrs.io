@@ -562,7 +562,7 @@ pub fn get_version() -> String {
 }
 
 /// Get the version of the DOL compiler (the `dol` crate, lib `metadol`)
-/// compiled into this module, e.g. `"0.8.3"`.
+/// compiled into this module, e.g. `"0.8.4"`.
 #[wasm_bindgen]
 pub fn dol_version() -> String {
     env!("DOL_VERSION").to_string()
