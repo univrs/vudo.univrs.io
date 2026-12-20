@@ -7,27 +7,18 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
-    --bg-primary: #080808;
-    --bg-surface: #0f0f0c;
-    --text-primary: #f3ecd8;
-    --text-secondary: #d4cab0;
-    --text-muted: #9a907a;
-    --glow-green: #e8c25a;
-    --glow-purple: #b9a06c;
-    --glow-gold: #f4d77c;
-    --border-color: rgba(232, 194, 90, 0.22);
-}
-
-.light {
-    --bg-primary: #fdfdfd;
-    --bg-surface: #f7f7f7;
-    --text-primary: #06070a;
-    --text-secondary: #2c2e31;
-    --text-muted: #3d3f43;
-    --glow-green: #5f4100;
-    --glow-purple: #503f22;
-    --glow-gold: #4d3202;
-    --border-color: #dedede;
+    --bg-primary: #F8F7F2;
+    --bg-surface: #FBFAF6;
+    --bg-hover: #F3EFE4;
+    --text-primary: #0B1F44;
+    --text-secondary: #34466B;
+    --text-muted: #6B7280;
+    --champagne: #C9B37E;
+    /* Names kept from the old theme; all three are accents that must read as text. */
+    --glow-green: #7D6530;
+    --glow-purple: #34466B;
+    --glow-gold: #7D6530;
+    --border-color: #E6DFCB;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -35,6 +26,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 html {
+    color-scheme: light;
     background-color: var(--bg-primary);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -44,7 +36,7 @@ html {
 body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: "Cormorant Garamond", "Iowan Old Style", Garamond, serif;
+    font-family: Inter, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
@@ -53,7 +45,7 @@ body {
 }
 
 ::selection {
-    background-color: rgba(232, 194, 90, 0.3);
+    background-color: rgba(201, 179, 126, 0.4);
     color: var(--text-primary);
 }
 
@@ -138,178 +130,29 @@ a {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   LIGHT MODE OVERRIDES
+   HEADINGS AND FOCUS
    ═══════════════════════════════════════════════════════════════════ */
 
-.light .bg-\[\#080808\] {
-    background-color: var(--bg-primary);
+h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-variant-numeric: lining-nums;
+    font-weight: 600;
 }
 
-.light .bg-\[\#0c0c0a\] {
-    background-color: var(--bg-surface);
-}
+:focus-visible { outline: 2px solid #0B1F44; outline-offset: 2px; }
 
-.light .text-white {
-    color: var(--text-primary);
-}
-
-.light .text-white\/90 {
-    color: var(--text-secondary);
-}
-
-.light .text-white\/60,
-.light .text-white\/50,
-.light .text-white\/40 {
-    color: var(--text-muted);
-}
-
-.light .border-white\/10 {
-    border-color: var(--border-color);
-}
-
-.light .bg-white\/5 {
-    background-color: rgba(34, 29, 18, 0.05);
-}
-
-.light .bg-white\/10 {
-    background-color: rgba(34, 29, 18, 0.1);
-}
-
-/* Green text overrides for accessibility in light mode */
-.light .text-\[\#e8c25a\] {
-    color: var(--glow-green);
-}
-
-.light .text-\[\#e8c25a\]\/80 {
-    color: color-mix(in srgb, var(--glow-green) 80%, transparent);
-}
-
-.light .text-\[\#e8c25a\]\/60 {
-    color: color-mix(in srgb, var(--glow-green) 60%, transparent);
-}
-
-.light .border-\[\#e8c25a\]\/30 {
-    border-color: color-mix(in srgb, var(--glow-green) 30%, transparent);
-}
-
-.light .border-\[\#e8c25a\]\/50 {
-    border-color: color-mix(in srgb, var(--glow-green) 50%, transparent);
-}
-
-.light .bg-\[\#e8c25a\]\/10 {
-    background-color: color-mix(in srgb, var(--glow-green) 10%, transparent);
-}
-
-.light .bg-\[\#e8c25a\]\/20 {
-    background-color: color-mix(in srgb, var(--glow-green) 20%, transparent);
-}
-
-.light .hover\:bg-\[\#e8c25a\]\/20:hover {
-    background-color: color-mix(in srgb, var(--glow-green) 20%, transparent);
-}
-
-.light .hover\:border-\[\#e8c25a\]\/50:hover {
-    border-color: color-mix(in srgb, var(--glow-green) 50%, transparent);
-}
-
-.light .hover\:text-\[\#e8c25a\]\/80:hover {
-    color: color-mix(in srgb, var(--glow-green) 80%, transparent);
-}
-
-/* Hero title gradient override for light mode */
-.light .bg-gradient-to-b.from-white.to-white\/60 {
-    --tw-gradient-from: #221d12;
-    --tw-gradient-to: rgba(34, 29, 18, 0.7);
-    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-
-/* Link hover states for light mode */
-.light .hover\:text-white\/90:hover {
-    color: var(--text-primary);
-}
-
-.light .hover\:text-white\/80:hover {
-    color: var(--text-secondary);
-}
-
-.light .hover\:border-white\/30:hover {
-    border-color: var(--border-color);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   STATIC BACKGROUND ANIMATIONS (Mobile Fallback)
-   ═══════════════════════════════════════════════════════════════════ */
-
-@keyframes pulse-slow {
-    0%,
-    100% {
-        opacity: 0.5;
-        transform: scale(1);
-    }
-    50% {
-        opacity: 0.8;
-        transform: scale(1.1);
-    }
-}
-
-.animate-pulse-slow {
-    animation: pulse-slow 8s ease-in-out infinite;
-}
-
-.animation-delay-1000 {
-    animation-delay: 1s;
-}
-
-.animation-delay-2000 {
-    animation-delay: 2s;
-}
-
-/* Shamsa / sun medallion rotation: animation: spin 220s linear infinite; */
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
+/* Grid items may shrink, so wide content scrolls inside its box instead of widening the page on phones. */
+.grid > * { min-width: 0; }
 
 /* /demos runner badges */
-.demo-badge-pass { color: #9fd89f; border-color: rgba(127, 191, 127, 0.5); background: rgba(127, 191, 127, 0.1); }
-.demo-badge-fail { color: #f08a78; border-color: rgba(224, 108, 90, 0.6); background: rgba(224, 108, 90, 0.1); }
-.light .demo-badge-pass { color: #2f6b2f; border-color: rgba(47, 107, 47, 0.45); background: rgba(47, 107, 47, 0.08); }
-.light .demo-badge-fail { color: #a8321f; border-color: rgba(168, 50, 31, 0.5); background: rgba(168, 50, 31, 0.08); }
+.demo-badge-pass { color: #1E6B47; border-color: rgba(30, 107, 71, 0.45); background: rgba(30, 107, 71, 0.07); }
+.demo-badge-fail { color: #A12C2C; border-color: rgba(161, 44, 44, 0.45); background: rgba(161, 44, 44, 0.07); }
 
-/* ═══════════════════════════════════════════════════════════════
-   Light mode legibility: remaining hard-coded dark-theme text colours
-   (shared Univrs light palette; every value >= 7:1 on the light surfaces)
-   ═══════════════════════════════════════════════════════════════ */
-.light .text-\[\#e8c25a\]\/90 { color: var(--glow-green); }
-.light .text-\[\#b9a06c\],
-.light .text-\[\#b9a06c\]\/80 { color: var(--glow-purple); }
-.light .text-\[\#f4d77c\],
-.light .text-\[\#f4d77c\]\/80 { color: var(--glow-gold); }
-.light .text-red-400,
-.light .text-red-500 { color: #8f2a1a; }
-.light .text-green-400 { color: #2b5e2b; }
-.light .text-yellow-400,
-.light .text-yellow-500,
-.light .text-amber-400 { color: #5e4a00; }
-.light .text-cyan-300,
-.light .text-cyan-400 { color: #0b5563; }
-.light .text-blue-400 { color: #1d4f91; }
-.light .text-pink-400 { color: #7d2350; }
-.light .text-purple-400 { color: #5b3a8c; }
-/* Solid black code panels (thermodynamic economics) become light panels */
-.light .bg-black { background-color: #f3f3f3; }
-/* Dark demo panels (game of life) become light panels; cyan label darkened */
-.light .bg-\[\#1a1a12\] { background-color: var(--bg-surface); }
-.light .hover\:bg-\[\#1a1a12\]\/80:hover { background-color: #efefef; }
-.light .text-\[\#00bfff\] { color: #0b5563; }
-.light .bg-\[\#0c0c0a\]\/50 { background-color: var(--bg-surface); }
-.light .bg-black\/30,
-.light .bg-black\/40,
-.light .bg-black\/50 { background-color: rgba(0, 0, 0, 0.04); }
-.light .text-\[\#b9a06c\]\/70 { color: var(--glow-purple); }
-.light .text-\[\#f08a78\],
-.light .text-\[\#ff4444\] { color: #8f2a1a; }
-.light .text-\[\#9fd89f\] { color: #2b5e2b; }
-/* Dimmed (future/coming-soon) items: 60% opacity is too faint for dark text on light */
-.light .opacity-60 { opacity: 0.85; }
+/* Slate and champagne ink are only legible on the ivory ground: darken them wherever a wash sits behind. */
+[class*="bg-[var(--bg-hover)]"],
+[class*="bg-[var(--border-color)]"],
+[class*="/5"],
+[class*="/10"] {
+    --text-muted: #34466B;
+    --glow-green: #6A5426;
+}

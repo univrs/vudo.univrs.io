@@ -44,10 +44,9 @@ export function Hero() {
                         <motion.span
                             key={i}
                             variants={letterVariants}
-                            className="text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-light tracking-[0.1em] sm:tracking-[0.2em] md:tracking-[0.3em] text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60"
+                            className="text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-light tracking-[0.1em] sm:tracking-[0.2em] md:tracking-[0.3em] text-[#0B1F44]"
                             style={{
-                                fontFamily: "'Cinzel Decorative', Cinzel, serif",
-                                textShadow: "0 0 30px rgba(232, 194, 90, 0.3)",
+                                fontFamily: "Inter, system-ui, sans-serif",
                             }}
                         >
                             {letter}
@@ -57,34 +56,34 @@ export function Hero() {
 
                 <motion.p
                     variants={fadeUpVariants}
-                    className="text-sm md:text-base tracking-[0.4em] uppercase text-[#e8c25a]/80 mb-12"
-                    style={{ fontFamily: "JetBrains Mono, monospace" }}
+                    className="text-sm md:text-base tracking-[0.4em] uppercase text-[#7D6530] mb-12"
+                    style={{ fontFamily: "Inter, system-ui, sans-serif" }}
                 >
                     Virtual Univrs Design Ontology
                 </motion.p>
 
                 <motion.div
                     variants={fadeUpVariants}
-                    className="w-48 h-px bg-gradient-to-r from-transparent via-[#f4d77c] to-transparent mx-auto mb-12"
+                    className="w-48 h-px bg-gradient-to-r from-transparent via-[#0B1F44] to-transparent mx-auto mb-12"
                 />
 
                 <motion.h2
                     variants={fadeUpVariants}
-                    className="text-xl md:text-2xl lg:text-3xl text-white/90 mb-2 font-light"
+                    className="text-xl md:text-2xl lg:text-3xl text-[var(--text-primary)] mb-2 font-light"
                 >
                     Imagine. Summon. Create.
                 </motion.h2>
 
                 <motion.p
                     variants={fadeUpVariants}
-                    className="text-lg md:text-xl lg:text-2xl text-[#e8c25a] mb-4 max-w-xl mx-auto font-light italic"
+                    className="text-lg md:text-xl lg:text-2xl text-[#7D6530] mb-4 max-w-xl mx-auto font-light italic"
                 >
                     Make the Univrs in your image.
                 </motion.p>
 
                 <motion.p
                     variants={fadeUpVariants}
-                    className="text-base md:text-lg text-[#f4d77c]/80 mb-12 max-w-xl mx-auto font-light"
+                    className="text-base md:text-lg text-[#7D6530] mb-12 max-w-xl mx-auto font-light"
                 >
                     Le réseau est Bondieu
                 </motion.p>
@@ -107,7 +106,7 @@ export function Hero() {
                 >
                     <a
                         href="#imaginarium"
-                        className="group relative px-8 py-4 bg-[#e8c25a]/10 border border-[#e8c25a]/30 rounded-sm text-[#e8c25a] hover:bg-[#e8c25a]/20 hover:border-[#e8c25a]/50 transition-all duration-300"
+                        className="group relative px-8 py-4 bg-[#0B1F44] border border-[#0B1F44] rounded-sm text-[#F8F7F2] hover:bg-[#34466B] transition-colors duration-300"
                     >
                         <span className="relative z-10 tracking-wider uppercase text-sm">
                             Enter the Imaginarium
@@ -116,7 +115,7 @@ export function Hero() {
 
                     <Link
                         to="/demos"
-                        className="px-8 py-4 border border-[#f4d77c]/30 rounded-sm text-[#f4d77c] hover:bg-[#f4d77c]/10 hover:border-[#f4d77c]/50 transition-all duration-300 tracking-wider uppercase text-sm"
+                        className="px-8 py-4 border border-[#C9B37E]/30 rounded-sm text-[#7D6530] hover:bg-[var(--border-color)] hover:border-[#C9B37E]/50 transition-all duration-300 tracking-wider uppercase text-sm"
                     >
                         See the Demos
                     </Link>
@@ -125,7 +124,7 @@ export function Hero() {
                         href="https://github.com/univrs/dol"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-8 py-4 text-white/60 hover:text-white/90 transition-colors duration-300 tracking-wider uppercase text-sm"
+                        className="px-8 py-4 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors duration-300 tracking-wider uppercase text-sm"
                     >
                         View Source →
                     </a>
@@ -144,7 +143,7 @@ export function Hero() {
                             repeat: Infinity,
                             ease: "easeInOut",
                         }}
-                        className="w-6 h-10 border border-white/20 rounded-full flex justify-center"
+                        className="w-6 h-10 border border-[var(--border-color)] rounded-full flex justify-center"
                     >
                         <motion.div
                             animate={{ y: [0, 12, 0], opacity: [1, 0.3, 1] }}
@@ -153,7 +152,7 @@ export function Hero() {
                                 repeat: Infinity,
                                 ease: "easeInOut",
                             }}
-                            className="w-1 h-2 bg-white/40 rounded-full mt-2"
+                            className="w-1 h-2 bg-[var(--champagne)] rounded-full mt-2"
                         />
                     </motion.div>
                 </motion.div>

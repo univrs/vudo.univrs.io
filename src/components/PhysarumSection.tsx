@@ -164,7 +164,6 @@ export const PhysarumSection: React.FC = () => {
                         <ul>
                             <li>Three.js WebGL engine</li>
                             <li>Custom GLSL shaders</li>
-                            <li>Unreal bloom post-processing</li>
                             <li>Instanced rendering for performance</li>
                         </ul>
                     </div>

@@ -1,8 +1,5 @@
 /**
- * VUDO - Physarum Demo Styles
- *
- * Mystical, organic aesthetic with bioluminescent glows
- * and dark substrate backgrounds.
+ * VUDO - Physarum Demo Styles (Nexus palette)
  */
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -10,29 +7,29 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-    /* Core palette - Dark mode */
-    --vudo-void: #080808;
-    --vudo-substrate: #1a1a12;
-    --vudo-mycelium: #e8c25a;
-    --vudo-cytoplasm: #f4d77c;
-    --vudo-inactive: #2d2a1c;
+    /* Core palette */
+    --vudo-void: #F8F7F2;
+    --vudo-substrate: #F3EFE4;
+    --vudo-mycelium: #7D6530;
+    --vudo-cytoplasm: #7D6530;
+    --vudo-inactive: #DDD3B8;
 
     /* Resource colors */
-    --vudo-compute: #f4d77c;
-    --vudo-storage: #b9a06c;
-    --vudo-bandwidth: #7a6a32;
+    --vudo-compute: #B07A12;
+    --vudo-storage: #2D5FB4;
+    --vudo-bandwidth: #6A4FB0;
 
-    /* UI colors - Dark mode */
-    --vudo-text: #f3ecd8;
-    --vudo-text-dim: #d4cab0;
-    --vudo-border: rgba(232, 194, 90, 0.22);
-    --vudo-glow: rgba(232, 194, 90, 0.25);
-    --vudo-surface: #0f0f0c;
+    /* UI colors */
+    --vudo-text: #0B1F44;
+    --vudo-text-dim: #6B7280;
+    --vudo-border: #E6DFCB;
+    --vudo-glow: rgba(201, 179, 126, 0.25);
+    --vudo-surface: #F8F7F2;
 
     /* Typography - Match site fonts */
-    --font-display: "Cinzel Decorative", "Cinzel", serif;
-    --font-mono: "JetBrains Mono", monospace;
-    --font-body: "Cormorant Garamond", "Iowan Old Style", Garamond, serif;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-body: Inter, system-ui, sans-serif;
 
     /* Spacing */
     --space-xs: 0.25rem;
@@ -42,24 +39,6 @@
     --space-xl: 2rem;
 }
 
-/* Light mode overrides for Physarum components */
-.light {
-    --vudo-void: #fdfdfd;
-    --vudo-substrate: #f7f7f7;
-    --vudo-mycelium: #5f4100;
-    --vudo-cytoplasm: #4d3202;
-    --vudo-inactive: #d4cab0;
-
-    --vudo-compute: #7a6a32;
-    --vudo-storage: #b9a06c;
-    --vudo-bandwidth: #5a1320;
-
-    --vudo-text: #06070a;
-    --vudo-text-dim: #2c2e31;
-    --vudo-border: rgba(122, 106, 50, 0.3);
-    --vudo-glow: rgba(122, 106, 50, 0.2);
-    --vudo-surface: #fdfdfd;
-}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    CONTAINER
@@ -98,7 +77,7 @@
     left: var(--space-lg);
     z-index: 10;
 
-    background: rgba(12, 12, 10, 0.85);
+    background: rgba(248, 247, 242, 0.85);
     backdrop-filter: blur(12px);
     border: 1px solid var(--vudo-border);
     border-radius: 12px;
@@ -106,16 +85,12 @@
 
     min-width: 220px;
 
-    box-shadow:
-        0 4px 24px rgba(0, 0, 0, 0.4),
-        0 0 40px var(--vudo-glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .controls-title {
     font-family: var(--font-display);
     font-size: 1.25rem;
-    font-weight: 300;
+    font-weight: 600;
     margin: 0 0 var(--space-lg) 0;
     color: var(--vudo-mycelium);
     letter-spacing: 0.02em;
@@ -156,7 +131,7 @@
     font-size: 0.7rem;
     padding: var(--space-xs) var(--space-sm);
 
-    background: rgba(45, 42, 28, 0.6);
+    background: rgba(248, 247, 242, 0.6);
     border: 1px solid var(--vudo-border);
     border-radius: 6px;
     color: var(--vudo-text-dim);
@@ -166,16 +141,15 @@
 }
 
 .scenario-btn:hover {
-    background: rgba(232, 194, 90, 0.1);
+    background: rgba(201, 179, 126, 0.1);
     border-color: var(--vudo-mycelium);
     color: var(--vudo-text);
 }
 
 .scenario-btn.active {
-    background: rgba(232, 194, 90, 0.2);
+    background: rgba(201, 179, 126, 0.2);
     border-color: var(--vudo-mycelium);
     color: var(--vudo-mycelium);
-    box-shadow: 0 0 12px var(--vudo-glow);
 }
 
 /* Simulation Controls */
@@ -190,7 +164,7 @@
     font-size: 0.75rem;
     padding: var(--space-sm) var(--space-md);
 
-    background: rgba(45, 42, 28, 0.6);
+    background: rgba(248, 247, 242, 0.6);
     border: 1px solid var(--vudo-border);
     border-radius: 6px;
     color: var(--vudo-text);
@@ -200,12 +174,12 @@
 }
 
 .sim-btn:hover {
-    background: rgba(232, 194, 90, 0.1);
+    background: rgba(201, 179, 126, 0.1);
     border-color: var(--vudo-mycelium);
 }
 
 .sim-btn.active {
-    background: rgba(244, 215, 124, 0.15);
+    background: rgba(201, 179, 126, 0.15);
     border-color: var(--vudo-cytoplasm);
     color: var(--vudo-cytoplasm);
 }
@@ -220,7 +194,7 @@
     right: var(--space-lg);
     z-index: 10;
 
-    background: rgba(12, 12, 10, 0.85);
+    background: rgba(248, 247, 242, 0.85);
     backdrop-filter: blur(12px);
     border: 1px solid var(--vudo-border);
     border-radius: 12px;
@@ -230,9 +204,6 @@
     flex-direction: column;
     gap: var(--space-sm);
 
-    box-shadow:
-        0 4px 24px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .metric {
@@ -269,9 +240,9 @@
 
     background: linear-gradient(
         to top,
-        rgba(8, 8, 8, 1) 0%,
-        rgba(8, 8, 8, 0.95) 60%,
-        rgba(8, 8, 8, 0.7) 85%,
+        rgba(248, 247, 242, 1) 0%,
+        rgba(248, 247, 242, 0.95) 60%,
+        rgba(248, 247, 242, 0.7) 85%,
         transparent 100%
     );
     padding: var(--space-xl) var(--space-lg) var(--space-lg);
@@ -341,23 +312,6 @@
    ANIMATIONS
    ═══════════════════════════════════════════════════════════════════════════ */
 
-@keyframes pulse-glow {
-    0%,
-    100% {
-        box-shadow:
-            0 4px 24px rgba(0, 0, 0, 0.4),
-            0 0 20px var(--vudo-glow);
-    }
-    50% {
-        box-shadow:
-            0 4px 24px rgba(0, 0, 0, 0.4),
-            0 0 40px var(--vudo-glow);
-    }
-}
-
-.physarum-controls {
-    animation: pulse-glow 4s ease-in-out infinite;
-}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    NODE LABELS (if enabled)
@@ -368,7 +322,6 @@
     font-family: var(--font-mono);
     font-size: 0.65rem;
     color: var(--vudo-mycelium);
-    text-shadow: 0 0 8px rgba(232, 194, 90, 0.5);
     pointer-events: none;
     white-space: nowrap;
     transform: translate(-50%, -50%);
@@ -439,9 +392,9 @@
 }
 
 .physarum-section .section-title {
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-size: 2rem;
-    font-weight: 300;
+    font-weight: 600;
     color: var(--text-primary, var(--vudo-text));
     margin: 0 0 var(--space-md) 0;
     letter-spacing: -0.01em;
@@ -476,7 +429,7 @@
 }
 
 .physarum-section .explanation-card {
-    background: rgba(12, 12, 10, 0.6);
+    background: rgba(248, 247, 242, 0.6);
     border: 1px solid var(--vudo-border);
     border-radius: 12px;
     padding: var(--space-lg);
@@ -488,7 +441,6 @@
 
 .physarum-section .explanation-card:hover {
     border-color: var(--vudo-mycelium);
-    box-shadow: 0 0 20px var(--vudo-glow);
 }
 
 .physarum-section .card-icon {
@@ -511,11 +463,7 @@
 }
 
 .physarum-section .vudo-connection {
-    background: linear-gradient(
-        135deg,
-        rgba(232, 194, 90, 0.1),
-        rgba(185, 160, 108, 0.1)
-    );
+    background: var(--vudo-surface);
     border: 1px solid var(--vudo-border);
     border-radius: 12px;
     padding: var(--space-xl);
@@ -568,7 +516,7 @@
 }
 
 .physarum-section .tech-specs {
-    background: rgba(12, 12, 10, 0.4);
+    background: rgba(248, 247, 242, 0.4);
     border: 1px solid var(--vudo-border);
     border-radius: 12px;
     overflow: hidden;
@@ -611,7 +559,7 @@
     font-size: 0.8rem;
     color: var(--vudo-text-dim);
     padding: var(--space-xs) 0;
-    border-bottom: 1px solid rgba(61, 58, 40, 0.3);
+    border-bottom: 1px solid #E6DFCB;
 }
 
 .physarum-section .spec-group li:last-child {
@@ -640,7 +588,7 @@
     position: absolute;
     z-index: 100;
 
-    background: rgba(12, 12, 10, 0.95);
+    background: rgba(248, 247, 242, 0.95);
     border: 1px solid var(--vudo-mycelium);
     border-radius: 8px;
     padding: var(--space-sm) var(--space-md);
@@ -649,9 +597,6 @@
     font-size: 0.75rem;
     color: var(--vudo-text);
 
-    box-shadow:
-        0 4px 16px rgba(0, 0, 0, 0.4),
-        0 0 20px var(--vudo-glow);
 
     pointer-events: none;
     transform: translate(-50%, -100%);
@@ -700,11 +645,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(
-        135deg,
-        var(--vudo-void) 0%,
-        var(--vudo-substrate) 100%
-    );
+    background: var(--vudo-surface);
 }
 
 .fallback-content {
@@ -723,7 +664,7 @@
 .fallback-content h3 {
     font-family: var(--font-display);
     font-size: 1.5rem;
-    font-weight: 300;
+    font-weight: 600;
     color: var(--vudo-text);
     margin: 0 0 var(--space-md) 0;
 }
@@ -737,103 +678,4 @@
 .fallback-hint {
     font-size: 0.8rem;
     font-style: italic;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   LIGHT MODE OVERRIDES
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-.light .physarum-demo {
-    background: var(--vudo-void);
-    border: 1px solid var(--vudo-border);
-}
-
-.light .physarum-controls {
-    background: rgba(255, 255, 255, 0.95);
-    border-color: var(--vudo-border);
-    box-shadow:
-        0 4px 24px rgba(0, 0, 0, 0.1),
-        0 0 40px var(--vudo-glow);
-}
-
-.light .physarum-metrics {
-    background: rgba(255, 255, 255, 0.95);
-    border-color: var(--vudo-border);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
-}
-
-.light .scenario-btn {
-    background: rgba(34, 29, 18, 0.05);
-    border-color: var(--vudo-border);
-    color: var(--vudo-text-dim);
-}
-
-.light .scenario-btn:hover {
-    background: rgba(122, 106, 50, 0.1);
-    border-color: var(--vudo-mycelium);
-    color: var(--vudo-text);
-}
-
-.light .scenario-btn.active {
-    background: rgba(122, 106, 50, 0.15);
-    border-color: var(--vudo-mycelium);
-    color: var(--vudo-mycelium);
-}
-
-.light .sim-btn {
-    background: rgba(34, 29, 18, 0.05);
-    border-color: var(--vudo-border);
-    color: var(--vudo-text);
-}
-
-.light .sim-btn:hover {
-    background: rgba(122, 106, 50, 0.1);
-    border-color: var(--vudo-mycelium);
-}
-
-.light .sim-btn.active {
-    background: rgba(185, 160, 108, 0.15);
-    border-color: var(--vudo-cytoplasm);
-    color: var(--vudo-cytoplasm);
-}
-
-.light .physarum-info {
-    background: linear-gradient(
-        to top,
-        rgba(250, 248, 240, 1) 0%,
-        rgba(250, 248, 240, 0.95) 60%,
-        rgba(250, 248, 240, 0.7) 85%,
-        transparent 100%
-    );
-}
-
-.light .physarum-section .explanation-card {
-    background: rgba(255, 255, 255, 0.8);
-    border-color: var(--vudo-border);
-}
-
-.light .physarum-section .explanation-card:hover {
-    border-color: var(--vudo-mycelium);
-    box-shadow: 0 0 20px var(--vudo-glow);
-}
-
-.light .physarum-section .vudo-connection {
-    background: linear-gradient(
-        135deg,
-        rgba(122, 106, 50, 0.08),
-        rgba(185, 160, 108, 0.08)
-    );
-    border-color: var(--vudo-border);
-}
-
-.light .physarum-section .tech-specs {
-    background: rgba(255, 255, 255, 0.6);
-    border-color: var(--vudo-border);
-}
-
-.light .node-tooltip {
-    background: rgba(255, 255, 255, 0.98);
-    box-shadow:
-        0 4px 16px rgba(0, 0, 0, 0.15),
-        0 0 20px var(--vudo-glow);
 }

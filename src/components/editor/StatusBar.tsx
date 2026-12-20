@@ -60,7 +60,7 @@ export function StatusBar({
               status === "ready"
                 ? "bg-[var(--text-muted)]"
                 : status === "compiling"
-                  ? "bg-amber-400"
+                  ? "bg-[#0B1F44]"
                   : status === "success"
                     ? "bg-[var(--glow-green)]"
                     : "bg-red-500"

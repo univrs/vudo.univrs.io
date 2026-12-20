@@ -93,7 +93,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
         }
       }
       if (!alive) return;
-      backend?.setClearColor(sh.gpu.cssColor('#0b0b0a'));
+      backend?.setClearColor(sh.gpu.cssColor('#0B1F44'));
 
       const host = new WorldHost(policy, defaultConfig({ clock: systemClock() }));
       if (backend) host.setGpuBackend(backend);
@@ -206,20 +206,20 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] items-start">
       <section>
-        <div className="relative aspect-video w-full overflow-hidden rounded-sm border border-[var(--border-color)] bg-[#0b0b0a]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-sm border border-[var(--border-color)] bg-[#F8F7F2]">
           <canvas
             ref={canvasRef}
             tabIndex={0}
             aria-label="Spirit render surface"
-            className="block w-full h-full outline-none focus-visible:shadow-[inset_0_0_0_1px_#e8c25a] cursor-grab touch-none"
+            className="block w-full h-full outline-none focus-visible:shadow-[inset_0_0_0_1px_transparent] cursor-grab touch-none"
           />
           {hud && (
-            <span className="absolute left-3 top-2 font-mono text-[11px] text-[#b9a06c] pointer-events-none">
+            <span className="absolute left-3 top-2 font-mono text-[11px] text-[#7D6530] pointer-events-none">
               {hud.backend} · tick {hud.tick} · {hud.hash.slice(0, 12)}
             </span>
           )}
           {error && (
-            <div className="absolute inset-0 flex items-center justify-center p-6 bg-[#080808]/80 text-center text-[#f08a78]" data-testid="player-error">
+            <div className="absolute inset-0 flex items-center justify-center p-6 bg-[#F8F7F2]/80 text-center text-[#f08a78]" data-testid="player-error">
               {error}
             </div>
           )}
@@ -229,7 +229,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
           Spirit's <code className="font-mono text-sm">host_input_poll</code> queue.
         </p>
         <div className="mt-4 rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/80 p-4">
-          <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#b9a06c] mb-2">Log</h3>
+          <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#7D6530] mb-2">Log</h3>
           <div className="font-mono text-xs text-[var(--text-secondary)] max-h-44 overflow-auto space-y-0.5">
             {log.map((l, i) => (
               <div key={i}>{l}</div>
@@ -245,7 +245,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
             <Stat k="fps" v={hud?.fps ? hud.fps.toFixed(0) : '-'} />
           </div>
           <Kv k="state hash">
-            <span className="font-mono text-xs text-[#f4d77c] break-all" data-testid="play-hash">
+            <span className="font-mono text-xs text-[#7D6530] break-all" data-testid="play-hash">
               {hud?.hash ?? '-'}
             </span>
           </Kv>
@@ -326,7 +326,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/85 backdrop-blur-sm p-4">
-      <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#b9a06c] mb-3">{title}</h3>
+      <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#7D6530] mb-3">{title}</h3>
       {children}
     </section>
   );
@@ -336,7 +336,7 @@ function Stat({ k, v, id }: { k: string; v: string; id?: string }) {
   return (
     <div className="flex flex-col">
       <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)]">{k}</span>
-      <span className="font-display text-3xl text-[#e8c25a] leading-none" data-testid={id}>
+      <span className="font-display text-3xl text-[#7D6530] leading-none" data-testid={id}>
         {v}
       </span>
     </div>

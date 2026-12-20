@@ -77,9 +77,6 @@ export interface VisualizationConfig {
     particleSpeed: number;
     cameraDistance: number;
     rotationSpeed: number;
-    bloomStrength: number;
-    bloomRadius: number;
-    bloomThreshold: number;
 }
 
 export const DEFAULT_VIZ_CONFIG: VisualizationConfig = {
@@ -91,9 +88,6 @@ export const DEFAULT_VIZ_CONFIG: VisualizationConfig = {
     particleSpeed: 0.02,
     cameraDistance: 12,
     rotationSpeed: 0.0003,
-    bloomStrength: 1.5,
-    bloomRadius: 0.4,
-    bloomThreshold: 0.2,
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -102,25 +96,25 @@ export const DEFAULT_VIZ_CONFIG: VisualizationConfig = {
 
 export const VUDO_COLORS = {
     // Primary mystical palette
-    void: "#080808", // Deep space black
-    mycelium: "#e8c25a", // Site green (matches --glow-green)
-    cytoplasm: "#f4d77c", // Living gold
-    substrate: "#1a1a12", // Dark purple-black
+    void: "#F8F7F2", // Ivory ground
+    mycelium: "#0B1F44", // Navy nodes
+    cytoplasm: "#7D6530", // Champagne ink
+    substrate: "#F3EFE4", // Champagne wash
 
     // Gradient colors for resource types
-    compute: "#f4d77c", // Warm coral for compute
-    storage: "#b9a06c", // Cool cyan for storage
-    bandwidth: "#7a6a32", // Purple for bandwidth
+    compute: "#B07A12", // Compute
+    storage: "#2D5FB4", // Storage
+    bandwidth: "#6A4FB0", // Bandwidth
 
     // UI accents
-    glow: "#e8c25a",
-    pulse: "#f4d77c",
-    inactive: "#2d2a1c",
+    glow: "#C9B37E",
+    pulse: "#0B1F44",
+    inactive: "#DDD3B8",
 
     // Tube flow visualization
-    flowHigh: "#f4d77c",
-    flowMedium: "#e8c25a",
-    flowLow: "#4a452e",
+    flowHigh: "#0B1F44",
+    flowMedium: "#7D6530",
+    flowLow: "#C9B37E",
 } as const;
 
 // ═══════════════════════════════════════════════════════════════════════════

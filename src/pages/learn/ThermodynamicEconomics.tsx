@@ -26,7 +26,7 @@ export function ThermodynamicEconomics() {
     <div className="min-h-screen bg-[var(--bg-primary)] pt-20">
       {/* Header */}
       <section className="max-w-5xl mx-auto px-6 py-8">
-        <Link to="/learn" className="text-[var(--text-muted)] hover:text-[#e8c25a] text-sm mb-4 inline-block">
+        <Link to="/learn" className="text-[var(--text-muted)] hover:text-[#7D6530] text-sm mb-4 inline-block">
           ← Back to Learn
         </Link>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
@@ -41,8 +41,8 @@ export function ThermodynamicEconomics() {
             All calculations run in your browser via WASM built from Rust that implements the DOL schemas.
           </p>
           {wasmReady ? (
-            <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#e8c25a]/10 text-[#e8c25a] text-sm">
-              <span className="w-2 h-2 rounded-full bg-[#e8c25a] animate-pulse" />
+            <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--bg-hover)] text-[#7D6530] text-sm">
+              <span className="w-2 h-2 rounded-full bg-[#0B1F44] animate-pulse" />
               WASM Loaded (56 KB)
             </div>
           ) : (
@@ -63,7 +63,7 @@ export function ThermodynamicEconomics() {
               onClick={() => setActiveSection(section)}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                 activeSection === section
-                  ? 'bg-[#e8c25a]/20 text-[#e8c25a]'
+                  ? 'bg-[var(--bg-hover)] text-[#7D6530]'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -128,7 +128,7 @@ impl EnergySystemMetrics {
 
       <button
         onClick={onNext}
-        className="px-6 py-3 bg-[#e8c25a] text-black font-medium rounded-lg hover:bg-[#e8c25a]/90 transition"
+        className="px-6 py-3 bg-[#0B1F44] text-[#F8F7F2] font-medium rounded-lg hover:bg-[var(--border-color)] transition"
       >
         Try the EROEI Calculator →
       </button>
@@ -180,9 +180,9 @@ function EroeiSection({ onNext }: { onNext: () => void }) {
             step="100"
             value={nodes}
             onChange={e => setNodes(Number(e.target.value))}
-            className="w-full accent-[#e8c25a]"
+            className="w-full accent-[#7D6530]"
           />
-          <div className="text-2xl font-mono text-[#e8c25a] mt-2">{nodes.toLocaleString()}</div>
+          <div className="text-2xl font-mono text-[#7D6530] mt-2">{nodes.toLocaleString()}</div>
         </div>
         <div className="p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
           <label className="block text-sm text-[var(--text-muted)] mb-2">Solar Capacity (MW)</label>
@@ -193,9 +193,9 @@ function EroeiSection({ onNext }: { onNext: () => void }) {
             step="0.5"
             value={solarMW}
             onChange={e => setSolarMW(Number(e.target.value))}
-            className="w-full accent-[#e8c25a]"
+            className="w-full accent-[#7D6530]"
           />
-          <div className="text-2xl font-mono text-[#e8c25a] mt-2">{solarMW.toFixed(1)} MW</div>
+          <div className="text-2xl font-mono text-[#7D6530] mt-2">{solarMW.toFixed(1)} MW</div>
         </div>
       </div>
 
@@ -226,7 +226,7 @@ function EroeiSection({ onNext }: { onNext: () => void }) {
         <div className="space-y-3 font-mono text-sm">
           <div className="flex justify-between">
             <span className="text-[var(--text-muted)]">Solar Output:</span>
-            <span className="text-[#e8c25a]">{results.solar?.totalOutputKwh.toLocaleString()} kWh/year</span>
+            <span className="text-[#7D6530]">{results.solar?.totalOutputKwh.toLocaleString()} kWh/year</span>
           </div>
           <div className="flex justify-between">
             <span className="text-[var(--text-muted)]">Solar Input:</span>
@@ -239,7 +239,7 @@ function EroeiSection({ onNext }: { onNext: () => void }) {
           <hr className="border-[var(--border-color)]" />
           <div className="flex justify-between">
             <span className="text-[var(--text-muted)]">Net Energy:</span>
-            <span className={results.solar && results.hyphal && results.solar.totalOutputKwh - combinedInput > 0 ? 'text-[#e8c25a]' : 'text-red-500'}>
+            <span className={results.solar && results.hyphal && results.solar.totalOutputKwh - combinedInput > 0 ? 'text-[#7D6530]' : 'text-red-500'}>
               {((results.solar?.totalOutputKwh ?? 0) - combinedInput).toLocaleString()} kWh/year
             </span>
           </div>
@@ -252,7 +252,7 @@ function EroeiSection({ onNext }: { onNext: () => void }) {
 
       <button
         onClick={onNext}
-        className="px-6 py-3 bg-[#e8c25a] text-black font-medium rounded-lg hover:bg-[#e8c25a]/90 transition"
+        className="px-6 py-3 bg-[#0B1F44] text-[#F8F7F2] font-medium rounded-lg hover:bg-[var(--border-color)] transition"
       >
         Explore Small-World Networks →
       </button>
@@ -299,9 +299,9 @@ function NetworkSection({ onNext }: { onNext: () => void }) {
             step="10"
             value={n}
             onChange={e => setN(Number(e.target.value))}
-            className="w-full accent-[#b9a06c]"
+            className="w-full accent-[#7D6530]"
           />
-          <div className="text-2xl font-mono text-[#b9a06c] mt-2">{n}</div>
+          <div className="text-2xl font-mono text-[#7D6530] mt-2">{n}</div>
         </div>
         <div className="p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
           <label className="block text-sm text-[var(--text-muted)] mb-2">Average Degree (k)</label>
@@ -312,9 +312,9 @@ function NetworkSection({ onNext }: { onNext: () => void }) {
             step="1"
             value={k}
             onChange={e => setK(Number(e.target.value))}
-            className="w-full accent-[#b9a06c]"
+            className="w-full accent-[#7D6530]"
           />
-          <div className="text-2xl font-mono text-[#b9a06c] mt-2">{k}</div>
+          <div className="text-2xl font-mono text-[#7D6530] mt-2">{k}</div>
         </div>
         <div className="p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
           <label className="block text-sm text-[var(--text-muted)] mb-2">Clustering (C)</label>
@@ -325,9 +325,9 @@ function NetworkSection({ onNext }: { onNext: () => void }) {
             step="0.01"
             value={clustering}
             onChange={e => setClustering(Number(e.target.value))}
-            className="w-full accent-[#b9a06c]"
+            className="w-full accent-[#7D6530]"
           />
-          <div className="text-2xl font-mono text-[#b9a06c] mt-2">{clustering.toFixed(2)}</div>
+          <div className="text-2xl font-mono text-[#7D6530] mt-2">{clustering.toFixed(2)}</div>
         </div>
         <div className="p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
           <label className="block text-sm text-[var(--text-muted)] mb-2">Path Length (L)</label>
@@ -338,9 +338,9 @@ function NetworkSection({ onNext }: { onNext: () => void }) {
             step="0.1"
             value={pathLength}
             onChange={e => setPathLength(Number(e.target.value))}
-            className="w-full accent-[#b9a06c]"
+            className="w-full accent-[#7D6530]"
           />
-          <div className="text-2xl font-mono text-[#b9a06c] mt-2">{pathLength.toFixed(1)}</div>
+          <div className="text-2xl font-mono text-[#7D6530] mt-2">{pathLength.toFixed(1)}</div>
         </div>
       </div>
 
@@ -384,7 +384,7 @@ function NetworkSection({ onNext }: { onNext: () => void }) {
           <hr className="border-[var(--border-color)]" />
           <div className="flex justify-between">
             <span className="text-[var(--text-muted)]">Interpretation:</span>
-            <span className={results.sigma > 1 ? 'text-[#e8c25a]' : 'text-yellow-500'}>
+            <span className={results.sigma > 1 ? 'text-[#7D6530]' : 'text-yellow-500'}>
               {results.sigma > 1
                 ? 'High clustering + short paths'
                 : 'Lacks small-world properties'}
@@ -393,16 +393,16 @@ function NetworkSection({ onNext }: { onNext: () => void }) {
         </div>
       </div>
 
-      <div className="p-4 rounded-lg bg-[#b9a06c]/10 border border-[#b9a06c]/30">
+      <div className="p-4 rounded-lg bg-[var(--bg-hover)] border border-[#C9B37E]/30">
         <p className="text-sm text-[var(--text-secondary)]">
-          <strong className="text-[#b9a06c]">Dunbar's Number:</strong> Human social networks naturally form
+          <strong className="text-[#7D6530]">Dunbar's Number:</strong> Human social networks naturally form
           small-world structures with ~150 nodes (N=150, k≈6). Try these values to see σ ≈ 7.5!
         </p>
       </div>
 
       <button
         onClick={onNext}
-        className="px-6 py-3 bg-[#e8c25a] text-black font-medium rounded-lg hover:bg-[#e8c25a]/90 transition"
+        className="px-6 py-3 bg-[#0B1F44] text-[#F8F7F2] font-medium rounded-lg hover:bg-[var(--border-color)] transition"
       >
         See Full Analysis →
       </button>
@@ -435,34 +435,34 @@ function CombinedSection() {
           step="100"
           value={nodes}
           onChange={e => setNodes(Number(e.target.value))}
-          className="w-full accent-[#e8c25a]"
+          className="w-full accent-[#7D6530]"
         />
-        <div className="text-2xl font-mono text-[#e8c25a] mt-2">{nodes.toLocaleString()} nodes</div>
+        <div className="text-2xl font-mono text-[#7D6530] mt-2">{nodes.toLocaleString()} nodes</div>
       </div>
 
-      <div className="p-6 rounded-xl border border-[var(--border-color)] bg-black font-mono text-sm whitespace-pre overflow-x-auto">
+      <div className="p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-hover)] font-mono text-sm whitespace-pre overflow-x-auto">
         <div className="text-[var(--text-muted)] mb-2">$ thermo full {nodes}</div>
-        <div className="text-[#e8c25a]">{output}</div>
+        <div className="text-[#7D6530]">{output}</div>
       </div>
 
-      <div className="p-4 rounded-lg bg-[#e8c25a]/10 border border-[#e8c25a]/30">
+      <div className="p-4 rounded-lg bg-[var(--bg-hover)] border border-[#C9B37E]/30">
         <p className="text-sm text-[var(--text-secondary)]">
-          <strong className="text-[#e8c25a]">What you just learned:</strong> This entire analysis runs in
+          <strong className="text-[#7D6530]">What you just learned:</strong> This entire analysis runs in
           your browser using WASM built from a Rust implementation of the DOL schemas. No server required. The same code runs as a
-          CLI tool (<code className="text-[#e8c25a]">thermo</code>) and in the browser.
+          CLI tool (<code className="text-[#7D6530]">thermo</code>) and in the browser.
         </p>
       </div>
 
       <div className="flex gap-4">
         <Link
           to="/editor"
-          className="px-6 py-3 bg-[#e8c25a] text-black font-medium rounded-lg hover:bg-[#e8c25a]/90 transition"
+          className="px-6 py-3 bg-[#0B1F44] text-[#F8F7F2] font-medium rounded-lg hover:bg-[var(--border-color)] transition"
         >
           Try the DOL Editor
         </Link>
         <Link
           to="/learn"
-          className="px-6 py-3 border border-[var(--border-color)] text-[var(--text-primary)] font-medium rounded-lg hover:border-[#e8c25a]/50 transition"
+          className="px-6 py-3 border border-[var(--border-color)] text-[var(--text-primary)] font-medium rounded-lg hover:border-[#C9B37E]/50 transition"
         >
           More Tutorials
         </Link>
@@ -476,7 +476,7 @@ function ConceptCard({ title, description, formula }: { title: string; descripti
     <div className="p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
       <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-2">{title}</h3>
       <p className="text-sm text-[var(--text-secondary)] mb-4">{description}</p>
-      <code className="block p-3 rounded bg-black text-[#e8c25a] text-sm font-mono">{formula}</code>
+      <code className="block p-3 rounded bg-[var(--bg-hover)] text-[#7D6530] text-sm font-mono">{formula}</code>
     </div>
   );
 }
@@ -492,8 +492,8 @@ function CodeBlock({ title, code }: { title: string; code: string }) {
         </div>
         <span className="text-xs text-[var(--text-muted)] ml-2">{title}</span>
       </div>
-      <pre className="p-4 bg-black overflow-x-auto text-sm">
-        <code className="text-[#e8c25a]">{code}</code>
+      <pre className="p-4 bg-[var(--bg-hover)] overflow-x-auto text-sm">
+        <code className="text-[#7D6530]">{code}</code>
       </pre>
     </div>
   );
@@ -511,7 +511,7 @@ function ResultCard({
   detail: string;
 }) {
   const colors = {
-    excellent: 'text-[#e8c25a] border-[#e8c25a]/30 bg-[#e8c25a]/5',
+    excellent: 'text-[#7D6530] border-[#C9B37E]/30 bg-[var(--bg-hover)]',
     good: 'text-blue-400 border-blue-400/30 bg-blue-400/5',
     warning: 'text-yellow-500 border-yellow-500/30 bg-yellow-500/5',
     critical: 'text-red-500 border-red-500/30 bg-red-500/5',
