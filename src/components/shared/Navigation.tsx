@@ -24,10 +24,10 @@ export function Navigation() {
         </Link>
 
         {/* Center: Navigation Links (scroll sideways on phones instead of spilling off-screen) */}
-        <div className="flex min-w-0 items-center gap-1 sm:gap-4 mx-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex min-w-0 items-center gap-0 sm:gap-4 mx-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link
             to="/learn"
-            className={`inline-flex shrink-0 items-center px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
+            className={`inline-flex shrink-0 items-center px-1.5 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
               isLearn
                 ? 'text-[var(--glow-green)] bg-[var(--glow-green)]/10'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]'
@@ -37,7 +37,7 @@ export function Navigation() {
           </Link>
           <Link
             to="/demos"
-            className={`inline-flex shrink-0 items-center px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
+            className={`inline-flex shrink-0 items-center px-1.5 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
               isDemos
                 ? 'text-[var(--glow-green)] bg-[var(--glow-green)]/10'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]'
@@ -47,7 +47,7 @@ export function Navigation() {
           </Link>
           <Link
             to="/editor"
-            className={`inline-flex shrink-0 items-center px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
+            className={`inline-flex shrink-0 items-center px-1.5 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors ${
               isEditor
                 ? 'text-[var(--glow-green)] bg-[var(--glow-green)]/10'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]'
@@ -59,7 +59,7 @@ export function Navigation() {
             href="https://learn.univrs.io"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]"
+            className="inline-flex shrink-0 items-center gap-1 px-1.5 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]"
           >
             Docs
             <svg className="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -68,7 +68,7 @@ export function Navigation() {
           </a>
           <a
             href="/about.html"
-            className="inline-flex shrink-0 items-center px-2 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]"
+            className="inline-flex shrink-0 items-center px-1.5 sm:px-3 py-1.5 text-sm font-medium rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)]"
           >
             About
           </a>
