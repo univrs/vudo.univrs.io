@@ -132,10 +132,10 @@ const adoption: AdoptionMetrics = {
 
 function StatusDot({ status }: { status: "complete" | "active" | "pending" | "stable" }) {
     const colors = {
-        complete: "#7D6530",
-        stable: "#7D6530",
-        active: "#7D6530",
-        pending: "rgba(201, 179, 126, 0.3)",
+        complete: "var(--nx-accent)",
+        stable: "var(--nx-accent)",
+        active: "var(--nx-accent)",
+        pending: "rgb(var(--nx-champagne-rgb) / 0.3)",
     };
 
     return (
@@ -172,29 +172,29 @@ export function MilestoneTracker() {
                 {/* Header */}
                 <motion.div
                     className="text-center mb-10 md:mb-16"
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[#7D6530] mb-3 md:mb-4">
+                    <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-3 md:mb-4">
                         Development Progress
                     </h2>
                     <p className="text-xl md:text-2xl lg:text-3xl text-[var(--text-primary)] font-light">
                         The network is not pipes. It is a{" "}
-                        <span className="text-[#7D6530]">living market</span>.
+                        <span className="text-[var(--nx-accent)]">living market</span>.
                     </p>
                 </motion.div>
 
                 {/* Builder Stats */}
                 <motion.div
                     className="flex flex-wrap justify-center gap-6 md:gap-12 mb-6"
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
                 >
                     <div className="text-center">
-                        <div className="text-2xl md:text-3xl font-light text-[#7D6530]">
+                        <div className="text-2xl md:text-3xl font-light text-[var(--nx-accent)]">
                             {completedPhases}/{phases.length}
                         </div>
                         <div className="text-xs text-[var(--text-muted)] uppercase tracking-wider">
@@ -202,7 +202,7 @@ export function MilestoneTracker() {
                         </div>
                     </div>
                     <div className="text-center">
-                        <div className="text-2xl md:text-3xl font-light text-[#7D6530]">
+                        <div className="text-2xl md:text-3xl font-light text-[var(--nx-accent)]">
                             {totalDolLines.toLocaleString()}
                         </div>
                         <div className="text-xs text-[var(--text-muted)] uppercase tracking-wider">
@@ -214,7 +214,7 @@ export function MilestoneTracker() {
                 {/* User/Adoption Stats - showing the gaps honestly */}
                 <motion.div
                     className="flex flex-wrap justify-center gap-6 md:gap-12 mb-10 md:mb-12 py-4 border-t border-b border-[var(--border-color)]"
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.3 }}
@@ -253,7 +253,7 @@ export function MilestoneTracker() {
                             onClick={() => setActiveTab(tab)}
                             className={`px-4 py-2 text-sm rounded-full border transition-all ${
                                 activeTab === tab
-                                    ? "bg-[var(--bg-hover)] border-[#C9B37E] text-[#7D6530]"
+                                    ? "bg-[var(--bg-hover)] border-[var(--nx-champagne)] text-[var(--nx-accent)]"
                                     : "border-[var(--border-color)] text-[var(--text-muted)] hover:border-[var(--border-color)]"
                             }`}
                         >
@@ -267,7 +267,7 @@ export function MilestoneTracker() {
                 {/* Content */}
                 <motion.div
                     key={activeTab}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
                 >
@@ -276,8 +276,8 @@ export function MilestoneTracker() {
                             {phases.map((phase, i) => (
                                 <motion.div
                                     key={phase.id}
-                                    className="p-4 md:p-5 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-lg hover:border-[#C9B37E]/30 transition-colors"
-                                    initial={{ opacity: 0, x: -20 }}
+                                    className="p-4 md:p-5 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-lg hover:border-[rgb(var(--nx-champagne-rgb)/0.3)] transition-colors"
+                                    initial={{ x: -20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.05 }}
@@ -288,7 +288,7 @@ export function MilestoneTracker() {
                                             {phase.name}
                                         </span>
                                         {phase.tests !== undefined && (
-                                            <span className="text-xs text-[#7D6530] bg-[var(--bg-hover)] px-2 py-1 rounded">
+                                            <span className="text-xs text-[var(--nx-accent)] bg-[var(--bg-hover)] px-2 py-1 rounded">
                                                 {phase.tests} tests
                                             </span>
                                         )}
@@ -319,8 +319,8 @@ export function MilestoneTracker() {
                                     href={repo.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-3 p-4 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-lg hover:border-[#C9B37E]/30 transition-all"
-                                    initial={{ opacity: 0, scale: 0.95 }}
+                                    className="flex items-center gap-3 p-4 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-lg hover:border-[rgb(var(--nx-champagne-rgb)/0.3)] transition-all"
+                                    initial={{ scale: 0.95 }}
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
@@ -330,7 +330,7 @@ export function MilestoneTracker() {
                                     <span className="font-mono text-sm text-[var(--text-primary)] flex-1">
                                         {repo.name}
                                     </span>
-                                    <span className="text-xs text-[#7D6530]">
+                                    <span className="text-xs text-[var(--nx-accent)]">
                                         {repo.tests} tests
                                     </span>
                                 </motion.a>
@@ -344,7 +344,7 @@ export function MilestoneTracker() {
                                 <motion.div
                                     key={sys.name}
                                     className="p-4 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-lg"
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={{ y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
@@ -356,7 +356,7 @@ export function MilestoneTracker() {
                                         </span>
                                     </div>
                                     {sys.formula && (
-                                        <code className="block text-xs text-[#7D6530] bg-[var(--bg-hover)] p-2 rounded mb-2 font-mono overflow-hidden text-ellipsis whitespace-nowrap">
+                                        <code className="block text-xs text-[var(--nx-accent)] bg-[var(--bg-hover)] p-2 rounded mb-2 font-mono overflow-hidden text-ellipsis whitespace-nowrap">
                                             {sys.formula}
                                         </code>
                                     )}
@@ -372,7 +372,7 @@ export function MilestoneTracker() {
                 {/* Footer */}
                 <motion.div
                     className="mt-12 text-center"
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                 >

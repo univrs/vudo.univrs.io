@@ -12,18 +12,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --void:#F8F7F2;
-    --soil:#F8F7F2;
-    --umber:#F8F7F2;
-    --gold:#7D6530;
-    --gold-bright:#0B1F44;
-    --amber:#7D6530;
-    --ember:#7D6530;
-    --spore:#0B1F44;
-    --spore-dim:#6B7280;
-    --myc:#34466B;
-    --thread:#E6DFCB;
-    --line:#E6DFCB;
+    --void:var(--nx-ground);
+    --soil:var(--nx-ground);
+    --umber:var(--nx-ground);
+    --gold:var(--nx-accent);
+    --gold-bright:var(--nx-ink);
+    --amber:var(--nx-accent);
+    --ember:var(--nx-accent);
+    --spore:var(--nx-ink);
+    --spore-dim:var(--nx-slate);
+    --myc:var(--nx-tint);
+    --thread:var(--nx-rule);
+    --line:var(--nx-rule);
     --maxw:1080px;
   }
 
@@ -118,11 +118,11 @@
   .movement{
     padding:7rem 0;
     border-top:1px solid var(--line);
-    opacity:0;transform:translateY(24px);
+    transform:translateY(24px);
     transform-origin:top center;
-    transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);
+    transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
   }
-  .movement.in{opacity:1;transform:none}
+  .movement.in{transform:none}
   .movement:first-of-type{border-top:none}
 
   .mhead{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:2rem;flex-wrap:wrap}
@@ -130,7 +130,7 @@
   .movement h2{font-size:clamp(1.7rem,3.6vw,2.7rem);color:var(--spore)}
   .movement h2 em{color:var(--gold);font-style:normal}
 
-  .prose p{margin:1.1rem 0;max-width:64ch;color:#0B1F44}
+  .prose p{margin:1.1rem 0;max-width:64ch;color:var(--nx-ink)}
   .prose strong{color:var(--gold-bright);font-weight:600}
   .prose .quietlabel{color:var(--amber)}
 
@@ -140,7 +140,7 @@
     font-size:clamp(1.5rem,3.4vw,2.2rem);
     line-height:1.32;
     color:var(--gold-bright);
-    border-left:3px solid #C9B37E;
+    border-left:3px solid var(--nx-champagne);
     padding:.2em 0 .2em 1.4rem;
     margin:2.4rem 0;
     max-width:48ch;
@@ -151,7 +151,7 @@
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;margin-top:2.6rem;perspective:1200px}
   .card{
     position:relative;
-    background:#FBFAF6;
+    background:var(--nx-panel);
     border:1px solid var(--line);
     border-radius:14px;
     padding:2rem 1.7rem;
@@ -160,7 +160,7 @@
     will-change:transform;
     overflow:hidden;
   }
-  .card:hover{border-color:rgba(201, 179, 126, 0.5);}
+  .card:hover{border-color:rgb(var(--nx-champagne-rgb) / 0.5);}
   .card .flag{font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.22em;color:var(--spore-dim);text-transform:uppercase;transform:translateZ(20px)}
   .card .num{font-family:'Cormorant Garamond', Georgia, serif;font-weight:600;font-size:clamp(2.1rem,5vw,3rem);color:var(--gold);margin:.5rem 0 .1rem;transform:translateZ(38px);line-height:1}
   .card .name{font-size:1.25rem;color:var(--spore);font-weight:600;transform:translateZ(26px)}
@@ -179,7 +179,7 @@
   .layer{
     position:absolute;inset:0;margin:auto;width:220px;height:120px;
     border:1px solid var(--line);border-radius:10px;
-    background:#FBFAF6;
+    background:var(--nx-panel);
     display:flex;align-items:center;justify-content:center;
     font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--spore-dim);
     backface-visibility:hidden;
@@ -189,7 +189,7 @@
   .layer.l2{transform:translateZ(-20px)}
   .layer.l3{transform:translateZ(20px)}
   .layer.l4{transform:translateZ(60px)}
-  .layer.l5{transform:translateZ(108px);border-color:rgba(201, 179, 126, 0.65);color:var(--gold-bright);background:#F3EFE4}
+  .layer.l5{transform:translateZ(108px);border-color:rgb(var(--nx-champagne-rgb) / 0.65);color:var(--gold-bright);background:var(--nx-hover)}
   .layer.l6{transform:translateZ(150px);border-style:dashed;color:var(--myc)}
   .stage3d:hover .layer.l1{transform:translateZ(-96px)}
   .stage3d:hover .layer.l2{transform:translateZ(-34px)}
@@ -197,18 +197,18 @@
   .stage3d:hover .layer.l4{transform:translateZ(100px)}
   .stage3d:hover .layer.l5{transform:translateZ(168px)}
   .stage3d:hover .layer.l6{transform:translateZ(236px)}
-  .stack-legend p{margin:.7rem 0;font-size:1rem;color:#0B1F44;max-width:34ch}
+  .stack-legend p{margin:.7rem 0;font-size:1rem;color:var(--nx-ink);max-width:34ch}
   .stack-legend .up{font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
 
   /* ── ethos grid ── */
   .ethos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;margin-top:2.6rem;perspective:1300px}
   .tenet{
-    background:#FBFAF6;
+    background:var(--nx-panel);
     border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.4rem;
     transition:transform .35s ease,border-color .35s ease;
     transform-style:preserve-3d;will-change:transform;
   }
-  .tenet:hover{border-color:rgba(201, 179, 126, 0.45)}
+  .tenet:hover{border-color:rgb(var(--nx-champagne-rgb) / 0.45)}
   .tenet .t-n{font-family:Inter, system-ui, sans-serif;font-size:.85rem;color:var(--amber);letter-spacing:.18em;transform:translateZ(22px)}
   .tenet h3{font-size:1.2rem;color:var(--gold-bright);margin:.5rem 0 .4rem;transform:translateZ(30px)}
   .tenet p{font-size:.96rem;color:var(--spore-dim);transform:translateZ(12px)}
@@ -222,7 +222,7 @@
     line-height:1.16;text-wrap:balance;
   }
   .invitation .reseau{font-family:Inter, system-ui, sans-serif;font-style:italic;color:var(--myc);margin-top:2rem;font-size:1.3rem;letter-spacing:.05em}
-  .invitation p.lead{max-width:54ch;margin:2rem auto;color:#0B1F44}
+  .invitation p.lead{max-width:54ch;margin:2rem auto;color:var(--nx-ink)}
 
   .nodes{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:3rem}
   .nodes a{
@@ -230,11 +230,11 @@
     color:var(--spore-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;
     padding:.55em 1.1em;transition:all .3s ease;
   }
-  .nodes a:hover{color:#F8F7F2;background:#0B1F44;border-color:#0B1F44}
+  .nodes a:hover{color:var(--nx-ground);background:var(--nx-ink);border-color:var(--nx-ink)}
 
   footer{text-align:center;padding:3rem 1.5rem;border-top:1px solid var(--line);color:var(--spore-dim);font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.14em}
 
-  a:focus-visible,.card:focus-visible{outline:2px solid #0B1F44;outline-offset:3px}
+  a:focus-visible,.card:focus-visible{outline:2px solid var(--nx-ink);outline-offset:3px}
 
   /* ── responsive ── */
   @media(max-width:760px){
@@ -247,6 +247,8 @@
     .movement{opacity:1;transform:none;transition:none}
   }
 </style>
+    <link rel="stylesheet" href="/nexus-theme.css" />
+    <script src="/nexus-theme.js" data-auto></script>
 </head>
 <body>
 

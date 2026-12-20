@@ -94,7 +94,7 @@ export const DEFAULT_VIZ_CONFIG: VisualizationConfig = {
 // COLOR PALETTE (VUDO Aesthetic)
 // ═══════════════════════════════════════════════════════════════════════════
 
-export const VUDO_COLORS = {
+const LIGHT_COLORS = {
     // Primary mystical palette
     void: "#F8F7F2", // Ivory ground
     mycelium: "#0B1F44", // Navy nodes
@@ -115,7 +115,29 @@ export const VUDO_COLORS = {
     flowHigh: "#0B1F44",
     flowMedium: "#7D6530",
     flowLow: "#C9B37E",
-} as const;
+};
+
+const DARK_COLORS: typeof LIGHT_COLORS = {
+    void: "#0B1F44",
+    mycelium: "#F8F7F2",
+    cytoplasm: "#D9C79A",
+    substrate: "#1A3262",
+    compute: "#E6C078",
+    storage: "#93B5F0",
+    bandwidth: "#BDABEE",
+    glow: "#C9B37E",
+    pulse: "#F8F7F2",
+    inactive: "#3D5587",
+    flowHigh: "#F8F7F2",
+    flowMedium: "#D9C79A",
+    flowLow: "#C9B37E",
+};
+
+/** Colours for the theme in force. three.js needs real values, so the scene is rebuilt when the theme changes. */
+export const VUDO_COLORS = { ...LIGHT_COLORS };
+export function setPhysarumColors(theme: "light" | "dark"): void {
+    Object.assign(VUDO_COLORS, theme === "dark" ? DARK_COLORS : LIGHT_COLORS);
+}
 
 // ═══════════════════════════════════════════════════════════════════════════
 // DEMO PRESETS

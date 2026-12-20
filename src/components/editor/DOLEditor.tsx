@@ -1,6 +1,7 @@
 import Editor, { Monaco } from '@monaco-editor/react';
 import { dolLanguageConfig, dolTokensProvider, DOL_LANGUAGE_ID } from '../../editor/dol-language';
-import { vudoTheme } from '../../editor/dol-theme';
+import { vudoTheme, vudoDarkTheme } from '../../editor/dol-theme';
+import { useTheme } from '../../lib/useTheme';
 import editorCounterDol from '../../dol-examples/editor-counter.dol?raw';
 
 interface DOLEditorProps {
@@ -11,6 +12,7 @@ interface DOLEditorProps {
 const DEFAULT_CODE = editorCounterDol;
 
 export function DOLEditor({ value, onChange }: DOLEditorProps) {
+  const theme = useTheme();
   const handleEditorWillMount = (monaco: Monaco) => {
     // Register DOL language
     monaco.languages.register({ id: DOL_LANGUAGE_ID });
@@ -19,13 +21,14 @@ export function DOLEditor({ value, onChange }: DOLEditorProps) {
 
     // Register VUDO theme
     monaco.editor.defineTheme('vudo', vudoTheme);
+    monaco.editor.defineTheme('vudo-dark', vudoDarkTheme);
   };
 
   return (
     <Editor
       height="100%"
       language={DOL_LANGUAGE_ID}
-      theme="vudo"
+      theme={theme === 'dark' ? 'vudo-dark' : 'vudo'}
       value={value || DEFAULT_CODE}
       onChange={(v) => onChange(v || '')}
       beforeMount={handleEditorWillMount}

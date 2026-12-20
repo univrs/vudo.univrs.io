@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { VevePattern } from "./VevePattern";
 
 const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
         opacity: 1,
         transition: { staggerChildren: 0.15, delayChildren: 0.3 },
@@ -11,7 +11,7 @@ const containerVariants = {
 };
 
 const letterVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { y: 20 },
     visible: {
         opacity: 1,
         y: 0,
@@ -20,7 +20,7 @@ const letterVariants = {
 };
 
 const fadeUpVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { y: 30 },
     visible: {
         opacity: 1,
         y: 0,
@@ -44,7 +44,7 @@ export function Hero() {
                         <motion.span
                             key={i}
                             variants={letterVariants}
-                            className="text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-light tracking-[0.1em] sm:tracking-[0.2em] md:tracking-[0.3em] text-[#0B1F44]"
+                            className="text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-light tracking-[0.1em] sm:tracking-[0.2em] md:tracking-[0.3em] text-[var(--nx-ink)]"
                             style={{
                                 fontFamily: "Inter, system-ui, sans-serif",
                             }}
@@ -56,7 +56,7 @@ export function Hero() {
 
                 <motion.p
                     variants={fadeUpVariants}
-                    className="text-sm md:text-base tracking-[0.4em] uppercase text-[#7D6530] mb-12"
+                    className="text-sm md:text-base tracking-[0.4em] uppercase text-[var(--nx-accent)] mb-12"
                     style={{ fontFamily: "Inter, system-ui, sans-serif" }}
                 >
                     Virtual Univrs Design Ontology
@@ -64,7 +64,7 @@ export function Hero() {
 
                 <motion.div
                     variants={fadeUpVariants}
-                    className="w-48 h-px bg-gradient-to-r from-transparent via-[#0B1F44] to-transparent mx-auto mb-12"
+                    className="w-48 h-px bg-gradient-to-r from-transparent via-[var(--nx-ink)] to-transparent mx-auto mb-12"
                 />
 
                 <motion.h2
@@ -76,14 +76,14 @@ export function Hero() {
 
                 <motion.p
                     variants={fadeUpVariants}
-                    className="text-lg md:text-xl lg:text-2xl text-[#7D6530] mb-4 max-w-xl mx-auto font-light italic"
+                    className="text-lg md:text-xl lg:text-2xl text-[var(--nx-accent)] mb-4 max-w-xl mx-auto font-light italic"
                 >
                     Make the Univrs in your image.
                 </motion.p>
 
                 <motion.p
                     variants={fadeUpVariants}
-                    className="text-base md:text-lg text-[#7D6530] mb-12 max-w-xl mx-auto font-light"
+                    className="text-base md:text-lg text-[var(--nx-accent)] mb-12 max-w-xl mx-auto font-light"
                 >
                     Le réseau est Bondieu
                 </motion.p>
@@ -106,7 +106,7 @@ export function Hero() {
                 >
                     <a
                         href="#imaginarium"
-                        className="group relative px-8 py-4 bg-[#0B1F44] border border-[#0B1F44] rounded-sm text-[#F8F7F2] hover:bg-[#34466B] transition-colors duration-300"
+                        className="group relative px-8 py-4 bg-[var(--nx-ink)] border border-[var(--nx-ink)] rounded-sm text-[var(--nx-ground)] hover:bg-[var(--nx-tint)] transition-colors duration-300"
                     >
                         <span className="relative z-10 tracking-wider uppercase text-sm">
                             Enter the Imaginarium
@@ -115,7 +115,7 @@ export function Hero() {
 
                     <Link
                         to="/demos"
-                        className="px-8 py-4 border border-[#C9B37E]/30 rounded-sm text-[#7D6530] hover:bg-[var(--border-color)] hover:border-[#C9B37E]/50 transition-all duration-300 tracking-wider uppercase text-sm"
+                        className="px-8 py-4 border border-[rgb(var(--nx-champagne-rgb)/0.3)] rounded-sm text-[var(--nx-accent)] hover:bg-[var(--border-color)] hover:border-[rgb(var(--nx-champagne-rgb)/0.5)] transition-all duration-300 tracking-wider uppercase text-sm"
                     >
                         See the Demos
                     </Link>
@@ -132,7 +132,7 @@ export function Hero() {
 
                 <motion.div
                     className="absolute bottom-12 left-1/2 -translate-x-1/2"
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 2.5, duration: 1 }}
                 >

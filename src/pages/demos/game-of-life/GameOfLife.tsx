@@ -160,7 +160,7 @@ export function GameOfLife() {
     return (
       <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 border-2 border-[#C9B37E]/30 border-t-[#7D6530] rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-12 h-12 border-2 border-[rgb(var(--nx-champagne-rgb)/0.3)] border-t-[var(--nx-accent)] rounded-full animate-spin mx-auto mb-4" />
           <p className="text-[var(--text-muted)] text-sm tracking-widest uppercase">
             Loading Spirit...
           </p>
@@ -174,9 +174,9 @@ export function GameOfLife() {
       <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center p-4">
         <div className="max-w-md text-center">
           <div className="text-4xl mb-4">⚠️</div>
-          <h2 className="text-xl text-[#A12C2C] mb-2">WASM Loading Error</h2>
+          <h2 className="text-xl text-[var(--nx-err)] mb-2">WASM Loading Error</h2>
           <p className="text-[var(--text-muted)] mb-4">{error}</p>
-          <Link to="/" className="text-[#7D6530] hover:underline">
+          <Link to="/" className="text-[var(--nx-accent)] hover:underline">
             ← Back to Home
           </Link>
         </div>
@@ -188,11 +188,11 @@ export function GameOfLife() {
     <div className="min-h-screen bg-[var(--bg-primary)] pt-20 pb-12 px-4">
       <div className="max-w-4xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8"
         >
-          <Link to="/" className="text-[var(--text-muted)] text-sm hover:text-[#7D6530] transition-colors mb-4 inline-block">
+          <Link to="/" className="text-[var(--text-muted)] text-sm hover:text-[var(--nx-accent)] transition-colors mb-4 inline-block">
             ← Back to VUDO
           </Link>
           <h1 className="text-3xl md:text-4xl font-light text-[var(--text-primary)] mb-2">
@@ -204,20 +204,20 @@ export function GameOfLife() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="bg-[#F8F7F2] rounded-xl p-4 md:p-6 border border-[#C9B37E]/20"
+          className="bg-[var(--nx-ground)] rounded-xl p-4 md:p-6 border border-[rgb(var(--nx-champagne-rgb)/0.2)]"
         >
           {/* Stats */}
           <div className="flex justify-center gap-8 mb-4 text-sm">
             <div>
               <span className="text-[var(--text-muted)]">Generation: </span>
-              <span className="text-[#7D6530] font-mono">{generation}</span>
+              <span className="text-[var(--nx-accent)] font-mono">{generation}</span>
             </div>
             <div>
               <span className="text-[var(--text-muted)]">Alive: </span>
-              <span className="text-[#7D6530] font-mono">{aliveCount}</span>
+              <span className="text-[var(--nx-accent)] font-mono">{aliveCount}</span>
             </div>
             <div>
               <span className="text-[var(--text-muted)]">Grid: </span>
@@ -241,25 +241,25 @@ export function GameOfLife() {
           <div className="flex flex-wrap justify-center gap-2 mb-4">
             <button
               onClick={toggleRunning}
-              className="px-4 py-2 bg-[var(--bg-hover)] text-[#7D6530] rounded hover:bg-[var(--border-color)] transition-colors"
+              className="px-4 py-2 bg-[var(--bg-hover)] text-[var(--nx-accent)] rounded hover:bg-[var(--border-color)] transition-colors"
             >
               {running ? '⏸ Pause' : '▶ Start'}
             </button>
             <button
               onClick={step}
-              className="px-4 py-2 bg-[var(--bg-hover)] text-[#7D6530] rounded hover:bg-[var(--border-color)] transition-colors"
+              className="px-4 py-2 bg-[var(--bg-hover)] text-[var(--nx-accent)] rounded hover:bg-[var(--border-color)] transition-colors"
             >
               ⏭ Step
             </button>
             <button
               onClick={clear}
-              className="px-4 py-2 bg-[#A12C2C]/10 text-[#A12C2C] rounded hover:bg-[#A12C2C]/20 transition-colors"
+              className="px-4 py-2 bg-[rgb(var(--nx-err-rgb)/0.1)] text-[var(--nx-err)] rounded hover:bg-[rgb(var(--nx-err-rgb)/0.2)] transition-colors"
             >
               🗑 Clear
             </button>
             <button
               onClick={randomize}
-              className="px-4 py-2 bg-[var(--bg-hover)] text-[#7D6530] rounded hover:bg-[var(--border-color)] transition-colors"
+              className="px-4 py-2 bg-[var(--bg-hover)] text-[var(--nx-accent)] rounded hover:bg-[var(--border-color)] transition-colors"
             >
               🎲 Random
             </button>
@@ -274,7 +274,7 @@ export function GameOfLife() {
               max="60"
               value={speed}
               onChange={(e) => setSpeed(parseInt(e.target.value))}
-              className="w-32 accent-[#7D6530]"
+              className="w-32 accent-[var(--nx-accent)]"
             />
             <span className="text-[var(--text-primary)] font-mono text-sm w-8">{speed}</span>
           </div>
@@ -286,7 +286,7 @@ export function GameOfLife() {
               <button
                 key={pattern}
                 onClick={() => loadPattern(pattern)}
-                className="px-3 py-1 text-xs bg-[#F8F7F2] text-[var(--text-muted)] rounded hover:text-[#7D6530] hover:bg-[#F8F7F2]/80 transition-colors capitalize"
+                className="px-3 py-1 text-xs bg-[var(--nx-ground)] text-[var(--text-muted)] rounded hover:text-[var(--nx-accent)] hover:bg-[rgb(var(--nx-ground-rgb)/0.8)] transition-colors capitalize"
               >
                 {pattern.replace('_', ' ')}
               </button>
@@ -296,23 +296,23 @@ export function GameOfLife() {
 
         {/* Source code links */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="mt-8 p-6 bg-[#F8F7F2]/50 rounded-xl border border-[#C9B37E]/20"
+          className="mt-8 p-6 bg-[rgb(var(--nx-ground-rgb)/0.5)] rounded-xl border border-[rgb(var(--nx-champagne-rgb)/0.2)]"
         >
           <h3 className="text-center text-[var(--text-primary)] mb-4">Designed in DOL</h3>
           <p className="text-center text-[var(--text-muted)] text-sm mb-4">
             The Spirit is specified in DOL (Domain Ontology Language) source code. The WASM running on
             this page was built from a hand-written Rust port of that source
-            (<span className="text-[#7D6530]">Rust → WASM</span> via wasm-bindgen), not from compiler output.
+            (<span className="text-[var(--nx-accent)]">Rust → WASM</span> via wasm-bindgen), not from compiler output.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="https://github.com/univrs/dol/tree/main/examples/spirits/game-of-life"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-[var(--bg-hover)] text-[#7D6530] rounded hover:bg-[var(--border-color)] transition-colors text-sm flex items-center gap-2"
+              className="px-4 py-2 bg-[var(--bg-hover)] text-[var(--nx-accent)] rounded hover:bg-[var(--border-color)] transition-colors text-sm flex items-center gap-2"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
@@ -324,86 +324,86 @@ export function GameOfLife() {
 
         {/* DOL Pipeline Explanation */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="mt-6 p-6 bg-[#F8F7F2]/50 rounded-xl border border-[#C9B37E]/20"
+          className="mt-6 p-6 bg-[rgb(var(--nx-ground-rgb)/0.5)] rounded-xl border border-[rgb(var(--nx-champagne-rgb)/0.2)]"
         >
           <h3 className="text-center text-[var(--text-primary)] mb-2">Intended DOL Compilation Pipeline</h3>
           <p className="text-center text-[var(--text-muted)] text-xs mb-6">
-            Planned — not implemented end-to-end. <code className="text-[#7D6530]">dol-codegen</code> emits
+            Planned — not implemented end-to-end. <code className="text-[var(--nx-accent)]">dol-codegen</code> emits
             Rust from these files, but that output does not yet build this demo.
           </p>
 
           {/* Pipeline Diagram */}
           <div className="flex flex-wrap items-center justify-center gap-2 mb-6 text-sm">
-            <div className="px-3 py-2 bg-[var(--bg-hover)] text-[#7D6530] rounded border border-[#C9B37E]/30">
+            <div className="px-3 py-2 bg-[var(--bg-hover)] text-[var(--nx-accent)] rounded border border-[rgb(var(--nx-champagne-rgb)/0.3)]">
               <span className="font-mono">.dol</span>
-              <div className="text-xs text-[var(--text-muted)] mt-1">Source</div>
+              <div className="text-xs text-[var(--text-secondary)] mt-1">Source</div>
             </div>
             <span className="text-[var(--text-muted)]">→</span>
-            <div className="px-3 py-2 bg-[var(--bg-hover)] text-[#7D6530] rounded border border-[#C9B37E]/30">
+            <div className="px-3 py-2 bg-[var(--bg-hover)] text-[var(--nx-accent)] rounded border border-[rgb(var(--nx-champagne-rgb)/0.3)]">
               <span className="font-mono">.rs</span>
-              <div className="text-xs text-[var(--text-muted)] mt-1">Rust</div>
+              <div className="text-xs text-[var(--text-secondary)] mt-1">Rust</div>
             </div>
             <span className="text-[var(--text-muted)]">→</span>
-            <div className="px-3 py-2 bg-[var(--bg-hover)] text-[#7D6530] rounded border border-[#C9B37E]/30">
+            <div className="px-3 py-2 bg-[var(--bg-hover)] text-[var(--nx-accent)] rounded border border-[rgb(var(--nx-champagne-rgb)/0.3)]">
               <span className="font-mono">.wasm</span>
-              <div className="text-xs text-[var(--text-muted)] mt-1">WebAssembly</div>
+              <div className="text-xs text-[var(--text-secondary)] mt-1">WebAssembly</div>
             </div>
             <span className="text-[var(--text-muted)]">→</span>
-            <div className="px-3 py-2 bg-[#0B5563]/10 text-[#0B5563] rounded border border-[#0B5563]/30">
+            <div className="px-3 py-2 bg-[rgb(var(--nx-teal-rgb)/0.1)] text-[var(--nx-teal)] rounded border border-[rgb(var(--nx-teal-rgb)/0.3)]">
               <span className="font-mono">.js</span>
-              <div className="text-xs text-[var(--text-muted)] mt-1">Browser</div>
+              <div className="text-xs text-[var(--text-secondary)] mt-1">Browser</div>
             </div>
           </div>
 
           {/* Step by Step */}
           <div className="space-y-4 text-sm">
-            <div className="bg-[#F8F7F2] rounded-lg p-4">
+            <div className="bg-[var(--nx-ground)] rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--bg-hover)] text-[#7D6530] flex items-center justify-center text-xs font-bold">1</span>
+                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--bg-hover)] text-[var(--nx-accent)] flex items-center justify-center text-xs font-bold">1</span>
                 <div>
                   <h4 className="text-[var(--text-primary)] font-medium mb-1">DOL Source → Rust Code</h4>
                   <p className="text-[var(--text-muted)] text-xs mb-2">
-                    The DOL compiler (<code className="text-[#7D6530]">dol-codegen</code>) transforms ontology definitions into idiomatic Rust:
+                    The DOL compiler (<code className="text-[var(--nx-accent)]">dol-codegen</code>) transforms ontology definitions into idiomatic Rust:
                   </p>
-                  <code className="block bg-[#F8F7F2] text-[#7D6530] p-2 rounded text-xs overflow-x-auto">
+                  <code className="block bg-[var(--nx-ground)] text-[var(--nx-accent)] p-2 rounded text-xs overflow-x-auto">
                     dol-codegen --target rust src/effects/browser.dol -o codegen/rust/src/generated/
                   </code>
                   <p className="text-[var(--text-muted)] text-xs mt-2">
-                    <span className="text-[#7D6530]">gen</span> → Rust structs/enums |
-                    <span className="text-[#7D6530] ml-1">fun</span> → pure functions |
-                    <span className="text-[#7D6530] ml-1">sex var</span> → thread_local! with RefCell
+                    <span className="text-[var(--nx-accent)]">gen</span> → Rust structs/enums |
+                    <span className="text-[var(--nx-accent)] ml-1">fun</span> → pure functions |
+                    <span className="text-[var(--nx-accent)] ml-1">sex var</span> → thread_local! with RefCell
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-[#F8F7F2] rounded-lg p-4">
+            <div className="bg-[var(--nx-ground)] rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--bg-hover)] text-[#7D6530] flex items-center justify-center text-xs font-bold">2</span>
+                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--bg-hover)] text-[var(--nx-accent)] flex items-center justify-center text-xs font-bold">2</span>
                 <div>
                   <h4 className="text-[var(--text-primary)] font-medium mb-1">Rust → WebAssembly</h4>
                   <p className="text-[var(--text-muted)] text-xs mb-2">
                     Cargo compiles the generated Rust to WASM binary:
                   </p>
-                  <code className="block bg-[#F8F7F2] text-[#7D6530] p-2 rounded text-xs overflow-x-auto">
+                  <code className="block bg-[var(--nx-ground)] text-[var(--nx-accent)] p-2 rounded text-xs overflow-x-auto">
                     cargo build --target wasm32-unknown-unknown --release
                   </code>
                 </div>
               </div>
             </div>
 
-            <div className="bg-[#F8F7F2] rounded-lg p-4">
+            <div className="bg-[var(--nx-ground)] rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--bg-hover)] text-[#7D6530] flex items-center justify-center text-xs font-bold">3</span>
+                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--bg-hover)] text-[var(--nx-accent)] flex items-center justify-center text-xs font-bold">3</span>
                 <div>
                   <h4 className="text-[var(--text-primary)] font-medium mb-1">WASM → JavaScript Bindings</h4>
                   <p className="text-[var(--text-muted)] text-xs mb-2">
                     wasm-bindgen generates JS glue code for browser integration:
                   </p>
-                  <code className="block bg-[#F8F7F2] text-[#7D6530] p-2 rounded text-xs overflow-x-auto">
+                  <code className="block bg-[var(--nx-ground)] text-[var(--nx-accent)] p-2 rounded text-xs overflow-x-auto">
                     wasm-bindgen target/wasm32-unknown-unknown/release/game_of_life.wasm --out-dir web --target web
                   </code>
                 </div>
@@ -412,19 +412,19 @@ export function GameOfLife() {
           </div>
 
           {/* DOL Language Features */}
-          <div className="mt-6 pt-4 border-t border-[#C9B37E]/10">
+          <div className="mt-6 pt-4 border-t border-[rgb(var(--nx-champagne-rgb)/0.1)]">
             <h4 className="text-center text-[var(--text-muted)] text-xs uppercase tracking-widest mb-4">DOL Language Features Used</h4>
             <div className="grid grid-cols-3 gap-4 text-center text-xs">
               <div>
-                <span className="text-[#7D6530] font-mono">gen</span>
+                <span className="text-[var(--nx-accent)] font-mono">gen</span>
                 <p className="text-[var(--text-muted)] mt-1">Pure data types (Cell, Grid, Position)</p>
               </div>
               <div>
-                <span className="text-[#7D6530] font-mono">fun</span>
+                <span className="text-[var(--nx-accent)] font-mono">fun</span>
                 <p className="text-[var(--text-muted)] mt-1">Pure functions (rules, grid_ops)</p>
               </div>
               <div>
-                <span className="text-[#7D6530] font-mono">sex</span>
+                <span className="text-[var(--nx-accent)] font-mono">sex</span>
                 <p className="text-[var(--text-muted)] mt-1">Effects (WASM exports, state)</p>
               </div>
             </div>

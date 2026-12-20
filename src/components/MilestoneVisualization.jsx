@@ -7,8 +7,8 @@ const MilestoneVisualization = () => {
     { id: 1, name: "Parser", status: "complete", tests: 150, color: "#22c55e" },
     { id: 2, name: "HIR + VM", status: "complete", tests: 868, color: "#22c55e" },
     { id: 3, name: "MLIR → WASM", status: "complete", tests: 50, color: "#22c55e" },
-    { id: 4, name: "ENR Network", status: "active", tests: 0, color: "#7D6530" },
-    { id: 5, name: "Imaginarium", status: "pending", tests: 0, color: "#6B7280" },
+    { id: 4, name: "ENR Network", status: "active", tests: 0, color: "var(--nx-accent)" },
+    { id: 5, name: "Imaginarium", status: "pending", tests: 0, color: "var(--nx-slate)" },
   ];
   
   const enrSubsystems = [

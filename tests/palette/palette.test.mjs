@@ -1,5 +1,5 @@
 // Nexus palette oracle: this site matches nexus.univrs.io (ivory ground, navy ink, champagne accent,
-// slate secondary; Cormorant Garamond headings, Inter body) and has one theme.
+// slate secondary; Cormorant Garamond headings, Inter body). Dark mode: theme.test.mjs.
 // Run: node --test tests/palette/palette.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,8 +32,6 @@ test('no gold lion and no mycelium background', () => {
   assert.deepEqual(tracked.filter((f) => /sunlion-medallion/.test(f) && sources.length && existsNow(f)), []);
   none(/sunlion-medallion|hero-sun|mycelium-canvas|id="mycelium"|grain-overlay|className="vignette"|class="vignette"/i, 'old asset or ambient layer');
 });
-
-test('one theme: no light/dark switch', () => none(/data-theme|theme-toggle|ThemeToggle/, 'theme switch'));
 
 test('Nexus tokens and fonts are in use', () => {
   const all = sources.map(([, s]) => s).join('\n');

@@ -1,0 +1,115 @@
+/*
+  Nexus palette tokens, light and dark. Shared by the migrated sites: keep the copies identical.
+  Dark is the same palette turned over: brand navy ground, ivory ink, champagne accent.
+  js: nexus-theme.js sets data-theme on <html> before first paint.
+*/
+:root {
+    color-scheme: light;
+    --nx-ground: #F8F7F2;
+    --nx-panel: #FBFAF6;
+    --nx-hover: #F3EFE4;
+    --nx-rule: #E6DFCB;
+    --nx-rule-strong: #DDD3B8;
+    --nx-ink: #0B1F44;
+    --nx-tint: #34466B;
+    --nx-slate: #6B7280;
+    --nx-accent: #7D6530;
+    --nx-champagne: #C9B37E;
+    --nx-ok: #1E6B47;
+    --nx-warn: #8A5A00;
+    --nx-err: #A12C2C;
+    --nx-blue: #2D5FB4;
+    --nx-violet: #6A4FB0;
+    --nx-plum: #8A2F4F;
+    --nx-teal: #0B5563;
+    --nx-rust: #C0612B;
+    --nx-ochre: #B07A12;
+    --nx-ground-rgb: 248 247 242;
+    --nx-panel-rgb: 251 250 246;
+    --nx-hover-rgb: 243 239 228;
+    --nx-rule-rgb: 230 223 203;
+    --nx-rule-strong-rgb: 221 211 184;
+    --nx-ink-rgb: 11 31 68;
+    --nx-tint-rgb: 52 70 107;
+    --nx-slate-rgb: 107 114 128;
+    --nx-accent-rgb: 125 101 48;
+    --nx-champagne-rgb: 201 179 126;
+    --nx-ok-rgb: 30 107 71;
+    --nx-warn-rgb: 138 90 0;
+    --nx-err-rgb: 161 44 44;
+    --nx-blue-rgb: 45 95 180;
+    --nx-violet-rgb: 106 79 176;
+    --nx-plum-rgb: 138 47 79;
+    --nx-teal-rgb: 11 85 99;
+    --nx-rust-rgb: 192 97 43;
+    --nx-ochre-rgb: 176 122 18;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --nx-ground: #0B1F44;
+    --nx-panel: #122852;
+    --nx-hover: #1A3262;
+    --nx-rule: #2A4170;
+    --nx-rule-strong: #3D5587;
+    --nx-ink: #F8F7F2;
+    --nx-tint: #CDD3E0;
+    --nx-slate: #AEB7C8;
+    --nx-accent: #D9C79A;
+    --nx-champagne: #C9B37E;
+    --nx-ok: #7CC9A0;
+    --nx-warn: #EDB04A;
+    --nx-err: #F2A09A;
+    --nx-blue: #93B5F0;
+    --nx-violet: #BDABEE;
+    --nx-plum: #E79DB8;
+    --nx-teal: #7CC4D1;
+    --nx-rust: #F0A67C;
+    --nx-ochre: #E6C078;
+    --nx-ground-rgb: 11 31 68;
+    --nx-panel-rgb: 18 40 82;
+    --nx-hover-rgb: 26 50 98;
+    --nx-rule-rgb: 42 65 112;
+    --nx-rule-strong-rgb: 61 85 135;
+    --nx-ink-rgb: 248 247 242;
+    --nx-tint-rgb: 205 211 224;
+    --nx-slate-rgb: 174 183 200;
+    --nx-accent-rgb: 217 199 154;
+    --nx-champagne-rgb: 201 179 126;
+    --nx-ok-rgb: 124 201 160;
+    --nx-warn-rgb: 237 176 74;
+    --nx-err-rgb: 242 160 154;
+    --nx-blue-rgb: 147 181 240;
+    --nx-violet-rgb: 189 171 238;
+    --nx-plum-rgb: 231 157 184;
+    --nx-teal-rgb: 124 196 209;
+    --nx-rust-rgb: 240 166 124;
+    --nx-ochre-rgb: 230 192 120;
+}
+
+/* Toggle */
+.nx-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--nx-rule-strong);
+    border-radius: 50%;
+    background: var(--nx-panel);
+    color: var(--nx-ink);
+    cursor: pointer;
+}
+.nx-toggle:hover { background: var(--nx-hover); }
+.nx-toggle:focus-visible { outline: 2px solid var(--nx-ink); outline-offset: 2px; }
+.nx-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nx-toggle .nx-sun, :root[data-theme="dark"] .nx-toggle .nx-moon { display: none; }
+:root[data-theme="dark"] .nx-toggle .nx-sun { display: block; }
+.nx-toggle--float { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 44px; height: 44px; }
+/* In the shared plain-HTML nav: beside the menu, and left of the hamburger on phones */
+.nav__inner .nav__logo { margin-right: auto; }
+.nav__inner .nx-toggle { margin-left: 20px; }
+.nav__inner .nav__toggle { order: 3; margin-left: 8px; }
+@media print { .nx-toggle { display: none; } }

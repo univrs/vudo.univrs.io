@@ -21,7 +21,7 @@ const roadmapData: YearData[] = [
         year: 1,
         name: "GENESIS",
         tagline: "The language that writes itself",
-        color: "#7D6530",
+        color: "var(--nx-accent)",
         milestones: [
             {
                 quarter: "Q1",
@@ -53,7 +53,7 @@ const roadmapData: YearData[] = [
         year: 2,
         name: "MANIFESTATION",
         tagline: "The machine that runs Spirits",
-        color: "#7D6530",
+        color: "var(--nx-accent)",
         milestones: [
             {
                 quarter: "Q1",
@@ -85,7 +85,7 @@ const roadmapData: YearData[] = [
         year: 3,
         name: "EMERGENCE",
         tagline: "The garden that grows itself",
-        color: "#7D6530",
+        color: "var(--nx-accent)",
         milestones: [
             {
                 quarter: "Q1",
@@ -131,7 +131,7 @@ function MilestoneCard({
     return (
         <motion.div
             className="relative pl-8 pb-8 last:pb-0"
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -141,12 +141,12 @@ function MilestoneCard({
             <div
                 className="absolute left-0 top-1.5 w-6 h-6 rounded-full border-2 flex items-center justify-center"
                 style={{
-                    borderColor: isActive ? color : "rgba(201, 179, 126, 0.2)",
+                    borderColor: isActive ? color : "rgb(var(--nx-champagne-rgb) / 0.2)",
                     backgroundColor: isComplete ? color : isCurrent ? color + "20" : "transparent",
                 }}
             >
                 {isComplete && (
-                    <svg className="w-3 h-3 text-[#F8F7F2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <svg className="w-3 h-3 text-[var(--nx-ground)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                 )}
@@ -160,7 +160,7 @@ function MilestoneCard({
                 )}
             </div>
 
-            <div className={isActive ? "opacity-100" : "opacity-60"}>
+            <div>
                 <span
                     className="text-xs tracking-wider uppercase"
                     style={{ color: color }}
@@ -186,7 +186,7 @@ function YearSection({ data, index }: { data: YearData; index: number }) {
     return (
         <motion.div
             className="relative"
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: index * 0.2 }}
@@ -231,11 +231,11 @@ export function Roadmap() {
             <div className="max-w-4xl mx-auto">
                 <motion.div
                     className="text-center mb-20"
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-sm tracking-[0.3em] uppercase text-[#7D6530] mb-4">
+                    <h2 className="text-sm tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-4">
                         The Path to Imaginarium
                     </h2>
                     <p className="text-3xl md:text-4xl text-[var(--text-primary)] font-light">
@@ -255,7 +255,7 @@ export function Roadmap() {
 
                 <motion.div
                     className="mt-20 text-center"
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 1, delay: 0.5 }}
@@ -263,7 +263,7 @@ export function Roadmap() {
                     <VevePattern
                         type="loa"
                         size={100}
-                        color="#7D6530"
+                        color="var(--nx-accent)"
                         className="mx-auto mb-6"
                         delay={1}
                     />

@@ -93,7 +93,7 @@ function generatePath(type: VeveType, size: number): string {
 export function VevePattern({
   type,
   size = 100,
-  color = '#7D6530',
+  color = 'var(--nx-accent)',
   strokeWidth = 1.5,
   animated = true,
   delay = 0,

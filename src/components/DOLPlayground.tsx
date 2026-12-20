@@ -580,11 +580,11 @@ export function DOLPlayground() {
                 {/* Header */}
                 <motion.div
                     className="text-center mb-12"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-sm tracking-[0.3em] uppercase text-[#7D6530] mb-4">
+                    <h2 className="text-sm tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-4">
                         Live Playground
                     </h2>
                     <p className="text-2xl md:text-3xl text-[var(--text-primary)] font-light">
@@ -600,7 +600,7 @@ export function DOLPlayground() {
                             onClick={() => setActiveExample(i)}
                             className={`px-4 py-2 text-sm rounded-sm transition-all duration-300 min-h-[44px] ${
                                 i === activeExample
-                                    ? "bg-[var(--bg-hover)] text-[#7D6530] border border-[#C9B37E]/50"
+                                    ? "bg-[var(--bg-hover)] text-[var(--nx-accent)] border border-[rgb(var(--nx-champagne-rgb)/0.5)]"
                                     : "bg-[var(--bg-hover)] text-[var(--text-muted)] border border-[var(--border-color)] hover:border-[var(--border-color)]"
                             }`}
                         >
@@ -614,11 +614,11 @@ export function DOLPlayground() {
                     {/* Code Editor */}
                     <motion.div
                         className="relative"
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                     >
-                        <div className="bg-[#F8F7F2] border border-[var(--border-color)] rounded-sm overflow-hidden">
+                        <div className="bg-[var(--nx-ground)] border border-[var(--border-color)] rounded-sm overflow-hidden">
                             {/* Editor header */}
                             <div className="flex items-center justify-between px-4 py-3 bg-[var(--bg-hover)] border-b border-[var(--border-color)]">
                                 <div className="flex items-center gap-2">
@@ -632,7 +632,7 @@ export function DOLPlayground() {
                                         .dol
                                     </span>
                                 </div>
-                                <span className="text-xs text-[#7D6530] font-mono" data-testid="dol-compiler-label">
+                                <span className="text-xs text-[var(--nx-accent)] font-mono" data-testid="dol-compiler-label">
                                     {compilerLabel(compilerState, dolVersion)}
                                 </span>
                             </div>
@@ -656,11 +656,11 @@ export function DOLPlayground() {
                     {/* Output Panel */}
                     <motion.div
                         className="relative"
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                     >
-                        <div className="bg-[#F8F7F2] border border-[var(--border-color)] rounded-sm overflow-hidden h-full">
+                        <div className="bg-[var(--nx-ground)] border border-[var(--border-color)] rounded-sm overflow-hidden h-full">
                             {/* Output header */}
                             <div className="flex items-center justify-between px-4 py-3 bg-[var(--bg-hover)] border-b border-[var(--border-color)]">
                                 <span className="text-xs text-[var(--text-muted)] font-mono">
@@ -669,7 +669,7 @@ export function DOLPlayground() {
                                 <div className="flex items-center gap-2">
                                     {status === 'compiling' ? (
                                         <motion.div
-                                            className="w-2 h-2 rounded-full bg-[#0B1F44]"
+                                            className="w-2 h-2 rounded-full bg-[var(--nx-ink)]"
                                             animate={{ opacity: [1, 0.3, 1] }}
                                             transition={{
                                                 duration: 0.6,
@@ -677,7 +677,7 @@ export function DOLPlayground() {
                                             }}
                                         />
                                     ) : status === 'success' ? (
-                                        <div className="w-2 h-2 rounded-full bg-[#0B1F44]" />
+                                        <div className="w-2 h-2 rounded-full bg-[var(--nx-ink)]" />
                                     ) : status === 'error' ? (
                                         <div className="w-2 h-2 rounded-full bg-red-500" />
                                     ) : null}
@@ -706,7 +706,7 @@ export function DOLPlayground() {
                                         >
                                             <div className="text-center">
                                                 <motion.div
-                                                    className="w-8 h-8 border-2 border-[#C9B37E]/30 border-t-[#7D6530] rounded-full mx-auto mb-3"
+                                                    className="w-8 h-8 border-2 border-[rgb(var(--nx-champagne-rgb)/0.3)] border-t-[var(--nx-accent)] rounded-full mx-auto mb-3"
                                                     animate={{ rotate: 360 }}
                                                     transition={{
                                                         duration: 1,
@@ -722,10 +722,10 @@ export function DOLPlayground() {
                                     ) : (
                                         <motion.pre
                                             key="output"
-                                            initial={{ opacity: 0 }}
+                                            initial={false}
                                             animate={{ opacity: 1 }}
                                             className={`text-sm leading-relaxed font-mono whitespace-pre-wrap ${
-                                                status === 'error' ? 'text-red-400/80' : 'text-[#7D6530]'
+                                                status === 'error' ? 'text-red-400/80' : 'text-[var(--nx-accent)]'
                                             }`}
                                         >
                                             {outputText}
@@ -739,7 +739,7 @@ export function DOLPlayground() {
                                                         repeat: Infinity,
                                                     }}
                                                     className={`inline-block w-2 h-4 ml-1 ${
-                                                        status === 'error' ? 'bg-red-400' : 'bg-[#0B1F44]'
+                                                        status === 'error' ? 'bg-red-400' : 'bg-[var(--nx-ink)]'
                                                     }`}
                                                 />
                                             )}
@@ -757,7 +757,7 @@ export function DOLPlayground() {
                 {/* Caption */}
                 <motion.p
                     className="text-center text-[var(--text-muted)] text-sm mt-8 italic"
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.5 }}

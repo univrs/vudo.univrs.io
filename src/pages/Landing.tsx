@@ -11,7 +11,7 @@ function LoadingScreen() {
     return (
         <div className="fixed inset-0 bg-[var(--bg-primary)] flex items-center justify-center">
             <div className="text-center">
-                <div className="w-12 h-12 md:w-16 md:h-16 border-2 border-[#C9B37E]/30 border-t-[#7D6530] rounded-full animate-spin mx-auto mb-4" />
+                <div className="w-12 h-12 md:w-16 md:h-16 border-2 border-[rgb(var(--nx-champagne-rgb)/0.3)] border-t-[var(--nx-accent)] rounded-full animate-spin mx-auto mb-4" />
                 <p className="text-[var(--text-muted)] text-sm tracking-widest uppercase">
                     Summoning...
                 </p>
@@ -23,14 +23,14 @@ function LoadingScreen() {
 function VeveDivider() {
     return (
         <div className="flex items-center justify-center gap-4 md:gap-8 my-12 md:my-16 px-4">
-            <div className="h-px flex-1 max-w-[100px] md:max-w-xs bg-[#C9B37E]" />
+            <div className="h-px flex-1 max-w-[100px] md:max-w-xs bg-[var(--nx-champagne)]" />
             <VevePattern
                 type="mitan"
                 size={32}
                 strokeWidth={1}
                 className="md:w-10 md:h-10"
             />
-            <div className="h-px flex-1 max-w-[100px] md:max-w-xs bg-[#C9B37E]" />
+            <div className="h-px flex-1 max-w-[100px] md:max-w-xs bg-[var(--nx-champagne)]" />
         </div>
     );
 }
@@ -40,18 +40,18 @@ function DemosSection() {
         <section className="relative py-12 md:py-20 px-4 md:px-6">
             <motion.div
                 className="max-w-4xl mx-auto"
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
             >
                 <Link
                     to="/demos"
-                    className="group block p-8 md:p-12 bg-[var(--bg-surface)]/90 border border-[var(--border-color)] rounded-sm hover:border-[#C9B37E]/50 transition-all duration-300"
+                    className="group block p-8 md:p-12 bg-[var(--bg-surface)]/90 border border-[var(--border-color)] rounded-sm hover:border-[rgb(var(--nx-champagne-rgb)/0.5)] transition-all duration-300"
                 >
                     <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
                         <VevePattern type="spirit" size={72} className="shrink-0 mx-auto md:mx-0" />
                         <div className="flex-1 text-center md:text-left">
-                            <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[#7D6530] mb-3">
+                            <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-3">
                                 Demos · Primitive Spirits
                             </h2>
                             <p className="text-xl md:text-2xl text-[var(--text-primary)] font-light mb-2">
@@ -61,7 +61,7 @@ function DemosSection() {
                                 The seed of the Imaginarium stdlib, each verified by deterministic conformance tests.
                             </p>
                         </div>
-                        <span className="text-center text-sm tracking-wider uppercase text-[#7D6530] group-hover:translate-x-1 transition-transform">
+                        <span className="text-center text-sm tracking-wider uppercase text-[var(--nx-accent)] group-hover:translate-x-1 transition-transform">
                             Explore -&gt;
                         </span>
                     </div>
@@ -96,11 +96,11 @@ function VocabularySection() {
             <div className="max-w-5xl mx-auto">
                 <motion.div
                     className="text-center mb-10 md:mb-16"
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[#7D6530] mb-3 md:mb-4">
+                    <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-3 md:mb-4">
                         The Dual Vocabulary
                     </h2>
                     <p className="text-xl md:text-2xl lg:text-3xl text-[var(--text-primary)] font-light px-4">
@@ -116,7 +116,7 @@ function VocabularySection() {
                         <motion.div
                             key={item.term}
                             className="text-center group p-4"
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
@@ -125,7 +125,7 @@ function VocabularySection() {
                                 <VevePattern
                                     type={item.type}
                                     size={48}
-                                    color="#7D6530"
+                                    color="var(--nx-accent)"
                                     className="mx-auto md:w-[60px] md:h-[60px]"
                                     delay={i * 0.2}
                                 />
@@ -152,7 +152,7 @@ function ManifestoSection() {
         >
             <motion.div
                 className="relative max-w-3xl mx-auto text-center"
-                initial={{ opacity: 0 }}
+                initial={false}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
             >
@@ -163,7 +163,7 @@ function ManifestoSection() {
                 />
 
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-[var(--text-primary)] mb-6 md:mb-8 leading-tight">
-                    The <span className="text-[#7D6530]">Imaginarium</span>
+                    The <span className="text-[var(--nx-accent)]">Imaginarium</span>
                 </h2>
 
                 <div className="space-y-4 md:space-y-6 text-base md:text-lg text-[var(--text-secondary)] leading-relaxed px-4">
@@ -203,7 +203,7 @@ function CTASection() {
     return (
         <section className="relative py-16 md:py-32 px-4 md:px-6">
             <div className="max-w-4xl mx-auto text-center">
-                <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[#7D6530] mb-6 md:mb-8">
+                <h2 className="text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-6 md:mb-8">
                     The Summons
                 </h2>
 
@@ -216,8 +216,8 @@ function CTASection() {
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-                    <div className="p-5 md:p-6 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-sm hover:border-[#C9B37E]/30 transition-colors">
-                        <h3 className="text-[#7D6530] mb-2">For Developers</h3>
+                    <div className="p-5 md:p-6 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-sm hover:border-[rgb(var(--nx-champagne-rgb)/0.3)] transition-colors">
+                        <h3 className="text-[var(--nx-accent)] mb-2">For Developers</h3>
                         <p className="text-xs md:text-sm text-[var(--text-muted)] mb-4">
                             Clone the repo. Run the tests.
                             <br />
@@ -225,14 +225,14 @@ function CTASection() {
                         </p>
                         <a
                             href="https://github.com/univrs/dol"
-                            className="text-xs md:text-sm text-[#7D6530] hover:text-[#7D6530]"
+                            className="text-xs md:text-sm text-[var(--nx-accent)] hover:text-[var(--nx-accent)]"
                         >
                             Start Building -&gt;
                         </a>
                     </div>
 
-                    <div className="p-5 md:p-6 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-sm hover:border-[#C9B37E]/30 transition-colors">
-                        <h3 className="text-[#7D6530] mb-2">For Creators</h3>
+                    <div className="p-5 md:p-6 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-sm hover:border-[rgb(var(--nx-champagne-rgb)/0.3)] transition-colors">
+                        <h3 className="text-[var(--nx-accent)] mb-2">For Creators</h3>
                         <p className="text-xs md:text-sm text-[var(--text-muted)] mb-4">
                             Imagine a Spirit you would summon.
                             <br />
@@ -240,14 +240,14 @@ function CTASection() {
                         </p>
                         <a
                             href="#waitlist"
-                            className="text-xs md:text-sm text-[#7D6530] hover:text-[#7D6530]"
+                            className="text-xs md:text-sm text-[var(--nx-accent)] hover:text-[var(--nx-accent)]"
                         >
                             Join the Waitlist -&gt;
                         </a>
                     </div>
 
-                    <div className="p-5 md:p-6 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-sm hover:border-[#C9B37E]/30 transition-colors">
-                        <h3 className="text-[#7D6530] mb-2">For Researchers</h3>
+                    <div className="p-5 md:p-6 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-sm hover:border-[rgb(var(--nx-champagne-rgb)/0.3)] transition-colors">
+                        <h3 className="text-[var(--nx-accent)] mb-2">For Researchers</h3>
                         <p className="text-xs md:text-sm text-[var(--text-muted)] mb-4">
                             Read the ontology foundations.
                             <br />
@@ -255,7 +255,7 @@ function CTASection() {
                         </p>
                         <a
                             href="https://learn.univrs.io"
-                            className="text-xs md:text-sm text-[#7D6530] hover:text-[#7D6530]"
+                            className="text-xs md:text-sm text-[var(--nx-accent)] hover:text-[var(--nx-accent)]"
                         >
                             Explore the Theory -&gt;
                         </a>

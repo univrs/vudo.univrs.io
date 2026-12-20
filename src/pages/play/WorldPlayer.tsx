@@ -206,7 +206,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] items-start">
       <section>
-        <div className="relative aspect-video w-full overflow-hidden rounded-sm border border-[var(--border-color)] bg-[#F8F7F2]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-sm border border-[var(--border-color)] bg-[var(--nx-ground)]">
           <canvas
             ref={canvasRef}
             tabIndex={0}
@@ -214,12 +214,12 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
             className="block w-full h-full outline-none focus-visible:shadow-[inset_0_0_0_1px_transparent] cursor-grab touch-none"
           />
           {hud && (
-            <span className="absolute left-3 top-2 font-mono text-[11px] text-[#7D6530] pointer-events-none">
+            <span className="absolute left-3 top-2 font-mono text-[11px] text-[#C9B37E] pointer-events-none">
               {hud.backend} · tick {hud.tick} · {hud.hash.slice(0, 12)}
             </span>
           )}
           {error && (
-            <div className="absolute inset-0 flex items-center justify-center p-6 bg-[#F8F7F2]/80 text-center text-[#f08a78]" data-testid="player-error">
+            <div className="absolute inset-0 flex items-center justify-center p-6 bg-[rgb(var(--nx-ground-rgb)/0.8)] text-center text-[var(--nx-err)]" data-testid="player-error">
               {error}
             </div>
           )}
@@ -229,7 +229,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
           Spirit's <code className="font-mono text-sm">host_input_poll</code> queue.
         </p>
         <div className="mt-4 rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/80 p-4">
-          <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#7D6530] mb-2">Log</h3>
+          <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[var(--nx-accent)] mb-2">Log</h3>
           <div className="font-mono text-xs text-[var(--text-secondary)] max-h-44 overflow-auto space-y-0.5">
             {log.map((l, i) => (
               <div key={i}>{l}</div>
@@ -245,7 +245,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
             <Stat k="fps" v={hud?.fps ? hud.fps.toFixed(0) : '-'} />
           </div>
           <Kv k="state hash">
-            <span className="font-mono text-xs text-[#7D6530] break-all" data-testid="play-hash">
+            <span className="font-mono text-xs text-[var(--nx-accent)] break-all" data-testid="play-hash">
               {hud?.hash ?? '-'}
             </span>
           </Kv>
@@ -294,7 +294,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
               {(hud?.caps ?? []).map(([name, st]) => (
                 <tr key={name}>
                   <td className="py-0.5 text-[var(--text-secondary)]">{name}</td>
-                  <td className={`py-0.5 text-right font-mono text-xs ${st === 'GRANTED' ? 'text-[#9fd89f]' : st === 'DENIED' || st === 'UNAVAILABLE' ? 'text-[#f08a78]' : 'text-[var(--text-muted)]'}`}>
+                  <td className={`py-0.5 text-right font-mono text-xs ${st === 'GRANTED' ? 'text-[var(--nx-ok)]' : st === 'DENIED' || st === 'UNAVAILABLE' ? 'text-[var(--nx-err)]' : 'text-[var(--text-muted)]'}`}>
                     {st}
                   </td>
                 </tr>
@@ -326,7 +326,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/85 backdrop-blur-sm p-4">
-      <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#7D6530] mb-3">{title}</h3>
+      <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[var(--nx-accent)] mb-3">{title}</h3>
       {children}
     </section>
   );
@@ -336,7 +336,7 @@ function Stat({ k, v, id }: { k: string; v: string; id?: string }) {
   return (
     <div className="flex flex-col">
       <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)]">{k}</span>
-      <span className="font-display text-3xl text-[#7D6530] leading-none" data-testid={id}>
+      <span className="font-display text-3xl text-[var(--nx-accent)] leading-none" data-testid={id}>
         {v}
       </span>
     </div>
