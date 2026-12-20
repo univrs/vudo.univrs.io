@@ -36,10 +36,10 @@ export function SpiritArchitecture() {
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] pt-20">
       <section className="max-w-5xl mx-auto px-6 py-8">
-        <Link to="/learn" className="text-[var(--text-muted)] hover:text-[#7D6530] text-sm mb-4 inline-block">
+        <Link to="/learn" className="text-[var(--text-muted)] hover:text-[var(--nx-accent)] text-sm mb-4 inline-block">
           ← Back to Learn
         </Link>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <motion.div initial={{ y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <div className="flex items-center gap-3 mb-4">
             <span className="text-4xl">🔮</span>
             <h1 className="text-3xl md:text-4xl font-bold text-[var(--text-primary)]">Spirit Architecture</h1>
@@ -49,8 +49,8 @@ export function SpiritArchitecture() {
             publish it to the mesh at nexus.univrs.io, then watch it run in your browser or on a node.
             Every step runs today. Section 7 lists what is still missing.
           </p>
-          <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--bg-hover)] text-[#7D6530] text-sm">
-            <span className="w-2 h-2 rounded-full bg-[#0B1F44]" />
+          <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--bg-hover)] text-[var(--nx-accent)] text-sm">
+            <span className="w-2 h-2 rounded-full bg-[var(--nx-ink)]" />
             Live on nexus.univrs.io · DOL 0.8.3 · checked 2026-12-07
           </div>
         </motion.div>
@@ -64,7 +64,7 @@ export function SpiritArchitecture() {
               data-testid="spirit-tab"
               onClick={() => setActive(key)}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                active === key ? 'bg-[var(--bg-hover)] text-[#7D6530]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                active === key ? 'bg-[var(--bg-hover)] text-[var(--nx-accent)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               {label}
@@ -92,7 +92,7 @@ export function SpiritArchitecture() {
 
 function SpiritSection({ onNext }: { onNext: () => void }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
+    <motion.div initial={false} animate={{ opacity: 1 }} className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)]">A Spirit is a signed WebAssembly package</h2>
         <p className="text-[var(--text-secondary)] mt-3">
@@ -203,7 +203,7 @@ sex fun tick() -> i32 {
 
 function DOLSection({ onNext }: { onNext: () => void }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
+    <motion.div initial={false} animate={{ opacity: 1 }} className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)]">Write it in DOL</h2>
         <p className="text-[var(--text-secondary)] mt-3">
@@ -216,7 +216,7 @@ function DOLSection({ onNext }: { onNext: () => void }) {
 
       <CodeBlock title="src/main.dol, exactly as `vudo new hello-spirit` creates it" code={helloSpiritDol} language="dol" />
       <p className="text-sm text-[var(--text-muted)] -mt-4">
-        This file compiles with the same browser build of DOL 0.8.3 that runs the <Link to="/editor" className="text-[#7D6530] hover:underline">Playground</Link>.
+        This file compiles with the same browser build of DOL 0.8.3 that runs the <Link to="/editor" className="text-[var(--nx-accent)] hover:underline">Playground</Link>.
       </p>
 
       <div className="grid md:grid-cols-2 gap-4">
@@ -260,7 +260,7 @@ function DOLSection({ onNext }: { onNext: () => void }) {
 
 function BuildSection({ onNext }: { onNext: () => void }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
+    <motion.div initial={false} animate={{ opacity: 1 }} className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)]">Build and test with the vudo CLI</h2>
         <p className="text-[var(--text-secondary)] mt-3">
@@ -319,7 +319,7 @@ fuel = 50_000_000                     # the most a node may spend on one run`}</
 
 function PublishSection({ onNext }: { onNext: () => void }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
+    <motion.div initial={false} animate={{ opacity: 1 }} className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)]">Sign and publish to the mesh</h2>
         <p className="text-[var(--text-secondary)] mt-3">
@@ -365,7 +365,7 @@ vudo publish
 
 function NexusSection({ onNext }: { onNext: () => void }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
+    <motion.div initial={false} animate={{ opacity: 1 }} className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)]">Hosting on Nexus</h2>
         <p className="text-[var(--text-secondary)] mt-3">
@@ -421,7 +421,7 @@ vudo summon <name> --script tests/session.script.json --local-check
               to={`/play/${p.hash}`}
               className="flex flex-col md:flex-row md:items-center gap-1 md:gap-4 px-4 py-3 border-b border-[var(--border-color)] last:border-0 hover:bg-[var(--border-color)] transition"
             >
-              <span className="font-mono text-[#7D6530] md:w-40">{p.name}@{p.version}</span>
+              <span className="font-mono text-[var(--nx-accent)] md:w-40">{p.name}@{p.version}</span>
               <span className="text-sm text-[var(--text-secondary)] flex-1">{p.note}</span>
               <span className="font-mono text-xs text-[var(--text-muted)]">{p.hash.slice(0, 12)}…</span>
             </Link>
@@ -440,7 +440,7 @@ vudo summon <name> --script tests/session.script.json --local-check
 
 function SproutsSection({ onNext }: { onNext: () => void }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
+    <motion.div initial={false} animate={{ opacity: 1 }} className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)]">Sprouts: a world grown from a seed</h2>
         <p className="text-[var(--text-secondary)] mt-3">
@@ -476,7 +476,7 @@ function SproutsSection({ onNext }: { onNext: () => void }) {
         href="https://imagine.univrs.io"
         target="_blank"
         rel="noreferrer"
-        className="inline-block px-6 py-3 border border-[#C9B37E]/50 text-[#7D6530] font-medium rounded-lg hover:bg-[var(--border-color)] transition"
+        className="inline-block px-6 py-3 border border-[rgb(var(--nx-champagne-rgb)/0.5)] text-[var(--nx-accent)] font-medium rounded-lg hover:bg-[var(--border-color)] transition"
       >
         Grow a Sprout on imagine.univrs.io ↗
       </a>
@@ -529,7 +529,7 @@ const GAPS: { area: string; items: string[] }[] = [
 
 function GapsSection() {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
+    <motion.div initial={false} animate={{ opacity: 1 }} className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)]">Not yet: the honest gaps</h2>
         <p className="text-[var(--text-secondary)] mt-3">
@@ -555,12 +555,12 @@ function GapsSection() {
 
       <InfoBox title="Go further" variant="success">
         The step-by-step CLI tutorials, every command run verbatim, are in{' '}
-        <a href="https://github.com/univrs/vudo/tree/main/docs/tutorials" target="_blank" rel="noreferrer" className="text-[#7D6530] hover:underline">univrs/vudo docs/tutorials</a>.
+        <a href="https://github.com/univrs/vudo/tree/main/docs/tutorials" target="_blank" rel="noreferrer" className="text-[var(--nx-accent)] hover:underline">univrs/vudo docs/tutorials</a>.
         The design is in the DOL RFCs:{' '}
-        <a href="https://github.com/univrs/dol/blob/main/worlds/RFC/0004-spirit-developer-path.md" target="_blank" rel="noreferrer" className="text-[#7D6530] hover:underline">RFC 0004</a>{' '}
+        <a href="https://github.com/univrs/dol/blob/main/worlds/RFC/0004-spirit-developer-path.md" target="_blank" rel="noreferrer" className="text-[var(--nx-accent)] hover:underline">RFC 0004</a>{' '}
         (the Spirit developer path) and{' '}
-        <a href="https://github.com/univrs/dol/blob/main/worlds/RFC/0005-principal-identity.md" target="_blank" rel="noreferrer" className="text-[#7D6530] hover:underline">RFC 0005</a>{' '}
-        (identity). For worlds you can open right now, see <Link to="/demos" className="text-[#7D6530] hover:underline">Demos</Link>.
+        <a href="https://github.com/univrs/dol/blob/main/worlds/RFC/0005-principal-identity.md" target="_blank" rel="noreferrer" className="text-[var(--nx-accent)] hover:underline">RFC 0005</a>{' '}
+        (identity). For worlds you can open right now, see <Link to="/demos" className="text-[var(--nx-accent)] hover:underline">Demos</Link>.
       </InfoBox>
     </motion.div>
   );
@@ -575,12 +575,12 @@ function KindCard({ title, abi, points }: { title: string; abi: string; points: 
     <div className="p-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
       <div className="flex items-baseline justify-between mb-3">
         <h3 className="text-lg font-bold text-[var(--text-primary)]">{title}</h3>
-        <code className="text-xs text-[#7D6530]">{abi}</code>
+        <code className="text-xs text-[var(--nx-accent)]">{abi}</code>
       </div>
       <ul className="space-y-2">
         {points.map((p) => (
           <li key={p} className="text-sm text-[var(--text-secondary)] flex gap-2">
-            <span className="text-[#7D6530]">•</span>
+            <span className="text-[var(--nx-accent)]">•</span>
             <span>{p}</span>
           </li>
         ))}
@@ -603,7 +603,7 @@ function ImportList({ module, who, names }: { module: string; who: string; names
   return (
     <div className="p-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
       <div className="text-xs text-[var(--text-muted)] mb-1">{who}</div>
-      <h3 className="font-mono text-[#7D6530] mb-3">import module {module}</h3>
+      <h3 className="font-mono text-[var(--nx-accent)] mb-3">import module {module}</h3>
       <ul className="space-y-1">
         {names.map((n) => (
           <li key={n} className="font-mono text-xs text-[var(--text-secondary)]">{n}</li>
@@ -616,7 +616,7 @@ function ImportList({ module, who, names }: { module: string; who: string; names
 function TrackCard({ title, body }: { title: string; body: string }) {
   return (
     <div className="p-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
-      <h4 className="font-bold text-[#7D6530] mb-2">{title}</h4>
+      <h4 className="font-bold text-[var(--nx-accent)] mb-2">{title}</h4>
       <p className="text-sm text-[var(--text-secondary)]">{body}</p>
     </div>
   );
@@ -625,7 +625,7 @@ function TrackCard({ title, body }: { title: string; body: string }) {
 function SigCard({ title, body }: { title: string; body: string }) {
   return (
     <div className="p-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
-      <h4 className="font-mono text-sm text-[#7D6530] mb-2">{title}</h4>
+      <h4 className="font-mono text-sm text-[var(--nx-accent)] mb-2">{title}</h4>
       <p className="text-sm text-[var(--text-secondary)]">{body}</p>
     </div>
   );
@@ -634,7 +634,7 @@ function SigCard({ title, body }: { title: string; body: string }) {
 function FlowStep({ n, title, body }: { n: number; title: string; body: string }) {
   return (
     <div className="flex gap-4 p-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
-      <span className="w-8 h-8 shrink-0 rounded-full bg-[var(--bg-hover)] text-[#7D6530] font-bold flex items-center justify-center">{n}</span>
+      <span className="w-8 h-8 shrink-0 rounded-full bg-[var(--bg-hover)] text-[var(--nx-accent)] font-bold flex items-center justify-center">{n}</span>
       <div>
         <h4 className="font-bold text-[var(--text-primary)]">{title}</h4>
         <p className="text-sm text-[var(--text-secondary)] mt-1">{body}</p>
@@ -645,7 +645,7 @@ function FlowStep({ n, title, body }: { n: number; title: string; body: string }
 
 function NextButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
-    <button onClick={onClick} className="px-6 py-3 bg-[#0B1F44] text-[#F8F7F2] font-medium rounded-lg hover:bg-[var(--border-color)] transition">
+    <button onClick={onClick} className="px-6 py-3 bg-[var(--nx-ink)] text-[var(--nx-ground)] font-medium rounded-lg hover:bg-[var(--border-color)] transition">
       {label}
     </button>
   );
@@ -654,7 +654,7 @@ function NextButton({ onClick, label }: { onClick: () => void; label: string }) 
 function InfoBox({ title, variant, children }: { title: string; variant: 'info' | 'success' | 'warning'; children: React.ReactNode }) {
   const colors = {
     info: 'border-blue-500/30 bg-blue-500/5 text-blue-400',
-    success: 'border-[#C9B37E]/30 bg-[var(--bg-hover)] text-[#7D6530]',
+    success: 'border-[rgb(var(--nx-champagne-rgb)/0.3)] bg-[var(--bg-hover)] text-[var(--nx-accent)]',
     warning: 'border-yellow-500/30 bg-yellow-500/5 text-yellow-400',
   };
   return (

@@ -7,18 +7,18 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
-    --bg-primary: #F8F7F2;
-    --bg-surface: #FBFAF6;
-    --bg-hover: #F3EFE4;
-    --text-primary: #0B1F44;
-    --text-secondary: #34466B;
-    --text-muted: #6B7280;
-    --champagne: #C9B37E;
+    --bg-primary: var(--nx-ground);
+    --bg-surface: var(--nx-panel);
+    --bg-hover: var(--nx-hover);
+    --text-primary: var(--nx-ink);
+    --text-secondary: var(--nx-tint);
+    --text-muted: var(--nx-slate);
+    --champagne: var(--nx-champagne);
     /* Names kept from the old theme; all three are accents that must read as text. */
-    --glow-green: #7D6530;
-    --glow-purple: #34466B;
-    --glow-gold: #7D6530;
-    --border-color: #E6DFCB;
+    --glow-green: var(--nx-accent);
+    --glow-purple: var(--nx-tint);
+    --glow-gold: var(--nx-accent);
+    --border-color: var(--nx-rule);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -45,7 +45,7 @@ body {
 }
 
 ::selection {
-    background-color: rgba(201, 179, 126, 0.4);
+    background-color: rgb(var(--nx-champagne-rgb) / 0.4);
     color: var(--text-primary);
 }
 
@@ -139,20 +139,20 @@ h1, h2, h3, h4, h5, h6, .font-display {
     font-weight: 600;
 }
 
-:focus-visible { outline: 2px solid #0B1F44; outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--nx-ink); outline-offset: 2px; }
 
 /* Grid items may shrink, so wide content scrolls inside its box instead of widening the page on phones. */
 .grid > * { min-width: 0; }
 
 /* /demos runner badges */
-.demo-badge-pass { color: #1E6B47; border-color: rgba(30, 107, 71, 0.45); background: rgba(30, 107, 71, 0.07); }
-.demo-badge-fail { color: #A12C2C; border-color: rgba(161, 44, 44, 0.45); background: rgba(161, 44, 44, 0.07); }
+.demo-badge-pass { color: var(--nx-ok); border-color: rgb(var(--nx-ok-rgb) / 0.45); background: rgb(var(--nx-ok-rgb) / 0.07); }
+.demo-badge-fail { color: var(--nx-err); border-color: rgb(var(--nx-err-rgb) / 0.45); background: rgb(var(--nx-err-rgb) / 0.07); }
 
 /* Slate and champagne ink are only legible on the ivory ground: darken them wherever a wash sits behind. */
 [class*="bg-[var(--bg-hover)]"],
 [class*="bg-[var(--border-color)]"],
 [class*="/5"],
 [class*="/10"] {
-    --text-muted: #34466B;
-    --glow-green: #6A5426;
+    --text-muted: var(--nx-tint);
+    --glow-green: var(--nx-accent);
 }

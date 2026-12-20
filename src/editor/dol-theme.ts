@@ -1,5 +1,5 @@
 /**
- * VUDO Monaco Editor Theme: DOL on ivory, in the Nexus palette.
+ * VUDO Monaco Editor Theme: DOL in the Nexus palette, light and dark.
  */
 
 import type { editor } from 'monaco-editor';
@@ -127,12 +127,28 @@ export const vudoTheme: editor.IStandaloneThemeData = {
   },
 };
 
+// Dark is the same theme with each colour swapped for its dark counterpart (public/nexus-theme.css).
+const DARK: Record<string, string> = {
+  F8F7F2: '0B1F44', FBFAF6: '122852', F3EFE4: '1A3262', E6DFCB: '2A4170', DDD3B8: '3D5587',
+  '0B1F44': 'F8F7F2', '34466B': 'CDD3E0', '6B7280': 'AEB7C8', '7D6530': 'D9C79A',
+  '1E6B47': '7CC9A0', '8A5A00': 'EDB04A', A12C2C: 'F2A09A', '2D5FB4': '93B5F0', '6A4FB0': 'BDABEE', '8A2F4F': 'E79DB8', C0612B: 'F0A67C',
+};
+const swap = (hex: string) => hex.replace(/^#?([0-9A-F]{6})/, (all, c: string) => all.replace(c, DARK[c] ?? c));
+
+export const vudoDarkTheme: editor.IStandaloneThemeData = {
+  ...vudoTheme,
+  base: 'vs-dark',
+  rules: vudoTheme.rules.map((r) => (r.foreground ? { ...r, foreground: swap(r.foreground) } : r)),
+  colors: Object.fromEntries(Object.entries(vudoTheme.colors).map(([k, v]) => [k, swap(v)])),
+};
+
 /**
  * Register the VUDO theme with Monaco Editor
  * @param monaco - Monaco editor instance
  */
 export function registerVudoTheme(monaco: typeof import('monaco-editor')): void {
   monaco.editor.defineTheme('vudo', vudoTheme);
+  monaco.editor.defineTheme('vudo-dark', vudoDarkTheme);
 }
 
 /**

@@ -81,20 +81,20 @@ export function Play() {
     <div className="relative min-h-screen text-[var(--text-primary)] antialiased">
       <main className="relative z-10 pt-20">
         <section className="max-w-7xl mx-auto px-6 pt-10 pb-6">
-          <p className="text-xs tracking-[0.3em] uppercase text-[#7D6530] mb-3">
-            <Link to="/demos" className="hover:text-[#7D6530]">Demos</Link> / Play
+          <p className="text-xs tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-3">
+            <Link to="/demos" className="hover:text-[var(--nx-accent)]">Demos</Link> / Play
           </p>
           <h1 className="font-display text-3xl md:text-5xl font-light mb-4">
-            Play a <span className="text-[#7D6530]">published Spirit</span>
+            Play a <span className="text-[var(--nx-accent)]">published Spirit</span>
           </h1>
           <p className="text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed">
             Spirits published to the mesh are fetched by content hash or name, checked in your browser (package hash, the author's
             Ed25519 signatures over the manifest and the WASM) and only then run on the VUDO world host.
           </p>
           <p className="mt-3 font-mono text-xs text-[var(--text-muted)]">
-            node <span className={custom ? 'text-[#7D6530]' : ''}>{node}</span>
+            node <span className={custom ? 'text-[var(--nx-accent)]' : ''}>{node}</span>
             {custom && ' (custom, loopback)'}
-            {rejected && <span className="text-[#f08a78]"> · ignored ?node={rejected}: only the default node or a loopback address</span>}
+            {rejected && <span className="text-[var(--nx-err)]"> · ignored ?node={rejected}: only the default node or a loopback address</span>}
           </p>
         </section>
 
@@ -103,7 +103,7 @@ export function Play() {
           {target?.kind === 'bad' && <Notice title="That is not a Spirit address" body={target.why} search={location.search} />}
           {st.phase === 'loading' && (
             <div className="flex items-center gap-4 py-16 text-[var(--text-secondary)]" data-testid="play-loading">
-              <div className="w-8 h-8 border-2 border-[#C9B37E]/30 border-t-[#7D6530] rounded-full animate-spin" />
+              <div className="w-8 h-8 border-2 border-[rgb(var(--nx-champagne-rgb)/0.3)] border-t-[var(--nx-accent)] rounded-full animate-spin" />
               {st.step}
             </div>
           )}
@@ -154,13 +154,13 @@ function Landing({ node, search }: { node: string; search: string }) {
           }}
           placeholder="package hash, or author/name@version"
           aria-label="Package hash or Spirit name"
-          className="flex-1 min-w-0 px-3 py-2 rounded-sm bg-[var(--bg-surface)] border border-[var(--border-color)] font-mono text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#C9B37E]/60"
+          className="flex-1 min-w-0 px-3 py-2 rounded-sm bg-[var(--bg-surface)] border border-[var(--border-color)] font-mono text-sm text-[var(--text-primary)] focus:outline-none focus:border-[rgb(var(--nx-champagne-rgb)/0.6)]"
         />
-        <button type="submit" className="px-5 py-2 rounded-sm border border-[#C9B37E]/60 text-[#7D6530] hover:bg-[var(--border-color)] tracking-[0.15em] uppercase text-sm">
+        <button type="submit" className="px-5 py-2 rounded-sm border border-[rgb(var(--nx-champagne-rgb)/0.6)] text-[var(--nx-accent)] hover:bg-[var(--border-color)] tracking-[0.15em] uppercase text-sm">
           Play
         </button>
       </form>
-      {bad && <p className="text-[#f08a78] -mt-5">{bad}</p>}
+      {bad && <p className="text-[var(--nx-err)] -mt-5">{bad}</p>}
 
       <div>
         <h2 className="font-display text-xl mb-3 text-[var(--text-primary)]">Announced on the mesh</h2>
@@ -169,7 +169,7 @@ function Landing({ node, search }: { node: string; search: string }) {
         {list?.length === 0 && (
           <p className="text-[var(--text-secondary)] max-w-3xl" data-testid="play-empty">
             No Spirits have been announced on this node yet. Publish one with <code className="font-mono text-sm">vudo publish</code>, then
-            open <code className="font-mono text-sm">/play/&lt;hash&gt;</code>. Meanwhile, the <Link to="/demos" className="text-[#7D6530]">demos</Link> run
+            open <code className="font-mono text-sm">/play/&lt;hash&gt;</code>. Meanwhile, the <Link to="/demos" className="text-[var(--nx-accent)]">demos</Link> run
             the same host.
           </p>
         )}
@@ -179,7 +179,7 @@ function Landing({ node, search }: { node: string; search: string }) {
               <li key={p.hash}>
                 <Link
                   to={`/play/${p.hash}${search}`}
-                  className="block p-4 rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/85 hover:border-[#C9B37E]/50 transition-colors"
+                  className="block p-4 rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/85 hover:border-[rgb(var(--nx-champagne-rgb)/0.5)] transition-colors"
                 >
                   <span className="font-display text-lg text-[var(--text-primary)]">{p.name}</span>{' '}
                   <span className="font-mono text-xs text-[var(--text-muted)]">@{p.version}</span>
@@ -199,11 +199,11 @@ function Landing({ node, search }: { node: string; search: string }) {
 function Notice({ title, body, search, children }: { title: string; body: string; search: string; children?: React.ReactNode }) {
   return (
     <div className="max-w-2xl py-10" data-testid="play-notice">
-      <h2 className="font-display text-2xl text-[#7D6530] mb-3">{title}</h2>
+      <h2 className="font-display text-2xl text-[var(--nx-accent)] mb-3">{title}</h2>
       <p className="text-lg text-[var(--text-secondary)] leading-relaxed">{body}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         {children}
-        <Link to={`/play${search}`} className="px-4 py-2 rounded-sm border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[#C9B37E]/50">
+        <Link to={`/play${search}`} className="px-4 py-2 rounded-sm border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[rgb(var(--nx-champagne-rgb)/0.5)]">
           Browse published Spirits
         </Link>
       </div>
@@ -225,7 +225,7 @@ function ErrorState({ err, retry, search }: { err: Error; retry?: () => void; se
     <div data-testid={`play-error-${k}`}>
       <Notice title={title} body={body} search={search}>
         {retry && (
-          <button type="button" onClick={retry} className="px-4 py-2 rounded-sm border border-[#C9B37E]/60 text-[#7D6530] hover:bg-[var(--border-color)]">
+          <button type="button" onClick={retry} className="px-4 py-2 rounded-sm border border-[rgb(var(--nx-champagne-rgb)/0.6)] text-[var(--nx-accent)] hover:bg-[var(--border-color)]">
             Try again
           </button>
         )}
@@ -284,24 +284,24 @@ function Verified({ v, hash }: { v: Verification; hash: string }) {
             )}
             <dl className="mt-4 grid gap-1 font-mono text-[11px] text-[var(--text-muted)]">
               <div className="truncate">
-                <dt className="inline text-[#7D6530]">package </dt>
+                <dt className="inline text-[var(--nx-accent)]">package </dt>
                 <dd className="inline" data-testid="play-package-hash">{hash}</dd>
               </div>
               {m && (
                 <div className="truncate">
-                  <dt className="inline text-[#7D6530]">author </dt>
+                  <dt className="inline text-[var(--nx-accent)]">author </dt>
                   <dd className="inline">{m.author}</dd>
                 </div>
               )}
               {v.wasmSha256 && (
                 <div className="truncate">
-                  <dt className="inline text-[#7D6530]">wasm </dt>
+                  <dt className="inline text-[var(--nx-accent)]">wasm </dt>
                   <dd className="inline">sha256 {v.wasmSha256} · {v.wasm?.length.toLocaleString()} B</dd>
                 </div>
               )}
               {m?.abi && (
                 <div>
-                  <dt className="inline text-[#7D6530]">abi </dt>
+                  <dt className="inline text-[var(--nx-accent)]">abi </dt>
                   <dd className="inline">
                     {m.abi}
                     {m.world && ` · ${m.world.fixed_hz} Hz · exports ${m.world.exports.join(', ') || '-'}`}
@@ -310,7 +310,7 @@ function Verified({ v, hash }: { v: Verification; hash: string }) {
               )}
               {m && m.capabilities.length > 0 && (
                 <div>
-                  <dt className="inline text-[#7D6530]">capabilities </dt>
+                  <dt className="inline text-[var(--nx-accent)]">capabilities </dt>
                   <dd className="inline">{m.capabilities.join(', ')}</dd>
                 </div>
               )}
@@ -319,11 +319,11 @@ function Verified({ v, hash }: { v: Verification; hash: string }) {
         </div>
 
         <section className="rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/85 backdrop-blur-sm p-4" data-testid="play-checks">
-          <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#7D6530] mb-3">Verification · in this browser</h3>
+          <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[var(--nx-accent)] mb-3">Verification · in this browser</h3>
           <ul className="grid gap-2">
             {v.checks.map((c) => (
               <li key={c.id} data-check={c.id} data-ok={String(c.ok)} className="grid grid-cols-[18px_minmax(0,1fr)] gap-2 text-sm">
-                <span className={c.ok ? 'text-[#9fd89f]' : 'text-[#f08a78]'}>{c.ok ? '✓' : '✗'}</span>
+                <span className={c.ok ? 'text-[var(--nx-ok)]' : 'text-[var(--nx-err)]'}>{c.ok ? '✓' : '✗'}</span>
                 <span className="min-w-0">
                   <span className="text-[var(--text-primary)]">{c.label}</span>
                   <span className="block font-mono text-[11px] text-[var(--text-muted)] break-all">{c.detail}</span>
@@ -338,8 +338,8 @@ function Verified({ v, hash }: { v: Verification; hash: string }) {
       {v.ok && v.wasm && m && v.wasmSha256 ? (
         <WorldPlayer wasm={v.wasm} wasmSha256={v.wasmSha256} manifest={m} />
       ) : (
-        <div className="rounded-sm border border-[#e06c5a]/50 bg-[#e06c5a]/5 p-5 max-w-3xl" data-testid="play-refused">
-          <h3 className="font-display text-lg text-[#f08a78] mb-1">Not running this package</h3>
+        <div className="rounded-sm border border-[rgb(var(--nx-err-rgb)/0.5)] bg-[rgb(var(--nx-err-rgb)/0.05)] p-5 max-w-3xl" data-testid="play-refused">
+          <h3 className="font-display text-lg text-[var(--nx-err)] mb-1">Not running this package</h3>
           <p className="text-[var(--text-secondary)]">
             {!v.verified
               ? 'It failed verification, so it may have been altered after its author signed it. Only packages whose hash and both signatures check out are run.'

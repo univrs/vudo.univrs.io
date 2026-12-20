@@ -13,6 +13,8 @@
 
 import React, { useState, useCallback, useMemo } from "react";
 import { PhysarumDemo, isWebGLAvailable } from "./PhysarumDemo";
+import { setPhysarumColors } from "../physarum";
+import { useTheme } from "../lib/useTheme";
 import type { NetworkMetrics } from "../PhysarumEngine";
 import "../physarum.css";
 
@@ -21,6 +23,8 @@ import "../physarum.css";
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const PhysarumSection: React.FC = () => {
+    const theme = useTheme();
+    setPhysarumColors(theme); // before PhysarumDemo renders; its key rebuilds the scene
     const [metrics, setMetrics] = useState<NetworkMetrics | null>(null);
 
     // Check WebGL availability once on mount
@@ -53,6 +57,7 @@ export const PhysarumSection: React.FC = () => {
 
             {/* Demo Container - wrapper is inside PhysarumDemo so it can return null cleanly */}
             <PhysarumDemo
+                key={theme}
                 className="demo-instance"
                 config={{
                     scenario: "migration",

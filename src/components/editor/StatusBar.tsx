@@ -48,7 +48,7 @@ export function StatusBar({
   const statusInfo = getStatusText();
 
   return (
-    <div className="flex items-center justify-between px-4 py-3 bg-[var(--bg-surface)]/95 border-t border-[var(--border-color)] backdrop-blur-sm">
+    <div className="flex items-center justify-between px-4 py-3 bg-[var(--bg-surface)] border-t border-[var(--border-color)]">
       {/* Left side: Compile button and status */}
       <div className="flex items-center gap-4">
         <CompileButton onClick={onCompile} isCompiling={status === "compiling"} />
@@ -60,7 +60,7 @@ export function StatusBar({
               status === "ready"
                 ? "bg-[var(--text-muted)]"
                 : status === "compiling"
-                  ? "bg-[#0B1F44]"
+                  ? "bg-[var(--nx-ink)]"
                   : status === "success"
                     ? "bg-[var(--glow-green)]"
                     : "bg-red-500"
