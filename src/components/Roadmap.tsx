@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { VevePattern } from "./VevePattern";
+import { DOL_VERSION } from "../lib/dol-version";
 
 interface Milestone {
     quarter: string;
@@ -70,7 +71,7 @@ const roadmapData: YearData[] = [
             {
                 quarter: "Q3",
                 title: "DOL → WASM Compiler",
-                description: "DOL 0.8.3: DOL-compiled Spirits call the 16-function VUDO host ABI and run in the VUDO VM; next: type enforcement + wider language coverage",
+                description: `DOL ${DOL_VERSION}: DOL-compiled Spirits call the 16-function VUDO host ABI and run in the VUDO VM; next: type enforcement + wider language coverage`,
                 status: "current",
             },
             {

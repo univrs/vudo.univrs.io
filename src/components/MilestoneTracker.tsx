@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { VevePattern } from "./VevePattern";
+import { DOL_VERSION } from "../lib/dol-version";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -78,7 +79,7 @@ const phases: Phase[] = [
         id: "phase3",
         name: "Phase 3: DOL -> WASM Pipeline",
         status: "active",
-        description: "DOL -> AST/HIR -> WASM (wasm-encoder); DOL 0.8.3 Spirits link and run in the VUDO VM",
+        description: `DOL -> AST/HIR -> WASM (wasm-encoder); DOL ${DOL_VERSION} Spirits link and run in the VUDO VM`,
         deliverables: ["Function body codegen", "Gen structs & methods", "Spirit pipeline wired", "VUDO host ABI (16 functions)", "Next: type enforcement + language coverage"],
     },
     {

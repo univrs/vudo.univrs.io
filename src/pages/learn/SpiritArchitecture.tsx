@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import helloSpiritDol from '../../dol-examples/learn-spirit-hello.dol?raw';
 import sproutWorldDol from '../../dol-examples/learn-spirit-sprout-world.dol?raw';
+import { DOL_VERSION } from '../../lib/dol-version';
 
 // Every fact on this page is checked against code on main (univrs/vudo,
 // univrs/dol, univrs/network, imagine) or the live mesh on 2026-12-06;
@@ -207,7 +208,7 @@ function DOLSection({ onNext }: { onNext: () => void }) {
       <div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)]">Write it in DOL</h2>
         <p className="text-[var(--text-secondary)] mt-3">
-          DOL compiles <strong>directly to WebAssembly</strong>. The compiler (<code>dol</code> 0.8.4) emits WASM
+          DOL compiles <strong>directly to WebAssembly</strong>. The compiler (<code>dol</code> {DOL_VERSION}) emits WASM
           bytecode from the DOL syntax tree, with no Rust step in between. A <code>sex fun</code> declared without
           a body becomes a <strong>host import</strong>: the runtime supplies it, and only if the Spirit has the
           matching capability.
@@ -216,7 +217,7 @@ function DOLSection({ onNext }: { onNext: () => void }) {
 
       <CodeBlock title="src/main.dol, exactly as `vudo new hello-spirit` creates it" code={helloSpiritDol} language="dol" />
       <p className="text-sm text-[var(--text-muted)] -mt-4">
-        This file compiles with the same browser build of DOL 0.8.4 that runs the <Link to="/editor" className="text-[var(--nx-accent)] hover:underline">Playground</Link>.
+        This file compiles with the same browser build of DOL {DOL_VERSION} that runs the <Link to="/editor" className="text-[var(--nx-accent)] hover:underline">Playground</Link>.
       </p>
 
       <div className="grid md:grid-cols-2 gap-4">
