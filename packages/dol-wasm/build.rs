@@ -1,5 +1,5 @@
 //! Exposes the resolved version of the `dol` crate (metadol) as the
-//! `DOL_VERSION` compile-time env var. metadol 0.8.4 exports no version
+//! `DOL_VERSION` compile-time env var. metadol 0.8.5 exports no version
 //! constant, so the version is read from this crate's Cargo.lock, which pins
 //! the published crates.io release.
 

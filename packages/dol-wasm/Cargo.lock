@@ -60,9 +60,9 @@ dependencies = [
 
 [[package]]
 name = "dol"
-version = "0.8.4"
+version = "0.8.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b813876b1f2f767b557413f0528e5969b6b05ca0534d849ec4b7e67ee61b9301"
+checksum = "6a39c3565b73e74a7f0905c9b5a9c9ff1a8f490b72332a2500902edcd0cbcbb5"
 dependencies = [
  "bincode",
  "logos",
@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "dol-wasm"
-version = "0.8.4"
+version = "0.8.5"
 dependencies = [
  "console_error_panic_hook",
  "dol",
