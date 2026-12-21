@@ -56,7 +56,7 @@ export function compile_to_wasm_bytes(source: string): Uint8Array;
 
 /**
  * Get the version of the DOL compiler (the `dol` crate, lib `metadol`)
- * compiled into this module, e.g. `"0.8.4"`.
+ * compiled into this module, e.g. `"0.8.5"`.
  */
 export function dol_version(): string;
 
