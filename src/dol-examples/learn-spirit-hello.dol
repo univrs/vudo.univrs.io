@@ -6,6 +6,6 @@
 
 sex fun host_log(level: i32, msg: string) -> i32
 
-sex fun main() -> i64 {
+sex fun main() -> i32 {
     return host_log(2, "Hello from your Spirit!")
 }

@@ -13,7 +13,7 @@
 //! maintaining a separate parser implementation.
 
 use metadol::{
-    ast::{Declaration, DolFile, Quantifier, Statement, Visibility},
+    ast::{Declaration, DolFile, Statement, Visibility},
     parse_and_validate, parse_file, parse_file_all,
     wasm::WasmCompiler,
     ParseError,
@@ -225,68 +225,13 @@ fn visibility_to_string(vis: &Visibility) -> String {
 /// Convert metadol Statement to browser-friendly StatementNode
 fn convert_statement(stmt: &Statement) -> StatementNode {
     match stmt {
-        Statement::Has {
-            subject,
-            property,
-            ..
-        } => StatementNode::Has {
-            subject: subject.clone(),
-            property: property.clone(),
-        },
         Statement::HasField(field) => StatementNode::HasField {
             name: field.name.clone(),
             field_type: format!("{:?}", field.type_),
             default_value: field.default.as_ref().map(|v| format!("{:?}", v)),
         },
-        Statement::Is {
-            subject, state, ..
-        } => StatementNode::Is {
-            subject: subject.clone(),
-            state: state.clone(),
-        },
-        Statement::DerivesFrom {
-            subject, origin, ..
-        } => StatementNode::DerivesFrom {
-            subject: subject.clone(),
-            origin: origin.clone(),
-        },
-        Statement::Requires {
-            subject,
-            requirement,
-            ..
-        } => StatementNode::Requires {
-            subject: subject.clone(),
-            requirement: requirement.clone(),
-        },
         Statement::Uses { reference, .. } => StatementNode::Uses {
             reference: reference.clone(),
-        },
-        Statement::Emits { action, event, .. } => StatementNode::Emits {
-            action: action.clone(),
-            event: event.clone(),
-        },
-        Statement::Matches {
-            subject, target, ..
-        } => StatementNode::Matches {
-            subject: subject.clone(),
-            target: target.clone(),
-        },
-        Statement::Never {
-            subject, action, ..
-        } => StatementNode::Never {
-            subject: subject.clone(),
-            action: action.clone(),
-        },
-        Statement::Quantified {
-            quantifier,
-            phrase,
-            ..
-        } => StatementNode::Quantified {
-            quantifier: match quantifier {
-                Quantifier::Each => "each".to_string(),
-                Quantifier::All => "all".to_string(),
-            },
-            phrase: phrase.clone(),
         },
         Statement::Function(func) => StatementNode::Function {
             name: func.name.clone(),
@@ -319,11 +264,8 @@ fn convert_declaration(decl: &Declaration) -> AstNode {
         Declaration::Constraint(constraint) => AstNode::Constraint {
             name: constraint.name.clone(),
             visibility: visibility_to_string(&constraint.visibility),
-            statements: constraint
-                .statements
-                .iter()
-                .map(convert_statement)
-                .collect(),
+            // Since dol 0.9 a rule holds only `holds { }` checks, no statements.
+            statements: Vec::new(),
             exegesis: constraint.exegesis.clone(),
             line: constraint.span.line,
         },

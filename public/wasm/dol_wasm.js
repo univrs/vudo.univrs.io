@@ -195,7 +195,7 @@ export function compile_to_wasm_bytes(source) {
 
 /**
  * Get the version of the DOL compiler (the `dol` crate, lib `metadol`)
- * compiled into this module, e.g. `"0.8.5"`.
+ * compiled into this module (the `dol` version in Cargo.lock).
  * @returns {string}
  */
 export function dol_version() {
