@@ -3,10 +3,6 @@ gen EnergySystemMetrics {
     total_input_kwh: f64
     component_count: i32
 
-    rule positive_output {
-        total_output_kwh >= 0.0
-    }
-
     // Energy Return on Energy Invested
     fun system_eroei() -> f64 {
         return total_output_kwh / total_input_kwh
@@ -19,6 +15,7 @@ gen EnergySystemMetrics {
 
     docs {
         Energy accounting for a system: what it delivers versus what it
-        consumes, and whether that ratio (EROEI) can sustain it.
+        consumes, and whether that ratio (EROEI) can sustain it. Output
+        is never negative.
     }
 }

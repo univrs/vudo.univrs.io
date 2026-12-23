@@ -1,8 +1,13 @@
-rule Positive {
-    value is positive
-    value never negative
+// An invariant is a function that returns bool: you can run it.
+// (rule ... { holds { ... } } arrives with the next DOL release.)
+fun is_positive(value: i64) -> bool {
+    value > 0
 }
 
 docs {
-    Ensures values are always positive.
+    Values must always be positive.
+}
+
+fun main() -> bool {
+    is_positive(42)
 }

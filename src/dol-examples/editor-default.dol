@@ -2,13 +2,13 @@
 
 // A Gen defines ontological structure
 gen Calculator {
-    calculator has value
-    calculator has history
-    calculator is stateful
+    value: i64
+    history: Vec<i64>
 }
 
 docs {
     A Calculator gen stores a value and tracks computation history.
+    It is stateful.
 }
 
 // Pure functions compile to WebAssembly
@@ -30,12 +30,12 @@ sex fun record_result(result: i64) -> i64 {
 
 // Traits define behavioral contracts
 trait Computable {
-    computable is pure
-    computable requires determinism
+    fun compute(a: i64, b: i64) -> i64
 }
 
 docs {
-    A computation whose result depends only on its inputs.
+    A computation whose result depends only on its inputs: it is pure
+    and deterministic.
 }
 
 // Main entry point (calls a `sex` function, so it is `sex` too)

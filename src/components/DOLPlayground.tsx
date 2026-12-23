@@ -51,7 +51,7 @@ const examples: Example[] = [
         code: traitDol,
     },
     {
-        name: "Rule",
+        name: "Invariant",
         code: ruleDol,
     },
 ];

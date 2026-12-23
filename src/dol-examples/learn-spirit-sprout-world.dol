@@ -14,12 +14,11 @@ docs {
   never adds a tick within the session). The session ends on tick ticks.
 }
 
-rule sprout.deterministic {
-  state_hash matches seed
-}
-
 docs {
   Integer only: the network depends only on the seed and the tick it was
   committed on, so every host (native, vudo run and test, the browser
   host, a nexus node) reaches the same state hash for the same session.
+  Determinism is checked by tests, not by a rule: tests/goldens.json
+  pins the state hash per seed, and vudo test, the native host test and
+  the browser host test must all reproduce it.
 }
