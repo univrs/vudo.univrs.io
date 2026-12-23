@@ -51,7 +51,7 @@ const examples: Example[] = [
         code: traitDol,
     },
     {
-        name: "Invariant",
+        name: "Rule",
         code: ruleDol,
     },
 ];
@@ -426,7 +426,7 @@ function formatCompilerOutput(output: CompilerOutput | null, error: string | nul
                 lines.push(`  └─ docs: "${node.exegesis.slice(0, 40)}..."`);
             }
         } else if (node.type === "Constraint" || node.type === "Rule") {
-            lines.push(`✓ ${visStr}rule ${node.name} validated`);
+            lines.push(`✓ ${visStr}rule ${node.name} compiled to a check`);
             formatStatements(node.statements || [], lines, "  ");
             if (node.exegesis) {
                 lines.push(`  └─ docs: "${node.exegesis.slice(0, 40)}..."`);
@@ -487,6 +487,17 @@ function formatCompilerOutput(output: CompilerOutput | null, error: string | nul
         lines.push("─".repeat(40));
 
         for (const exec of output.execution) {
+            if (exec.functionName.startsWith("dol_rule.")) {
+                const rule = exec.functionName.slice("dol_rule.".length);
+                if (exec.error) {
+                    lines.push(`✗ rule ${rule}: its check failed to run (${exec.error})`);
+                } else {
+                    lines.push(Number(exec.result) === 1
+                        ? `✓ rule ${rule} holds after main()`
+                        : `✗ rule ${rule} is broken after main()`);
+                }
+                continue;
+            }
             if (exec.error) {
                 lines.push(`✗ ${exec.functionName}() → error: ${exec.error}`);
             } else if (exec.result !== null) {
