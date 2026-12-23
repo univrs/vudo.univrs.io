@@ -1,6 +1,6 @@
 gen Counter {
-    counter has value
-    counter has timestamp
+    value: i64
+    timestamp: i64
 }
 
 docs {

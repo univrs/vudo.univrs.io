@@ -1,9 +1,10 @@
 system Counter @ 0.1.0 {
     requires base >= 0.0.1
-    all counters is tracked
-    each counter has identity
+
+    state counters: Vec<i64>
 }
 
 docs {
-    A counter system that tracks all counter instances.
+    A counter system that tracks all counter instances. Each counter
+    has its own identity.
 }
