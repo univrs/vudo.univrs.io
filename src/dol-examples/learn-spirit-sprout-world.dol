@@ -3,8 +3,8 @@
 module spirit.sprout @ 0.1.0
 
 gen sprout.session {
-  has ticks: u32 = 360
-  has dt_us: i64 = 16667
+  ticks: u32 = 360
+  dt_us: i64 = 16667
 }
 
 docs {

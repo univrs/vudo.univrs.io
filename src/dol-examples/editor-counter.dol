@@ -1,6 +1,6 @@
 // DOL - A Gen with fields and methods, plus explicit side effects
 gen Counter {
-  has value: i64
+  value: i64
 
   // Methods read the gen's fields by name and stay pure
   fun get() -> i64 {
