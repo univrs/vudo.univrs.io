@@ -7,7 +7,8 @@ gen User {
 
   docs {
     A user profile replicated across peers. Each field's @crdt annotation
-    names the strategy that merges concurrent edits to it. A merge that
-    would drive the balance negative is rejected.
+    names the strategy that merges concurrent edits to it. balance is a
+    PN-counter, so concurrent decrements can drive it negative; keep a
+    balance non-negative with the escrow pattern.
   }
 }
