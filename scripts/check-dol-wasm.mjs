@@ -38,7 +38,7 @@ if (info) {
 const dol = await loadDolWasm(root);
 const reported = typeof dol.dol_version === 'function' ? dol.dol_version() : null;
 check(reported === pin, `dol_version() == ${pin} (got ${reported})`);
-const smoke = dol.compile_dol('gen Probe {\n  probe has value\n}\n\ndocs {\n  Probe.\n}\n');
+const smoke = dol.compile_dol('gen Probe {\n  value: string\n}\n\ndocs {\n  Probe.\n}\n');
 check(smoke.success === true && smoke.metadata.version === pin, `compile_dol works and reports DOL ${smoke.metadata?.version}`);
 
 if (failures.length) { console.log(`\n${failures.length} check(s) failed`); process.exit(1); }
