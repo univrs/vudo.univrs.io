@@ -1,14 +1,12 @@
 // Every DOL example on vudo.univrs.io is real DOL (decision 2026-12-23):
 // nothing in it looks like a check that the compiler then ignores.
 //   npm run test:dol-examples
-// - No `rule` / `constraint`: no released compiler runs a rule (`holds { }`
-//   checks come with the next DOL release), so a rule shown today checks
-//   nothing. Invariants go in docs, or in a function that returns bool.
+// - Every `rule` holds at least one `holds { }` check (DOL 0.9 compiles each
+//   rule to an export `dol_rule.<name>`); rules.test.mjs runs them. A rule
+//   without one checks nothing, and `constraint` is gone.
 // - No prose statements (`x has y`, `x is y`, `x derives from y`,
 //   `x requires y` inside a gen or trait, `x never y`, `x matches y`,
 //   `emits`, `each`/`all`): they compile to nothing.
-// - No `uses` and no trait `law` until a released compiler (0.9) gives them
-//   meaning. Relax this when the site moves to 0.9.
 // Sources: src/dol-examples, public/**/*.dol except public/demos/ (synced
 // from univrs-vudo), and DOL in template strings under src/.
 import { test } from 'node:test';
@@ -64,8 +62,13 @@ test('there are DOL sources to check', () => {
   assert.ok(dolFiles.length >= 13, `${dolFiles.length} .dol files`);
 });
 
-test('no DOL on the site declares a rule, which no released compiler runs', () => {
-  assert.deepEqual(hits(/(^|[\s{])(rule|constraint)\s+[\w.]+\s*\{/), []);
+test('every rule on the site has a holds check, and no constraint is left', () => {
+  assert.deepEqual(hits(/(^|[\s{])constraint\s+[\w.]+\s*\{/), []);
+  const bare = sources.flatMap(({ where, text }) =>
+    [...text.matchAll(/(^|\n)\s*(pub\s+)?rule\s+([\w.]+)[^{]*\{([^{}]*(\{[^{}]*\}[^{}]*)*)\}/g)]
+      .filter((m) => !/\bholds\s*\{/.test(m[4]))
+      .map((m) => `${where}: rule ${m[3]}`));
+  assert.deepEqual(bare, []);
 });
 
 test('no DOL on the site uses prose statements that compile to nothing', () => {
@@ -76,8 +79,4 @@ test('no DOL on the site uses prose statements that compile to nothing', () => {
 test('no DOL on the site uses `requires` inside a gen or trait', () => {
   // `requires name >= version` in a system header is a real dependency.
   assert.deepEqual(hits(/^\s*[A-Za-z_][\w.]*\s+requires\s+[A-Za-z_][\w.]*\s*$/), []);
-});
-
-test('no DOL on the site uses `uses` or trait `law`, which do nothing in 0.8.x', () => {
-  assert.deepEqual(hits(/^\s*(uses\s+[A-Za-z_][\w.]*\s*$|law\s+\w+)/), []);
 });

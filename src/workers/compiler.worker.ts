@@ -142,6 +142,24 @@ async function executeWasm(bytecode: Uint8Array, ast: object[]): Promise<Executi
         }
       }
     }
+
+    // Rule checks (DOL >= 0.9): each `rule name { holds { ... } }` compiles
+    // to an export `dol_rule.<name>` returning 1 while every check holds.
+    // Run them after main(), as a world runs them after a tick.
+    for (const name of Object.keys(exports).filter((n) => n.startsWith('dol_rule.'))) {
+      const check = exports[name];
+      if (typeof check !== 'function') continue;
+      try {
+        results.push({ functionName: name, args: [], result: (check as () => number)() });
+      } catch (e) {
+        results.push({
+          functionName: name,
+          args: [],
+          result: null,
+          error: e instanceof Error ? e.message : String(e)
+        });
+      }
+    }
   } catch (e) {
     console.error('[Worker] WASM execution failed:', e);
     results.push({

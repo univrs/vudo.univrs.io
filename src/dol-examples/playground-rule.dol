@@ -1,13 +1,21 @@
-// An invariant is a function that returns bool: you can run it.
-// (rule ... { holds { ... } } arrives with the next DOL release.)
-fun is_positive(value: i64) -> bool {
-    value > 0
+// A rule's holds { } checks compile to a function the world runs
+// after every tick. Here main() moves the counter one step; the
+// playground then runs the rule's check. Make step add 20 and run again.
+sex var COUNT: i64 = 0
+
+rule counter.in_range {
+    holds { COUNT >= 0 && COUNT < 10 }
 }
 
 docs {
-    Values must always be positive.
+    The counter stays between 0 and 9.
 }
 
-fun main() -> bool {
-    is_positive(42)
+fun step(n: i64) -> i64 {
+    n + 1
+}
+
+sex fun main() -> i64 {
+    COUNT = step(COUNT)
+    COUNT
 }
