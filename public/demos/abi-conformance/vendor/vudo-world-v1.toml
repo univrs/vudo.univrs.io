@@ -6,13 +6,13 @@
 #               against `metadol::wasm::host_abi::HOST_FUNCTIONS` by
 #               tests/worlds_abi_source.rs. Changing one side without the
 #               other fails that test.
-#   [world_v1]  the 16 proposed `vudo_world_v1` imports from §10.6, with
+#   [world_v1]  the 17 proposed `vudo_world_v1` imports (16 from §10.6, plus host_rule_check from RFC 0007), with
 #               their records, handle encoding, capability states and async
 #               lifecycle. status = "proposed": implemented by the native
 #               reference host worlds/host/native (P3a), which checks its
 #               linker registrations against this file, and accepted by the
-#               DOL compiler on main since RFC 0004 D2 (commit 83fe1dd; the
-#               released 0.8.3 crate predates D2 and still rejects them).
+#               DOL compiler since RFC 0004 D2 (commit 83fe1dd), first
+#               released in dol 0.8.4.
 #               tests/worlds_abi_source.rs checks this table against
 #               `metadol::wasm::host_abi::WORLD_V1_FUNCTIONS` entry for entry.
 #
@@ -223,7 +223,7 @@ name = "INTERNAL_ERROR"
 [world_v1]
 module = "vudo_world_v1"
 status = "proposed"
-count = 16
+count = 17
 endianness = "little"
 float_format = "IEEE-754 binary32, little-endian, inside records only (§10.1)"
 matrix_order = "column-major, 16 x f32, m[col*4+row]"
@@ -244,7 +244,7 @@ name = "world.core.v1"
 query_name = "world.core"
 version = 1
 deniable = 0
-notes = "Meta family: capability discovery and the guest/host lifecycle contract. Always GRANTED, not deniable. Imports: host_capability_query. Export convention (guest side, verified in P0 item 11): the guest exports memory as memory, and init() -> i32 called once after instantiation; tick() -> i32 runs one authoritative tick and frame() -> i32 builds one presentation frame. Both return a §10.5 status. host_frame_reset is NOT part of v1: RFC 0003 §6.4 removes it as a global heap rewind. Decided in ABI review (2026-12-05): excluded from vudo_world_v1. Frame memory is reset by the kernel's own frame arena (world-memory-v1), not by a host import. Guest-owned loop (decided 2026-12-05): the guest runs the §3.5 fixed-step accumulator itself inside frame(), reading host_time_monotonic_us. The host calls frame() once per display refresh and never passes interpolation alpha, because floats cannot cross the ABI and frame() takes no parameters. tick() stays exported for headless/replay drivers. Standard state-hash export: state_hash_ptr() -> i32 returns a pointer to the 32-byte committed state hash, valid until the next call into the guest. Every world Spirit MUST export it, so hosts and replay tools can verify without per-Spirit probing. Optional WorldId export (added 2026-12-05, additive): world_id_ptr() -> i32 returns a pointer to the 32 raw bytes of the WorldId the kernel derived from the canonical manifest (RFC 0003 §9.2), valid until the next call into the guest, or 0 before init. It is OPTIONAL: a guest MAY omit it and hosts MUST NOT require it or fail to link without it. Reading it never changes the state hash. It equals the world_id in the VCIL log header. Hosts use it to show which world a guest is (provenance) without re-deriving the manifest."
+notes = "Meta family: capability discovery and the guest/host lifecycle contract. Always GRANTED, not deniable. Imports: host_capability_query. Export convention (guest side, verified in P0 item 11): the guest exports memory as memory, and init() -> i32 called once after instantiation; tick() -> i32 runs one authoritative tick and frame() -> i32 builds one presentation frame. Both return a §10.5 status. host_frame_reset is NOT part of v1: RFC 0003 §6.4 removes it as a global heap rewind. Decided in ABI review (2026-12-05): excluded from vudo_world_v1. Frame memory is reset by the kernel's own frame arena (world-memory-v1), not by a host import. Guest-owned loop (decided 2026-12-05): the guest runs the §3.5 fixed-step accumulator itself inside frame(), reading host_time_monotonic_us. The host calls frame() once per display refresh and never passes interpolation alpha, because floats cannot cross the ABI and frame() takes no parameters. tick() stays exported for headless/replay drivers. Standard state-hash export: state_hash_ptr() -> i32 returns a pointer to the 32-byte committed state hash, valid until the next call into the guest. Every world Spirit MUST export it, so hosts and replay tools can verify without per-Spirit probing. Optional WorldId export (added 2026-12-05, additive): world_id_ptr() -> i32 returns a pointer to the 32 raw bytes of the WorldId the kernel derived from the canonical manifest (RFC 0003 §9.2), valid until the next call into the guest, or 0 before init. It is OPTIONAL: a guest MAY omit it and hosts MUST NOT require it or fail to link without it. Reading it never changes the state hash. It equals the world_id in the VCIL log header. Hosts use it to show which world a guest is (provenance) without re-deriving the manifest. Optional event export (added 2026-12-21, additive, roadmap V2): vcil_record_event(kind: i32, aux: i32, subject: i32, v0: i32, v1: i32, v2: i32) -> i32 appends a VCIL v3 event record (kind with bit 15 set) at the current committed tick, so the VM can record host-side events such as rule results and norm refusals. Returns SUCCESS; INVALID_ARGUMENT for a kind without bit 15, an unknown event kind or a field the kind does not allow; RESOURCE_UNAVAILABLE when the guest's log cannot hold events (VCIL v1/v2) or is full. It never changes the state hash. It is OPTIONAL: hosts MUST NOT require it to link; a host that needs to record events refuses that work and says so when it is absent. VCIL v3 layout: worlds/spirits/runtime/README.md."
 
 [[world_v1.families]]
 name = "world.time.v1"
@@ -723,6 +723,18 @@ records_in = ["bytes"]
 records_out = ["CapabilityInfo"]
 statuses = ["SUCCESS", "INVALID_ARGUMENT", "VERSION_MISMATCH", "BUFFER_TOO_SMALL", "OUT_OF_BOUNDS", "NOT_FOUND"]
 notes = "name = family query_name in UTF-8 (1..=64 bytes, no .vN suffix), version = major. Unknown name: NOT_FOUND, state 0, max_version 0. Known name, unsupported major: VERSION_MISMATCH, state 0, max_version set. Both still write CapabilityInfo. Never CAPABILITY_DENIED."
+
+[[world_v1.functions]]
+name = "host_rule_check"
+family = "world.core.v1"
+status = "proposed"
+params = ["i32"]
+result = "i32"
+param_names = ["rule_index"]
+records_in = []
+records_out = []
+statuses = ["INVALID_ARGUMENT", "RESOURCE_UNAVAILABLE", "INTERNAL_ERROR"]
+notes = "Roadmap V3, decision 6 (2026-12-22): rule checks run inside each world. The guest's commit loop calls this after every committed tick, once per rule. rule_index is the rule's position among the guest's dol_rule.<name> exports (each () -> i32) in byte order of the full export names; it is the subject of the rule's events. The host runs that export as a nested call with its own fuel budget of RULE_CHECK_FUEL = 10,000,000, taken from the run's remaining fuel. Returns 1 if the rule holds, or 0 if it is violated; on 0 the guest logs the rule_violation itself (vcil_record_event 0x8001, aux 0, subject rule_index). If the check traps (aux 1), runs out of its budget (aux 2), or returns neither 0 nor 1 or has another signature (aux 3), the host logs a rule_failure (0x8002, subject rule_index) through the guest's vcil_record_event and returns 2; the guest logs nothing and keeps running. INVALID_ARGUMENT: no rule has that index. RESOURCE_UNAVAILABLE: a failure could not be logged (no vcil_record_event export, or a v1/v2 or full log). Checks must not change world state. Never CAPABILITY_DENIED. A host without fuel metering (RFC 0007 section 6) reports a check that never returns as it can; compiled checks are loop-free, so a conforming module never needs the budget."
 
 [[world_v1.functions]]
 name = "host_time_monotonic_us"
