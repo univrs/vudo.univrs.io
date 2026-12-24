@@ -2,7 +2,9 @@
 //! (tests/play-verify/fixtures/). Not built by CI. To regenerate:
 //!   mkdir -p /tmp/fx/src && git -C <univrs-vudo> archive 9f229ed | tar -x -C /tmp/fx/src
 //!   cp -r tests/play-verify/fixtures-gen /tmp/fx/helper && cd /tmp/fx/helper
-//!   cargo run -- <site>/public/demos/cube/vendor/cube.wasm <site>/tests/play-verify/fixtures
+//!   cargo run -- <cube.wasm> <site>/tests/play-verify/fixtures <principle_zero.wasm> <principle_one.wasm>
+//! cube.wasm is the one inside fixtures/world-cube.package.json (sha256 4756eb70…);
+//! the principle wasm is univrs/vudo#55 demos/principle-*/vendor/ at 5057b08.
 //! The output is deterministic (fixed key seed [7; 32]).
 //! Mirrors vudo_cli::node::SignedPackage::sign (univrs/vudo main) exactly:
 //! manifest.sign(content_hash), wasm_signature = sign(SHA-256(wasm)),
@@ -104,6 +106,36 @@ fn main() {
         .build();
     world.resources = Some(Resources { memory_bytes: Some(9_007_199_254_740_993), fuel: None, cpu_hint: Some(0.25) });
     emit("world-cube.package.json", world, &cube_wasm, "v2 content hash: abi, world, presentation, pricing (u64::MAX), memory_bytes > 2^53");
+
+    // 3. The principle rooms (univrs/vudo#55, DOL 0.9.0 with rule checks), with
+    //    the manifest.toml of each room but the fixture key as author. Optional
+    //    args 3 and 4: principle_zero.wasm and principle_one.wasm.
+    let rooms = [
+        ("principle_zero", "A room for Principle 0: one object that is a thing from the front and that thing over time from the side", "The only constant is natural change: turn the room and see it"),
+        ("principle_one", "A room for Principle 1: sixty-four lights on the Lorenz attractor, one form that holds while everything in it changes", "A form holds while everything in it changes"),
+    ];
+    for ((name, description, summary), path) in rooms.iter().zip(args.iter().skip(3)) {
+        let wasm = std::fs::read(path).expect("principle wasm path");
+        let mut m = ManifestBuilder::new(*name, SemVer::new(0, 1, 0), author.clone())
+            .description(*description)
+            .abi("vudo_world_v1")
+            .capability(Capability::WorldTime)
+            .capability(Capability::WorldInput)
+            .capability(Capability::WorldRender)
+            .world(WorldSection {
+                exports: ["init", "tick", "frame", "state_hash_ptr", "world_tick"].map(String::from).to_vec(),
+                fixed_hz: 60,
+            })
+            .presentation(Presentation {
+                summary: Some((*summary).into()),
+                tags: ["world", "dol", "principle", "design"].map(String::from).to_vec(),
+                thumbnail: None,
+            })
+            .build();
+        m.resources = Some(Resources { memory_bytes: None, fuel: Some(50_000_000), cpu_hint: None });
+        let file = format!("world-{}.package.json", name.replace('_', "-"));
+        emit(&file, m, &wasm, "world with dol_rule.* exports: needs host_rule_check");
+    }
 
     std::fs::write(out.join("packages.json"), serde_json::to_vec_pretty(&index).unwrap()).unwrap();
 
