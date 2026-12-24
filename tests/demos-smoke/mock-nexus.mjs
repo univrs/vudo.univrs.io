@@ -25,6 +25,8 @@ export async function startMockNexus() {
   for (const p of index) packages.set(p.package_sha256, { bytes: readFileSync(join(fixtures, p.file)), name: p.name });
   const world = index.find((p) => p.abi === 'vudo_world_v1');
   const legacy = index.find((p) => p.abi === null);
+  // The principle rooms (DOL 0.9.0 worlds with dol_rule.* exports).
+  const rooms = index.filter((p) => p.file.startsWith('world-principle-'));
 
   // A relay-tampered copy of the world package: one signed field changed.
   // Its address is the SHA-256 of the altered bytes, so only the manifest
@@ -84,6 +86,7 @@ export async function startMockNexus() {
     counts,
     world,
     legacy,
+    rooms,
     tampered,
     close: () => new Promise((r) => server.close(r)),
   };

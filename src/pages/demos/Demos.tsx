@@ -143,12 +143,24 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
     >
-      {/* Static demos are full page loads (they live outside the SPA). */}
-      {demo.spa ? (
-        <Link to={demo.href} className={cls}>{body}</Link>
-      ) : (
-        <a href={demo.href} className={cls}>{body}</a>
-      )}
+      <div className="relative h-full">
+        {/* Static demos are full page loads (they live outside the SPA). */}
+        {demo.spa ? (
+          <Link to={demo.href} className={cls}>{body}</Link>
+        ) : (
+          <a href={demo.href} className={cls}>{body}</a>
+        )}
+        {/* A sibling of the card link, not inside it: links do not nest. */}
+        {demo.source && (
+          <a
+            href={demo.source.href}
+            data-testid="demo-source"
+            className="absolute right-5 md:right-6 bottom-5 md:bottom-6 font-mono leading-4 text-[11px] tracking-[0.12em] uppercase text-[var(--nx-accent)] hover:underline underline-offset-4"
+          >
+            {demo.source.label} →
+          </a>
+        )}
+      </div>
     </motion.div>
   );
 }

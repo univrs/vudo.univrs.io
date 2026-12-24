@@ -18,5 +18,25 @@
     "note": "v2 content hash: abi, world, presentation, pricing (u64::MAX), memory_bytes > 2^53",
     "package_sha256": "60523e2575fed64e17489d6781fcfd95e55c9207b9cd3681b4146ed0f4fb9c08",
     "wasm_sha256": "4756eb70bff874b5fddb3a47ceaca33016c3f0562e68b956cc1f421aa05564e1"
+  },
+  {
+    "abi": "vudo_world_v1",
+    "content_hash": "8cd46c4e6c7c467ec29af9e21150b6610d66ec0fd46c6fc53b1e22cbb9388447",
+    "content_hash_kind": "v2",
+    "file": "world-principle-zero.package.json",
+    "name": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c/principle_zero@0.1.0",
+    "note": "world with dol_rule.* exports: needs host_rule_check",
+    "package_sha256": "14e7090fe1f68818b612c789cb98e7616c9216e249c46242edeb84f5b751cae1",
+    "wasm_sha256": "795624d5fca550549d8b32b7335e3a61e0d0e82e384a36c16059946f21fe9baf"
+  },
+  {
+    "abi": "vudo_world_v1",
+    "content_hash": "0faf2f80720869ea98f57d88049d04d7ff6019d0f5437b0b954369e509a2895a",
+    "content_hash_kind": "v2",
+    "file": "world-principle-one.package.json",
+    "name": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c/principle_one@0.1.0",
+    "note": "world with dol_rule.* exports: needs host_rule_check",
+    "package_sha256": "c54222760c859ec252ae86f09f318f036c4f60abcf732dee3b24f9428cfd64f5",
+    "wasm_sha256": "e8ecb2a1634a2c808870d55b65c66d885d3a4880885ed49527a26851d9cd2c99"
   }
 ]

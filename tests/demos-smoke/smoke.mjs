@@ -153,6 +153,15 @@ try {
       }
       if (!html.includes('href="/demos/game-of-life"')) throw new Error('/demos has no Game of Life card');
       if (!html.includes('href="/play"')) throw new Error('/demos has no "Play a published Spirit" link');
+      // The principle rooms: played from nexus through /play, never as static
+      // /demos/principle-* pages, each with its DOL source at a pinned commit.
+      const ROOM_AUTHOR = '126a7b4e7c4594d3d50068dabf8448e53b7c2076ba6dd114fcd06892ea0b948c';
+      for (const [room, dol] of [['principle_zero', 'zero_change.dol'], ['principle_one', 'one_principe_lorenz.dol']]) {
+        if (!html.includes(`href="/play/${ROOM_AUTHOR}/${room}@0.1.0"`)) throw new Error(`/demos has no card playing ${room} from nexus`);
+        if (!html.includes(`href="https://github.com/univrs/dol/blob/9163e40c7d5009de71cb2762ccfbd9d6eb7599e5/examples/${dol}"`)) throw new Error(`/demos has no Read the DOL link for ${room}`);
+      }
+      if (/href="\/demos\/principle-/.test(html)) throw new Error('/demos links a static principle page');
+      if ((await page.$$('[data-testid="demo-source"]')).length !== 2) throw new Error('expected 2 Read the DOL links');
       const badges = await page.$$eval('main a span.uppercase', (s) => s.map((x) => x.textContent?.trim()));
       if (badges.includes('fail')) throw new Error('a demo badge reads fail');
       if (badges.includes('...')) throw new Error('a demo badge never resolved');
@@ -215,6 +224,28 @@ async function playChecks() {
     if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
     console.log(`     ${name}: verified (${c.length} checks), tick ${t2}, backend ${await page.textContent('[data-testid="play-backend"]')}, golden ${golden.slice(0, 8)}… @ 634`);
   };
+  /**
+   * A principle room (univrs/vudo#55): verified, and it keeps ticking. Its
+   * commit loop calls host_rule_check for every dol_rule.* export, so a
+   * shared host without it fails to link and shows a player error.
+   */
+  const roomPlays = (name) => async (page) => {
+    await spa(page);
+    if ((await badge(page)) !== 'true') throw new Error(`badge is not verified: ${await checks(page)}`);
+    const c = await checks(page);
+    if (c.some((x) => x.endsWith('=false'))) throw new Error(`failed checks: ${c}`);
+    const tick = async () => Number(((await page.textContent('[data-testid="play-tick"]', { timeout: 15000 })) ?? '').replace(/\D/g, ''));
+    await page.waitForSelector('[data-testid="play-tick"], [data-testid="player-error"]', { timeout: 15000 });
+    if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
+    const t1 = await tick();
+    await page.waitForTimeout(1500);
+    const t2 = await tick();
+    if (!(t2 > t1 && t2 > 30)) throw new Error(`not ticking (${t1} -> ${t2})`);
+    if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
+    const hash = await page.textContent('[data-testid="play-hash"]');
+    if (!/^[0-9a-f]{64}$/.test(hash)) throw new Error(`no live state hash: ${hash}`);
+    console.log(`     ${name}: verified (${c.length} checks), tick ${t2}, backend ${await page.textContent('[data-testid="play-backend"]')}`);
+  };
   const refused = (why) => async (page) => {
     await spa(page);
     const v = await badge(page);
@@ -240,6 +271,7 @@ async function playChecks() {
       if (mock.counts.resolve - before !== 1) throw new Error(`resolve was not cached: ${mock.counts.resolve - before} requests`);
     },
   });
+  for (const room of mock.rooms) await visit(`/play/${room.name}${q}`, { settle: 500, assert: roomPlays(room.name.split('/')[1]) });
   await visit(`/play/${mock.tampered}${q}`, { settle: 500, assert: refused('unverified') });
   await visit(`/play/${mock.legacy.package_sha256}${q}`, { settle: 500, assert: refused('not-world') });
   await visit(`/play/${MISSING_HASH}${q}`, { settle: 500, expectHttp: [404], assert: errorState('not_found') });

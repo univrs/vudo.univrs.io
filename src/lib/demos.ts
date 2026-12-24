@@ -37,6 +37,8 @@ export interface Demo {
   spa: boolean;
   thumb?: string | null;
   runner?: string | null;
+  /** A second link shown under the card, e.g. the Spirit's DOL source. */
+  source?: { href: string; label: string };
   status: DemoStatus;
 }
 
@@ -78,6 +80,34 @@ const GAME_OF_LIFE: Demo = {
   runner: null,
   status: { state: 'none', detail: 'interactive · no conformance runner' },
 };
+
+/**
+ * The principle rooms (univrs/vudo#55): signed packages on the DOLOS node
+ * nexus.univrs.io, played through /play. Their DOL is univrs/dol's examples
+ * at a pinned commit, byte-identical to what the packages were built from.
+ */
+const ROOM_AUTHOR = '126a7b4e7c4594d3d50068dabf8448e53b7c2076ba6dd114fcd06892ea0b948c';
+const DOL_AT = 'https://github.com/univrs/dol/blob/9163e40c7d5009de71cb2762ccfbd9d6eb7599e5/examples';
+const room = (n: number, id: string, title: string, summary: string, dol: string): Demo => ({
+  id,
+  title,
+  summary,
+  spirit: id.replace('-', '_'),
+  phase: 'Played from nexus',
+  rfc: [],
+  tags: ['world', 'dol', 'principle', 'rule checks'],
+  order: 900 + n,
+  href: `/play/${ROOM_AUTHOR}/${id.replace('-', '_')}@0.1.0`,
+  spa: true,
+  thumb: `/rooms/${id}.webp`,
+  runner: null,
+  source: { href: `${DOL_AT}/${dol}`, label: 'Read the DOL' },
+  status: { state: 'none', detail: 'signed package' },
+});
+export const ROOMS: Demo[] = [
+  room(0, 'principle-zero', 'Principle 0', 'The only constant is natural change. One object: a thing from the front, and that thing over time from the side. Turn the room and see it.', 'zero_change.dol'),
+  room(1, 'principle-one', 'Principle 1', 'A form holds while everything in it changes: sixty-four lights on the Lorenz attractor, one form that holds.', 'one_principe_lorenz.dol'),
+];
 
 const DATE_KEYS = ['ran_at', 'run_at', 'finished_at', 'generated_at', 'timestamp', 'date', 'time'];
 
@@ -181,7 +211,8 @@ export async function loadDemos(): Promise<DemosData> {
     const e = fromEntry({ id: d.id, ...(d.meta ?? {}) }, d, 100 + i);
     if (e) demos.push({ ...e, status: { state: d.runner ? 'loading' : 'none' } });
   });
-  const all = [...demos.filter((d) => d.id !== GAME_OF_LIFE.id), GAME_OF_LIFE];
+  const siteOwned = [GAME_OF_LIFE, ...ROOMS];
+  const all = [...demos.filter((d) => !siteOwned.some((x) => x.id === d.id)), ...siteOwned];
   all.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   return { demos: all, pin };
 }
