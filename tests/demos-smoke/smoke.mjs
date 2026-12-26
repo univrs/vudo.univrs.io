@@ -42,7 +42,7 @@ for (const [name, args] of [
   ['play verifier unit tests (tests/play-verify)', ['--test', join(root, 'tests/play-verify/verify.test.mjs')]],
   ['DOL browser build (scripts/check-dol-wasm.mjs)', [join(root, 'scripts/check-dol-wasm.mjs')]],
   ['DOL examples compile (tests/dol-examples)', ['--test', join(root, 'tests/dol-examples/compile.test.mjs')]],
-  ['DOL worlds compile as the dol CLI does (tests/dol-world)', ['--test', join(root, 'tests/dol-world/compile-world.test.mjs')]],
+  ['DOL worlds compile as the dol CLI does (tests/dol-world)', ['--test', join(root, 'tests/dol-world/compile-world.test.mjs'), join(root, 'tests/dol-world/capabilities.test.mjs')]],
 ]) {
   try {
     execFileSync(process.execPath, args, { stdio: ['ignore', 'pipe', 'inherit'] });
@@ -190,6 +190,43 @@ try {
   }
 
   await playChecks();
+
+  // /play/editor: compile the example in the browser and play it. The bytes
+  // must be the dol CLI's at the pinned rev (tests/dol-world/fixtures), the
+  // grant the checklist's own permit clause, and the world must tick; a
+  // source that does not compile shows its error, and nothing plays.
+  const want = JSON.parse(readFileSync(join(root, 'tests/dol-world/fixtures/expected.json'), 'utf8')).worlds['checklist.dol'];
+  await visit('/play/editor', {
+    settle: 500,
+    assert: async (page) => {
+      await page.click('[data-testid="editor-compile"]');
+      const ok = await page.waitForSelector('[data-testid="editor-ok"]', { timeout: 30000 });
+      const sha = await ok.getAttribute('data-sha256');
+      if (sha !== want.sha256) throw new Error(`browser compile gave ${sha}, the dol CLI ${want.sha256}`);
+      const text = (await ok.textContent()) ?? '';
+      if (!/grants world_input, world_render, world_time \(from its permit clause/.test(text)) throw new Error(`unexpected grant: ${text}`);
+      const tick = async () => Number(((await page.textContent('[data-testid="play-tick"]', { timeout: 15000 })) ?? '').replace(/\D/g, ''));
+      await page.waitForSelector('[data-testid="play-tick"], [data-testid="player-error"]', { timeout: 15000 });
+      if (await page.$('[data-testid="player-error"]')) throw new Error(`player error: ${await page.textContent('[data-testid="player-error"]')}`);
+      const t1 = await tick();
+      await page.waitForTimeout(1200);
+      const t2 = await tick();
+      if (!(t2 > t1)) throw new Error(`the compiled world is not ticking (${t1} -> ${t2})`);
+      console.log(`     /play/editor: checklist ${sha.slice(0, 12)}… (= dol CLI), tick ${t2}`);
+
+      await page.fill('[data-testid="editor-source"]', 'use ui.nowhere.{ x }\n\nfun main() -> i64 { return 0 }\n');
+      await page.click('[data-testid="editor-compile"]');
+      await page.waitForSelector('[data-testid="editor-error"]', { timeout: 15000 });
+      if (await page.$('[data-testid="editor-ok"]')) throw new Error('a failed compile still shows a world');
+      if (await page.$('[data-testid="play-tick"]')) throw new Error('a failed compile still plays the previous world');
+    },
+  });
+  await visit('/play', {
+    settle: 500,
+    assert: async (page) => {
+      if (!(await page.$('[data-testid="play-editor-link"][href="/play/editor"]'))) throw new Error('/play does not link the editor');
+    },
+  });
 } finally {
   await browser.close();
   await mock?.close();

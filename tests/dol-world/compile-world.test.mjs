@@ -24,7 +24,7 @@ test('the fixtures were recorded at the pinned dol rev', () => {
 
 for (const [file, want] of Object.entries(expected.worlds)) {
   test(`${file}: same bytes as the dol CLI`, () => {
-    const r = dol.compile_world(file, readFileSync(here(file), 'utf8'), lib);
+    const r = dol.compile_world(file, readFileSync(join(root, want.path), 'utf8'), lib);
     assert.equal(r.success, true, r.error ?? '');
     assert.deepEqual(r.fallbacks, [], 'dol compile --deny-fallback would refuse it');
     const bytes = Uint8Array.from(r.bytecode);
@@ -34,7 +34,7 @@ for (const [file, want] of Object.entries(expected.worlds)) {
 }
 
 test('the same world compiles to the same bytes every time', () => {
-  const src = readFileSync(here('principle_two.dol'), 'utf8');
+  const src = readFileSync(join(root, expected.worlds['principle_two.dol'].path), 'utf8');
   const a = sha(Uint8Array.from(dol.compile_world('principle_two.dol', src, lib).bytecode));
   for (let i = 0; i < 5; i++) {
     assert.equal(sha(Uint8Array.from(dol.compile_world('principle_two.dol', src, lib).bytecode)), a);
@@ -50,7 +50,7 @@ test('a use the library cannot resolve names the file and the module', () => {
 });
 
 test('without the library a world that uses it does not compile', () => {
-  const r = dol.compile_world('principle_two.dol', readFileSync(here('principle_two.dol'), 'utf8'), {});
+  const r = dol.compile_world('principle_two.dol', readFileSync(join(root, expected.worlds['principle_two.dol'].path), 'utf8'), {});
   assert.equal(r.success, false);
 });
 
