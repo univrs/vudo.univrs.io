@@ -1,6 +1,6 @@
 // Checks that the committed browser DOL compiler (public/wasm/dol_wasm*) is
-// the build recorded in public/wasm/build-info.json and wraps the dol release
-// pinned in packages/dol-wasm/Cargo.toml:
+// the build recorded in public/wasm/build-info.json and wraps the dol git
+// revision pinned in packages/dol-wasm/Cargo.toml:
 //   npm run test:dol-wasm
 // Rebuild with packages/dol-wasm/build.sh, which rewrites build-info.json.
 import { createHash } from 'node:crypto';
@@ -15,19 +15,21 @@ const failures = [];
 const check = (ok, msg) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (!ok) failures.push(msg); };
 
 const cargoToml = readFileSync(join(root, 'packages/dol-wasm/Cargo.toml'), 'utf8');
-const pin = cargoToml.match(/^dol = \{ version = "=(\d+\.\d+\.\d+)"/m)?.[1];
-check(Boolean(pin), `Cargo.toml pins dol to an exact crates.io version (${pin ?? 'no exact pin'})`);
+const rev = cargoToml.match(/^dol = \{ git = "https:\/\/github\.com\/univrs\/dol", rev = "([0-9a-f]{40})"/m)?.[1];
+check(Boolean(rev), `Cargo.toml pins dol to a full univrs/dol git rev (${rev ?? 'no rev pin'})`);
 
 const lock = readFileSync(join(root, 'packages/dol-wasm/Cargo.lock'), 'utf8');
 const lockDol = lock.split('[[package]]').find((p) => /^name = "dol"$/m.test(p)) ?? '';
-check(lockDol.includes(`version = "${pin}"`) && lockDol.includes('source = "registry+https://github.com/rust-lang/crates.io-index"'),
-  `Cargo.lock resolves dol ${pin} from crates.io`);
+const pin = lockDol.match(/^version = "([^"]+)"/m)?.[1];
+check(lockDol.includes(`source = "git+https://github.com/univrs/dol?rev=${rev}#${rev}"`),
+  `Cargo.lock resolves dol ${pin} from univrs/dol at ${rev?.slice(0, 8)}`);
 
 const infoPath = join(wasmDir, 'build-info.json');
 const info = existsSync(infoPath) ? JSON.parse(readFileSync(infoPath, 'utf8')) : null;
 check(Boolean(info), 'public/wasm/build-info.json exists');
 if (info) {
-  check(info.dol_version === pin, `build-info dol_version ${info.dol_version} == pinned ${pin}`);
+  check(info.dol_version === pin, `build-info dol_version ${info.dol_version} == locked ${pin}`);
+  check(info.dol_rev === rev, `build-info dol_rev ${info.dol_rev?.slice(0, 8)} == pinned ${rev?.slice(0, 8)}`);
   for (const [file, sha] of Object.entries(info.sha256 ?? {})) {
     const actual = createHash('sha256').update(readFileSync(join(wasmDir, file))).digest('hex');
     check(actual === sha, `sha256 ${file} matches build-info (${actual.slice(0, 12)}…)`);

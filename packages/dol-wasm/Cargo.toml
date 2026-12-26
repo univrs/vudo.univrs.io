@@ -12,10 +12,12 @@ build = "build.rs"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# Core DOL compiler - single source of truth. Pinned to the published crate
-# (exact version) so the browser build is reproducible; build.rs reads the
-# resolved version from Cargo.lock and exposes it as `dol_version()`.
-dol = { version = "=0.9.0", default-features = false, features = ["serde", "wasm-compile"] }
+# Core DOL compiler - single source of truth. Pinned to a univrs/dol git
+# revision, not crates.io: dol releases only at Elixir narrative milestones,
+# and the site follows dol main between them (decision 2026-12-25). Bump
+# with .github/scripts/dol-bump-rev.sh <rev>. build.rs reads the resolved
+# version from Cargo.lock and exposes it as `dol_version()`.
+dol = { git = "https://github.com/univrs/dol", rev = "ece1fb10ffcfea99e8c3a0a4577f4d62ed790ba9", default-features = false, features = ["serde", "wasm-compile"] }
 
 # Serialization
 serde = { version = "1.0", features = ["derive"] }
