@@ -35,6 +35,9 @@ if (info) {
     check(actual === sha, `sha256 ${file} matches build-info (${actual.slice(0, 12)}…)`);
   }
   check(Boolean(info.sha256?.['dol_wasm_bg.wasm'] && info.sha256?.['dol_wasm.js']), 'build-info records dol_wasm_bg.wasm and dol_wasm.js');
+  // compile_world's library: worlds/lib at the same pinned rev, taken by
+  // build.sh from the checkout cargo resolved (its sha256 is checked above).
+  check(Boolean(info.sha256?.['dol-lib.json']), 'build-info records dol-lib.json (worlds/lib at the pinned rev)');
 }
 
 const dol = await loadDolWasm(root);

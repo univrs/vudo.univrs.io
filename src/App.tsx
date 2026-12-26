@@ -9,6 +9,7 @@ import { SpiritArchitecture } from './pages/learn/SpiritArchitecture';
 import { Demos } from './pages/demos/Demos';
 import { GameOfLife } from './pages/demos/game-of-life/GameOfLife';
 import { Play } from './pages/play/Play';
+import { PlayEditor } from './pages/play/PlayEditor';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/demos/game-of-life" element={<GameOfLife />} />
           {/* Published Spirits from a DOLOS node, verified in the browser (RFC 0004 D4c) */}
           <Route path="/play" element={<Play />} />
+          <Route path="/play/editor" element={<PlayEditor />} />
           <Route path="/play/:hash" element={<Play />} />
           <Route path="/play/:author/:spec" element={<Play />} />
         </Routes>

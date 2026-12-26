@@ -51,6 +51,25 @@ for f in dol_wasm.js dol_wasm_bg.wasm dol_wasm.d.ts; do
     cp "$TMP_OUT/$f" "$OUT_DIR/$f"
 done
 
+# The worlds/lib sources at the pinned dol rev, for compile_world's `use`
+# resolution (ADR-015): the dol git checkout cargo resolved, keyed by path
+# under worlds/lib (ui/text.dol), the way resolve_source looks them up.
+DOL_DIR="$(cargo metadata --format-version 1 --locked | node -e '
+const m = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const p = m.packages.find((p) => p.name === "dol" && String(p.source).startsWith("git+"));
+if (!p) process.exit(1);
+console.log(require("path").dirname(p.manifest_path));')"
+[ -d "$DOL_DIR/worlds/lib" ] || { echo "no worlds/lib in the dol checkout ($DOL_DIR)" >&2; exit 1; }
+DOL_DIR="$DOL_DIR" OUT_DIR="$OUT_DIR" node --input-type=module -e '
+import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+const lib = join(process.env.DOL_DIR, "worlds/lib");
+const files = {};
+const walk = (d) => { for (const n of readdirSync(d).sort()) { const p = join(d, n);
+  if (statSync(p).isDirectory()) walk(p); else if (n.endsWith(".dol")) files[relative(lib, p)] = readFileSync(p, "utf8"); } };
+walk(lib);
+writeFileSync(`${process.env.OUT_DIR}/dol-lib.json`, JSON.stringify({ source: "worlds/lib", files }, null, 2) + "\n");'
+
 # Record what was built and with which toolchain. scripts/check-dol-wasm.mjs
 # (npm run test:dol-wasm) verifies the committed files against this.
 DOL_VERSION="$(awk '/^name = "dol"$/{f=1;next} f&&/^version = /{gsub(/"/,"",$3);print $3;exit}' Cargo.lock)"
@@ -75,7 +94,7 @@ const info = {
   wasm_pack: e.WASM_PACK_VERSION,
   wasm_bindgen: e.WASM_BINDGEN_VERSION,
   build: "packages/dol-wasm/build.sh (wasm-pack build --release --target web -- --locked)",
-  sha256: Object.fromEntries(["dol_wasm_bg.wasm", "dol_wasm.js", "dol_wasm.d.ts"].map((f) => [f, sha(f)])),
+  sha256: Object.fromEntries(["dol_wasm_bg.wasm", "dol_wasm.js", "dol_wasm.d.ts", "dol-lib.json"].map((f) => [f, sha(f)])),
 };
 writeFileSync(`${e.OUT_DIR}/build-info.json`, JSON.stringify(info, null, 2) + "\n");
 '
@@ -85,7 +104,7 @@ echo "Build complete!"
 echo "================================"
 echo ""
 echo "Output files:"
-ls -la "$OUT_DIR"/dol_wasm* "$OUT_DIR/build-info.json"
+ls -la "$OUT_DIR"/dol_wasm* "$OUT_DIR/dol-lib.json" "$OUT_DIR/build-info.json"
 cat "$OUT_DIR/build-info.json"
 echo ""
 echo "You can now import the WASM module in your JavaScript/TypeScript code:"

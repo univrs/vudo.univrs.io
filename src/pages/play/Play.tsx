@@ -89,7 +89,8 @@ export function Play() {
           </h1>
           <p className="text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed">
             Spirits published to the mesh are fetched by content hash or name, checked in your browser (package hash, the author's
-            Ed25519 signatures over the manifest and the WASM) and only then run on the VUDO world host.
+            Ed25519 signatures over the manifest and the WASM) and only then run on the VUDO world host. Or{' '}
+            <Link to="/play/editor" className="text-[var(--nx-accent)] hover:underline" data-testid="play-editor-link">write a world in DOL</Link> and play it here.
           </p>
           <p className="mt-3 font-mono text-xs text-[var(--text-muted)]">
             node <span className={custom ? 'text-[var(--nx-accent)]' : ''}>{node}</span>
