@@ -42,6 +42,7 @@ for (const [name, args] of [
   ['play verifier unit tests (tests/play-verify)', ['--test', join(root, 'tests/play-verify/verify.test.mjs')]],
   ['DOL browser build (scripts/check-dol-wasm.mjs)', [join(root, 'scripts/check-dol-wasm.mjs')]],
   ['DOL examples compile (tests/dol-examples)', ['--test', join(root, 'tests/dol-examples/compile.test.mjs')]],
+  ['DOL worlds compile as the dol CLI does (tests/dol-world)', ['--test', join(root, 'tests/dol-world/compile-world.test.mjs')]],
 ]) {
   try {
     execFileSync(process.execPath, args, { stdio: ['ignore', 'pipe', 'inherit'] });

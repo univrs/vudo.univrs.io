@@ -762,6 +762,69 @@ pub fn compile_to_wasm_bytes(source: &str) -> Result<Vec<u8>, JsValue> {
         .map_err(|err| JsValue::from_str(&format!("WASM compilation error: {}", err)))
 }
 
+/// Result of compiling a DOL world with [`compile_world`].
+#[derive(Serialize)]
+pub struct WorldCompileResult {
+    pub success: bool,
+    /// The module, as `dol compile` writes it.
+    pub bytecode: Option<Vec<u8>>,
+    pub error: Option<String>,
+    /// The compiler's warnings (`dol compile` prints them).
+    pub warnings: Vec<String>,
+    /// Functions compiled by the old AST emitter; `dol compile
+    /// --deny-fallback` refuses a module with any.
+    pub fallbacks: Vec<String>,
+}
+
+/// Compile a DOL world the way `dol compile` does (no `-O`), resolving its
+/// `use` declarations (ADR-015) from `modules`: a JS object of library
+/// sources keyed by path (`ui/text.dol`), such as `public/wasm/dol-lib.json`
+/// `files`, which build.sh takes from `worlds/lib` at the pinned dol rev.
+/// `name` is the file name errors are reported against.
+#[wasm_bindgen]
+pub fn compile_world(name: &str, source: &str, modules: JsValue) -> Result<JsValue, JsValue> {
+    let modules: std::collections::HashMap<String, String> =
+        serde_wasm_bindgen::from_value(modules)
+            .map_err(|e| JsValue::from_str(&format!("modules: {e}")))?;
+    let result = match metadol::wasm::modules::resolve_source(name, source, &modules) {
+        Err(e) => WorldCompileResult {
+            success: false,
+            bytecode: None,
+            error: Some(e.message),
+            warnings: Vec::new(),
+            fallbacks: Vec::new(),
+        },
+        Ok(file) => {
+            let mut compiler = WasmCompiler::new();
+            let out = compiler.compile_file(&file);
+            let warnings = compiler.warnings().to_vec();
+            let fallbacks = compiler
+                .ast_fallbacks()
+                .iter()
+                .map(|(name, reason)| format!("{name}: {reason}"))
+                .collect();
+            match out {
+                Ok(bytes) => WorldCompileResult {
+                    success: true,
+                    bytecode: Some(bytes),
+                    error: None,
+                    warnings,
+                    fallbacks,
+                },
+                Err(e) => WorldCompileResult {
+                    success: false,
+                    bytecode: None,
+                    error: Some(e.message),
+                    warnings,
+                    fallbacks,
+                },
+            }
+        }
+    };
+    serde_wasm_bindgen::to_value(&result)
+        .map_err(|e| JsValue::from_str(&format!("Serialization error: {}", e)))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

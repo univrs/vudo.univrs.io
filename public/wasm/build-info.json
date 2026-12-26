@@ -1,15 +1,16 @@
 {
   "dol_version": "0.9.0",
   "dol_source": "github.com/univrs/dol",
-  "dol_rev": "ece1fb10ffcfea99e8c3a0a4577f4d62ed790ba9",
+  "dol_rev": "b5e6b86776703ddec37aa23253418ac5cd12ac2e",
   "dol_wasm_version": "0.9.0",
   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
   "wasm_pack": "wasm-pack 0.13.1",
   "wasm_bindgen": "0.2.106",
   "build": "packages/dol-wasm/build.sh (wasm-pack build --release --target web -- --locked)",
   "sha256": {
-    "dol_wasm_bg.wasm": "030d56c53e2f12df301a2cd39533d309642c26955ae86d91395c56945382505f",
-    "dol_wasm.js": "a0ad42cbc1a3cf83235d155f45b40f09442ac48a5883cc651c34c94054e33607",
-    "dol_wasm.d.ts": "a78a73914d129da0548b78fb8523e45b552a208f3304c22ebd401008a160339b"
+    "dol_wasm_bg.wasm": "05213e955cd68be35f731e0505361be3caa9037e70029354deae57e09b8e1b3b",
+    "dol_wasm.js": "8e39e67c258bd53db020f547e10aba335df6e7f46ed1ae68d6e16d7eab035502",
+    "dol_wasm.d.ts": "79c4b9c20ba907c6ebc0c1afbe1591fc1945e0749ddd9f67cee4d8ef6dbbbc40",
+    "dol-lib.json": "66b3552cf297f346eab3c0185dd585df2b632d5f8f4c33b0bd663d2f8f07fed2"
   }
 }

@@ -48,7 +48,7 @@ dependencies = [
 [[package]]
 name = "dol"
 version = "0.9.0"
-source = "git+https://github.com/univrs/dol?rev=ece1fb10ffcfea99e8c3a0a4577f4d62ed790ba9#ece1fb10ffcfea99e8c3a0a4577f4d62ed790ba9"
+source = "git+https://github.com/univrs/dol?rev=b5e6b86776703ddec37aa23253418ac5cd12ac2e#b5e6b86776703ddec37aa23253418ac5cd12ac2e"
 dependencies = [
  "bincode",
  "logos",

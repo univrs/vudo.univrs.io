@@ -55,6 +55,15 @@ export function compile_to_wasm(source: string): any;
 export function compile_to_wasm_bytes(source: string): Uint8Array;
 
 /**
+ * Compile a DOL world the way `dol compile` does (no `-O`), resolving its
+ * `use` declarations (ADR-015) from `modules`: a JS object of library
+ * sources keyed by path (`ui/text.dol`), such as `public/wasm/dol-lib.json`
+ * `files`, which build.sh takes from `worlds/lib` at the pinned dol rev.
+ * `name` is the file name errors are reported against.
+ */
+export function compile_world(name: string, source: string, modules: any): any;
+
+/**
  * Get the version of the DOL compiler (the `dol` crate, lib `metadol`)
  * compiled into this module (the `dol` version in Cargo.lock).
  */
@@ -97,6 +106,7 @@ export interface InitOutput {
   readonly compile_dol: (a: number, b: number) => [number, number, number];
   readonly compile_to_wasm: (a: number, b: number) => [number, number, number];
   readonly compile_to_wasm_bytes: (a: number, b: number) => [number, number, number, number];
+  readonly compile_world: (a: number, b: number, c: number, d: number, e: any) => [number, number, number];
   readonly dol_version: () => [number, number];
   readonly format_dol: (a: number, b: number) => [number, number];
   readonly init: () => void;
@@ -105,8 +115,10 @@ export interface InitOutput {
   readonly get_version: () => [number, number];
   readonly __wbindgen_malloc: (a: number, b: number) => number;
   readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
-  readonly __wbindgen_free: (a: number, b: number, c: number) => void;
+  readonly __wbindgen_exn_store: (a: number) => void;
+  readonly __externref_table_alloc: () => number;
   readonly __wbindgen_externrefs: WebAssembly.Table;
+  readonly __wbindgen_free: (a: number, b: number, c: number) => void;
   readonly __externref_table_dealloc: (a: number) => void;
   readonly __wbindgen_start: () => void;
 }
