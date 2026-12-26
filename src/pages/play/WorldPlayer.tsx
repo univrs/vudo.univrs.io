@@ -42,6 +42,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
   const [log, setLog] = useState<string[]>([]);
   const [inspector, setInspector] = useState<{ count: number; rows: InspectorRow[] } | null>(null);
   const [conf, setConf] = useState<ConformanceState>({ state: 'none' });
+  const [sound, setSound] = useState('-');
 
   useEffect(() => {
     let alive = true;
@@ -112,6 +113,21 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
         return;
       }
       const io = sh.io.attachBrowserIO(host, canvas, { onLock: (on: boolean) => say(`pointer lock ${on ? 'acquired' : 'released'}`) });
+      // Sound (RFC 0010): a world that declares world_sound and exports
+      // world_tick_us() is heard. Connected before init() so the voices it
+      // defines there are kept; audio starts on the first click or key press
+      // (browsers allow audio only after a gesture). Playback never touches
+      // the world, so its state is the same with or without sound.
+      const { host: voices, reason } = sh.sound.soundFor(run, declared.has('world.sound'));
+      setSound(voices ? 'click the view to hear it' : reason);
+      const startSound = () => {
+        if (!voices || voices.started) return;
+        voices.start();
+        setSound('on');
+        say('sound on');
+      };
+      canvas.addEventListener('pointerdown', startSound);
+      canvas.addEventListener('keydown', startSound);
       const s = run.init();
       say(`init() -> ${statusName(s)} · renderer ${backend ? `${backend.name} (${backend.detail})` : 'none: world.render UNAVAILABLE'} · state hash via ${run.hashKind}`);
 
@@ -180,6 +196,9 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
       };
       cleanup = () => {
         cancelAnimationFrame(raf);
+        canvas.removeEventListener('pointerdown', startSound);
+        canvas.removeEventListener('keydown', startSound);
+        voices?.stop();
         io.detach();
         run.dispose();
       };
@@ -251,6 +270,9 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
           </Kv>
           <Kv k="loop">guest-driven: frame() per display frame; the Spirit runs {manifest.world?.fixed_hz ?? 60} Hz itself</Kv>
           <Kv k="input">{hud?.input ?? '-'}</Kv>
+          <Kv k="sound">
+            <span data-testid="play-sound">{sound}</span>
+          </Kv>
         </Panel>
 
         <Panel title="Renderer">
