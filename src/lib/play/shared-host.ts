@@ -15,14 +15,15 @@ export interface SharedHost {
   io: Mod; // browser-io.js: attachBrowserIO
   gpu: Mod; // gpu-common.js: cssColor
   inspector: Mod; // inspector.js: parseInspectorFrame, kindName
+  sound: Mod; // sound.js: soundFor, SoundHost (RFC 0010)
 }
 
 let shared: Promise<SharedHost> | null = null;
 
 export function loadSharedHost(): Promise<SharedHost> {
   shared ??= Promise.all(
-    ['vudo-host.js', 'spirit-run.js', 'browser-io.js', 'gpu-common.js', 'inspector.js'].map((f) => load(SHARED + f)),
-  ).then(([host, run, io, gpu, inspector]) => ({ host, run, io, gpu, inspector }));
+    ['vudo-host.js', 'spirit-run.js', 'browser-io.js', 'gpu-common.js', 'inspector.js', 'sound.js'].map((f) => load(SHARED + f)),
+  ).then(([host, run, io, gpu, inspector, sound]) => ({ host, run, io, gpu, inspector, sound }));
   return shared;
 }
 
