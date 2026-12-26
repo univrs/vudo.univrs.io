@@ -11,6 +11,9 @@ type Tutorial = {
   icon: string;
   featured: boolean;
   comingSoon?: boolean;
+  // When set, the card links out to this URL instead of the in-repo /learn/<id> route.
+  // Used for tracks whose canonical home lives on learn.univrs.io (single source of truth).
+  externalUrl?: string;
 };
 
 const tutorials: Tutorial[] = [
@@ -43,6 +46,20 @@ const tutorials: Tutorial[] = [
     tags: ['Spirits', 'vudo CLI', 'Nexus', 'Sprouts'],
     icon: '🔮',
     featured: false,
+  },
+  {
+    // Cross-link to learn.univrs.io: single source of truth for the Identity track.
+    // Lesson bodies + slides live there (univrs/learn PR #8, merged 2026-12-06).
+    id: 'identity',
+    title: 'Seed of Identity',
+    description:
+      'Random user_id, email OTP, a Sprout linked by claim, and the rule that a witness is not the owner. Four lessons on principals, sign-in, your lasting Spirit, and the road ahead (RFC 0005).',
+    difficulty: 'Beginner',
+    duration: '1 hour',
+    tags: ['Identity', 'RFC 0005', 'Principals', 'Sprouts'],
+    icon: '🌱',
+    featured: true,
+    externalUrl: 'https://learn.univrs.io/tutorials/identity',
   },
 ];
 
@@ -83,6 +100,18 @@ export function Learn() {
                     Coming Soon
                   </div>
                 </div>
+              ) : tutorial.externalUrl ? (
+                <a
+                  href={tutorial.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block h-full p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] hover:border-[#e8c25a]/50 hover:shadow-[0_0_30px_rgba(232,194,90,0.1)] transition-all duration-300 group"
+                >
+                  <TutorialCardContent tutorial={tutorial} />
+                  <div className="mt-4 text-[#e8c25a] text-sm group-hover:translate-x-1 transition-transform">
+                    Open track on learn.univrs.io →
+                  </div>
+                </a>
               ) : (
                 <Link
                   to={`/learn/${tutorial.id}`}
