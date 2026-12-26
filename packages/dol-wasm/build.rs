@@ -1,7 +1,7 @@
 //! Exposes the resolved version of the `dol` crate (metadol) as the
 //! `DOL_VERSION` compile-time env var. metadol exports no version
 //! constant, so the version is read from this crate's Cargo.lock, which pins
-//! the published crates.io release.
+//! a univrs/dol git revision (the rev itself is in build-info.json).
 
 use std::{env, fs, path::Path};
 

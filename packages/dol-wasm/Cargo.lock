@@ -48,8 +48,7 @@ dependencies = [
 [[package]]
 name = "dol"
 version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d3b4e8794dfe4ff35ccb2304bd4d61d397c434525306e8c3da739bf55f40ce07"
+source = "git+https://github.com/univrs/dol?rev=ece1fb10ffcfea99e8c3a0a4577f4d62ed790ba9#ece1fb10ffcfea99e8c3a0a4577f4d62ed790ba9"
 dependencies = [
  "bincode",
  "logos",

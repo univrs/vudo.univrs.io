@@ -110,6 +110,29 @@ pub enum AstNode {
         const_type: Option<String>,
         line: usize,
     },
+    /// A role: who may act (RFC 0007 §4)
+    Role {
+        name: String,
+        param: String,
+        exegesis: String,
+        line: usize,
+    },
+    /// An action: an entry point norms govern (RFC 0007 §4)
+    Action {
+        name: String,
+        params: Vec<ParamNode>,
+        line: usize,
+    },
+    /// A norm: permit, prohibit or oblige a role to take an action (RFC 0008 §4)
+    Norm {
+        name: String,
+        modality: String,
+        role: String,
+        action: String,
+        overrides: Vec<String>,
+        exegesis: String,
+        line: usize,
+    },
 }
 
 /// Statement node for browser consumption
@@ -117,10 +140,7 @@ pub enum AstNode {
 #[serde(tag = "kind")]
 pub enum StatementNode {
     /// Property possession: subject has property
-    Has {
-        subject: String,
-        property: String,
-    },
+    Has { subject: String, property: String },
     /// Typed field declaration: has field: Type
     HasField {
         name: String,
@@ -128,52 +148,28 @@ pub enum StatementNode {
         default_value: Option<String>,
     },
     /// State or behavior: subject is state
-    Is {
-        subject: String,
-        state: String,
-    },
+    Is { subject: String, state: String },
     /// Origin relationship: subject derives from origin
-    DerivesFrom {
-        subject: String,
-        origin: String,
-    },
+    DerivesFrom { subject: String, origin: String },
     /// Dependency: subject requires requirement
     Requires {
         subject: String,
         requirement: String,
     },
     /// Composition: uses reference
-    Uses {
-        reference: String,
-    },
+    Uses { reference: String },
     /// Event production: action emits event
-    Emits {
-        action: String,
-        event: String,
-    },
+    Emits { action: String, event: String },
     /// Equivalence constraint: subject matches target
-    Matches {
-        subject: String,
-        target: String,
-    },
+    Matches { subject: String, target: String },
     /// Negative constraint: subject never action
-    Never {
-        subject: String,
-        action: String,
-    },
+    Never { subject: String, action: String },
     /// Quantified statement: each/all subject predicate
-    Quantified {
-        quantifier: String,
-        phrase: String,
-    },
+    Quantified { quantifier: String, phrase: String },
     /// Nested function
-    Function {
-        name: String,
-    },
+    Function { name: String },
     /// Other statement types
-    Other {
-        description: String,
-    },
+    Other { description: String },
 }
 
 /// Requirement node for system dependencies
@@ -331,6 +327,58 @@ fn convert_declaration(decl: &Declaration) -> AstNode {
             const_type: var.type_ann.as_ref().map(|t| format!("{:?}", t)),
             line: var.span.line,
         },
+        Declaration::Role(role) => AstNode::Role {
+            name: role.name.clone(),
+            param: role.param.clone(),
+            exegesis: role.exegesis.clone(),
+            line: role.span.line,
+        },
+        Declaration::Action(func) => AstNode::Action {
+            name: func.name.clone(),
+            params: func
+                .params
+                .iter()
+                .map(|p| ParamNode {
+                    name: p.name.clone(),
+                    param_type: format!("{:?}", p.type_ann),
+                })
+                .collect(),
+            line: func.span.line,
+        },
+        Declaration::Norm(norm) => {
+            let spirit = "spirit".to_string();
+            let (modality, role, action) = match &norm.clause {
+                metadol::ast::NormClause::Deontic {
+                    modality,
+                    role,
+                    action,
+                    ..
+                } => (
+                    match modality {
+                        metadol::ast::Modality::Permit => "permit",
+                        metadol::ast::Modality::Prohibit => "prohibit",
+                    },
+                    role,
+                    action.action.clone(),
+                ),
+                metadol::ast::NormClause::Oblige { role, required, .. } => {
+                    ("oblige", role, required.action.clone())
+                }
+                // `permit spirit to use <family>, …`: the host capability manifest.
+                metadol::ast::NormClause::Host { families, .. } => {
+                    ("permit", &spirit, format!("use {}", families.join(", ")))
+                }
+            };
+            AstNode::Norm {
+                name: norm.name.clone(),
+                modality: modality.to_string(),
+                role: role.clone(),
+                action,
+                overrides: norm.overrides.clone(),
+                exegesis: norm.exegesis.clone(),
+                line: norm.span.line,
+            }
+        }
     }
 }
 
@@ -372,8 +420,10 @@ pub fn compile_dol(source: &str) -> Result<JsValue, JsValue> {
                     AstNode::Trait { .. } => trait_count += 1,
                     AstNode::Constraint { .. } => constraint_count += 1,
                     AstNode::System { .. } => system_count += 1,
-                    AstNode::Function { .. } | AstNode::Const { .. } => function_count += 1,
-                    AstNode::Evolution { .. } => {}
+                    AstNode::Function { .. } | AstNode::Const { .. } | AstNode::Action { .. } => {
+                        function_count += 1
+                    }
+                    AstNode::Evolution { .. } | AstNode::Role { .. } | AstNode::Norm { .. } => {}
                 }
             }
 

@@ -56,7 +56,10 @@ done
 DOL_VERSION="$(awk '/^name = "dol"$/{f=1;next} f&&/^version = /{gsub(/"/,"",$3);print $3;exit}' Cargo.lock)"
 WASM_BINDGEN_VERSION="$(awk '/^name = "wasm-bindgen"$/{f=1;next} f&&/^version = /{gsub(/"/,"",$3);print $3;exit}' Cargo.lock)"
 CRATE_VERSION="$(awk -F'"' '/^version = /{print $2;exit}' Cargo.toml)"
-DOL_VERSION="$DOL_VERSION" CRATE_VERSION="$CRATE_VERSION" WASM_BINDGEN_VERSION="$WASM_BINDGEN_VERSION" \
+# source = "git+https://github.com/univrs/dol?rev=<rev>#<rev>"
+DOL_REV="$(awk '/^name = "dol"$/{f=1;next} f&&/^source = /{sub(/.*#/,"");gsub(/"/,"");print;exit}' Cargo.lock)"
+[ -n "$DOL_REV" ] || { echo "Cargo.lock has no git source for dol" >&2; exit 1; }
+DOL_REV="$DOL_REV" DOL_VERSION="$DOL_VERSION" CRATE_VERSION="$CRATE_VERSION" WASM_BINDGEN_VERSION="$WASM_BINDGEN_VERSION" \
 RUSTC_VERSION="$(rustc --version)" WASM_PACK_VERSION="$(wasm-pack --version)" OUT_DIR="$OUT_DIR" \
 node --input-type=module -e '
 import { createHash } from "node:crypto";
@@ -65,7 +68,8 @@ const e = process.env;
 const sha = (f) => createHash("sha256").update(readFileSync(`${e.OUT_DIR}/${f}`)).digest("hex");
 const info = {
   dol_version: e.DOL_VERSION,
-  dol_source: "crates.io",
+  dol_source: "github.com/univrs/dol",
+  dol_rev: e.DOL_REV,
   dol_wasm_version: e.CRATE_VERSION,
   rustc: e.RUSTC_VERSION,
   wasm_pack: e.WASM_PACK_VERSION,
@@ -90,7 +94,7 @@ echo "  import init, { compile_dol, validate_dol, dol_version } from '/wasm/dol_
 echo ""
 echo "  async function main() {"
 echo "    await init();"
-echo "    console.log('DOL', dol_version()); // the dol release in Cargo.lock"
+echo "    console.log('DOL', dol_version()); // the dol version at the pinned rev"
 echo "    const result = compile_dol('gen Counter { has value: i32  fun get() -> i32 { return self.value } }');"
 echo "    console.log(result);"
 echo "  }"
