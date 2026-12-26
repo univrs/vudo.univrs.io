@@ -103,8 +103,11 @@ const spa = async (page) => {
   if (!(await page.$('#root > *'))) throw new Error('SPA did not render');
 };
 
-// The compiler label names the DOL release the loaded wasm reports.
-const dolPin = readFileSync(join(root, 'packages/dol-wasm/Cargo.toml'), 'utf8').match(/^dol = \{ version = "=([^"]+)"/m)[1];
+// The compiler label names the DOL version the loaded wasm reports, which
+// build.rs takes from the dol package in Cargo.lock (dol is pinned by git rev).
+const dolPin = readFileSync(join(root, 'packages/dol-wasm/Cargo.lock'), 'utf8')
+  .split('[[package]]').find((p) => /^name = "dol"$/m.test(p))?.match(/^version = "([^"]+)"/m)?.[1];
+if (!dolPin) throw new Error('packages/dol-wasm/Cargo.lock has no dol package');
 const dolLabel = async (page) => {
   await spa(page);
   const want = `DOL ${dolPin} (browser build)`;
