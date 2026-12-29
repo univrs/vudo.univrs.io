@@ -164,8 +164,10 @@ try {
         if (!html.includes(`href="/play/${ROOM_AUTHOR}/${room}@0.1.0"`)) throw new Error(`/demos has no card playing ${room} from nexus`);
         if (!html.includes(`href="https://github.com/univrs/dol/blob/9163e40c7d5009de71cb2762ccfbd9d6eb7599e5/examples/${dol}"`)) throw new Error(`/demos has no Read the DOL link for ${room}`);
       }
-      if (/href="\/demos\/principle-/.test(html)) throw new Error('/demos links a static principle page');
-      if ((await page.$$('[data-testid="demo-source"]')).length !== 2) throw new Error('expected 2 Read the DOL links');
+      if (!html.includes(`href="/play/${ROOM_AUTHOR}/orrery_choir@0.1.0"`)) throw new Error('/demos has no card playing orrery_choir from nexus');
+      if (!html.includes('href="https://github.com/univrs/dol/blob/821ac81a/worlds/apps/orrery_choir.dol"')) throw new Error('/demos has no Read the DOL link for orrery_choir');
+      if (/href="\/demos\/(principle-|orrery-choir)/.test(html)) throw new Error('/demos links a static principle page');
+      if ((await page.$$('[data-testid="demo-source"]')).length !== 3) throw new Error('expected 3 Read the DOL links');
       const badges = await page.$$eval('main a span.uppercase', (s) => s.map((x) => x.textContent?.trim()));
       if (badges.includes('fail')) throw new Error('a demo badge reads fail');
       if (badges.includes('...')) throw new Error('a demo badge never resolved');
@@ -313,6 +315,33 @@ async function playChecks() {
     },
   });
   for (const room of mock.rooms) await visit(`/play/${room.name}${q}`, { settle: 500, assert: roomPlays(room.name.split('/')[1]) });
+  // On-screen keys (phones): the Orrery Choir's acts are key presses. Its pad
+  // sends the room page's HID codes; a tap reaches the guest's input queue
+  // and the world keeps ticking. A world without a pad shows none.
+  const choir = mock.rooms.find((r) => r.name.endsWith('/orrery_choir@0.1.0'));
+  await visit(`/play/${choir.name}${q}`, {
+    settle: 500,
+    assert: async (page) => {
+      await roomPlays('orrery_choir keypad')(page);
+      const usages = await page.$$eval('[data-testid="play-keypad"] button', (b) => b.map((x) => Number(x.getAttribute('data-usage'))));
+      const want = [0x51, 0x52, 0x50, 0x4f, 0x11, 0x2c, 0x0b, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25];
+      if (JSON.stringify(usages) !== JSON.stringify(want)) throw new Error(`keypad sends ${usages}, not ${want}`);
+      const before = Number(((await page.textContent('[data-testid="play-tick"]')) ?? '').replace(/\D/g, ''));
+      for (const label of ['Excite', '+ Bass', 'Heart']) await page.getByRole('button', { name: label, exact: true }).click();
+      await page.waitForTimeout(1000);
+      if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
+      const after = Number(((await page.textContent('[data-testid="play-tick"]')) ?? '').replace(/\D/g, ''));
+      if (!(after > before)) throw new Error(`stopped ticking after taps (${before} -> ${after})`);
+      console.log(`     orrery_choir: keypad ${usages.length} keys, 3 taps, tick ${before} -> ${after}`);
+    },
+  });
+  await visit(`/play/${mock.world.name}${q}`, {
+    settle: 500,
+    assert: async (page) => {
+      await page.waitForSelector('[data-testid="play-tick"]', { timeout: 15000 });
+      if (await page.$('[data-testid="play-keypad"]')) throw new Error('the cube got a keypad');
+    },
+  });
   await visit(`/play/${mock.tampered}${q}`, { settle: 500, assert: refused('unverified') });
   await visit(`/play/${mock.legacy.package_sha256}${q}`, { settle: 500, assert: refused('not-world') });
   await visit(`/play/${MISSING_HASH}${q}`, { settle: 500, expectHttp: [404], assert: errorState('not_found') });

@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  CAPABILITIES,
   verifyPackage, parseJsonExact, readManifest, contentHashPreimage, contentHashKind,
   sha256, toHex, rustF64Debug, decodeBase64Strict, spiritName,
 } from '../../src/lib/play/verify-package.js';
@@ -183,4 +184,27 @@ test('strict base64 and JSON', () => {
 test('spiritName lowercases the author like the node', () => {
   const m = readManifest(parseJsonExact(`{"name":"x","version":{"major":1,"minor":2,"patch":3,"prerelease":"a","build":"b"},"author":"${'AB'.repeat(32)}"}`));
   assert.equal(spiritName(m), `${'ab'.repeat(32)}/x@1.2.3-a+b`);
+});
+
+// The Orrery Choir as published on nexus (univrs/vudo#74): it declares
+// world_sound, the capability spirit_runtime appended after world_network.
+// A verifier without it refused the package as malformed.
+const CHOIR = expected.find((p) => p.file === 'world-principle-orrery-choir.package.json');
+for (const impl of IMPLS) {
+  test(`[${impl}] a world declaring world_sound verifies`, async () => {
+    const v = await verifyPackage(new Uint8Array(read(CHOIR.file)), { expectHash: CHOIR.package_sha256, expectName: CHOIR.name, ed25519: impl });
+    assert.deepEqual(v.checks.filter((c) => !c.ok).map((c) => `${c.id}: ${c.detail}`), []);
+    assert.equal(v.verified, true);
+    assert.equal(v.world, true);
+    assert.equal(v.contentHash, CHOIR.content_hash);
+    assert.equal(v.wasmSha256, CHOIR.wasm_sha256);
+    assert.ok(v.manifest.capabilities.includes('world_sound'));
+  });
+}
+
+test('the capability list is spirit_runtime::Capability in enum order', () => {
+  assert.deepEqual(CAPABILITIES.slice(-9), [
+    'world_time', 'world_input', 'world_render', 'world_physics',
+    'world_asset', 'world_storage', 'world_identity', 'world_network', 'world_sound',
+  ]);
 });

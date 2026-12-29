@@ -9,6 +9,7 @@ import {
   findConformance, loadSharedHost, loadWebGL2, loadWebGPU, runConformance,
   type Conformance, type Mod,
 } from '../../lib/play/shared-host';
+import { keypadFor, type KeypadButton } from '../../lib/play/keypads.js';
 
 interface Hud {
   tick: number;
@@ -43,6 +44,10 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
   const [inspector, setInspector] = useState<{ count: number; rows: InspectorRow[] } | null>(null);
   const [conf, setConf] = useState<ConformanceState>({ state: 'none' });
   const [sound, setSound] = useState('-');
+  // On-screen keys (phones): a tap is the key_down then key_up a keyboard
+  // sends, pushed into the same host input queue.
+  const [keypad, setKeypad] = useState<KeypadButton[][] | null>(null);
+  const tapRef = useRef<((usage: number) => void) | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -128,6 +133,13 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
       };
       canvas.addEventListener('pointerdown', startSound);
       canvas.addEventListener('keydown', startSound);
+      const KIND = sh.io.KIND as { KEY_DOWN: number; KEY_UP: number };
+      tapRef.current = (usage: number) => {
+        startSound();
+        host.pushInput({ kind: KIND.KEY_DOWN, modifiers: 0, code: usage, x: 0, y: 0 });
+        host.pushInput({ kind: KIND.KEY_UP, modifiers: 0, code: usage, x: 0, y: 0 });
+      };
+      setKeypad(keypadFor(manifest.name, sh.io.HID as Record<string, number>));
       const s = run.init();
       say(`init() -> ${statusName(s)} · renderer ${backend ? `${backend.name} (${backend.detail})` : 'none: world.render UNAVAILABLE'} · state hash via ${run.hashKind}`);
 
@@ -195,6 +207,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
         get backend() { return backend ? backend.name : 'none'; },
       };
       cleanup = () => {
+        tapRef.current = null;
         cancelAnimationFrame(raf);
         canvas.removeEventListener('pointerdown', startSound);
         canvas.removeEventListener('keydown', startSound);
@@ -243,6 +256,25 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
             </div>
           )}
         </div>
+        {keypad && (
+          <div className="mt-3 flex flex-col gap-2" data-testid="play-keypad">
+            {keypad.map((row, r) => (
+              <div key={r} className="flex flex-wrap gap-2">
+                {row.map((b) => (
+                  <button
+                    key={b.code}
+                    type="button"
+                    data-usage={b.usage}
+                    onClick={() => tapRef.current?.(b.usage)}
+                    className="min-h-[44px] px-3 rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)] font-mono text-sm text-[var(--text-primary)] hover:border-[var(--nx-accent)]"
+                  >
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
         <p className="mt-3 text-[var(--text-muted)] text-base">
           Click the view to focus it, then use the keyboard, pointer and wheel. Every event becomes an InputEvent v1 record in the
           Spirit's <code className="font-mono text-sm">host_input_poll</code> queue.

@@ -38,5 +38,15 @@
     "note": "world with dol_rule.* exports: needs host_rule_check",
     "package_sha256": "c54222760c859ec252ae86f09f318f036c4f60abcf732dee3b24f9428cfd64f5",
     "wasm_sha256": "e8ecb2a1634a2c808870d55b65c66d885d3a4880885ed49527a26851d9cd2c99"
+  },
+  {
+    "abi": "vudo_world_v1",
+    "content_hash": "aa00b00c20ad2687fe109782ebf7d1351315e2e82af481b150468624a0dfbb98",
+    "content_hash_kind": "v2",
+    "file": "world-principle-orrery-choir.package.json",
+    "name": "126a7b4e7c4594d3d50068dabf8448e53b7c2076ba6dd114fcd06892ea0b948c/orrery_choir@0.1.0",
+    "note": "the real signed package (univrs author key) from univrs/vudo 843016a demos/orrery-choir: declares world_sound; acts are key presses",
+    "package_sha256": "b04d860015d5e1e54d621d6d2b42841da442b05cc31455dfd054f6ef0fab5d64",
+    "wasm_sha256": "528042fd35b0094ca220ae5d265cfee1004b246b1185b328701e4134ab4c34f0"
   }
 ]
