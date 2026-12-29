@@ -32,7 +32,7 @@ export const CAPABILITIES = Object.freeze([
   'sensor_time', 'sensor_random', 'sensor_environment',
   'actuator_log', 'actuator_notify', 'actuator_credit',
   'world_time', 'world_input', 'world_render', 'world_physics',
-  'world_asset', 'world_storage', 'world_identity', 'world_network',
+  'world_asset', 'world_storage', 'world_identity', 'world_network', 'world_sound',
 ]);
 
 /** PricingModel serde defaults (spirit_runtime pricing.rs). */
