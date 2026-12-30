@@ -1,8 +1,21 @@
-rule Positive {
-    value is positive
-    value never negative
+// A rule's holds { } checks compile to a function the world runs
+// after every tick. Here main() moves the counter one step; the
+// playground then runs the rule's check. Make step add 20 and run again.
+sex var COUNT: i64 = 0
+
+rule counter.in_range {
+    holds { COUNT >= 0 && COUNT < 10 }
 }
 
 docs {
-    Ensures values are always positive.
+    The counter stays between 0 and 9.
+}
+
+fun step(n: i64) -> i64 {
+    n + 1
+}
+
+sex fun main() -> i64 {
+    COUNT = step(COUNT)
+    COUNT
 }

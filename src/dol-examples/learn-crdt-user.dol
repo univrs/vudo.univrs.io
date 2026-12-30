@@ -1,17 +1,14 @@
 gen User {
-  @crdt(immutable) has id: string          // Set once, never changes
-  @crdt(lww) has name: string              // Last writer wins
-  @crdt(or_set) has tags: Set<string>      // Add wins over remove
-  @crdt(pn_counter) has balance: i64       // Increments accumulate
-  @crdt(peritext) has bio: string          // Rich text merge
-
-  // A merge that would drive the balance negative is rejected
-  rule non_negative_balance {
-    balance >= 0
-  }
+  @crdt(immutable) id: string          // Set once, never changes
+  @crdt(lww) name: string              // Last writer wins
+  @crdt(or_set) tags: Set<string>      // Add wins over remove
+  @crdt(pn_counter) balance: i64       // Increments accumulate
+  @crdt(peritext) bio: string          // Rich text merge
 
   docs {
     A user profile replicated across peers. Each field's @crdt annotation
-    names the strategy that merges concurrent edits to it.
+    names the strategy that merges concurrent edits to it. balance is a
+    PN-counter, so concurrent decrements can drive it negative; keep a
+    balance non-negative with the escrow pattern.
   }
 }

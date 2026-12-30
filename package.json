@@ -9,12 +9,14 @@
     "preview": "vite preview",
     "test:vudo-host": "NODE_PATH=${NODE_PATH:-$HOME/repos/tools/playwright/node_modules} node tests/vudo-host/run.mjs",
     "test:demos-smoke": "NODE_PATH=${NODE_PATH:-$HOME/repos/tools/playwright/node_modules} node tests/demos-smoke/smoke.mjs",
-    "test:play-verify": "node --test tests/play-verify/verify.test.mjs",
+    "test:play-verify": "node --test tests/play-verify/verify.test.mjs tests/play-keypad/keypad.test.mjs",
     "test:dol-wasm": "node scripts/check-dol-wasm.mjs",
-    "test:dol-examples": "node --test tests/dol-examples/compile.test.mjs",
+    "test:dol-examples": "node --test tests/dol-examples/compile.test.mjs tests/dol-examples/no-hand-typed-version.test.mjs tests/dol-examples/real-dol.test.mjs tests/dol-examples/rules.test.mjs tests/dol-world/compile-world.test.mjs tests/dol-world/capabilities.test.mjs",
     "demos:sync": "node scripts/sync-demos.mjs",
     "demos:check": "node scripts/sync-demos.mjs --check",
-    "deploy": "wrangler pages deploy dist"
+    "deploy": "wrangler pages deploy dist",
+    "test:palette": "node --test tests/palette/palette.test.mjs tests/palette/theme.test.mjs tests/palette/about-universe.test.mjs tests/palette/version-links.test.mjs",
+    "test:nav": "NODE_PATH=${NODE_PATH:-$HOME/repos/tools/playwright/node_modules} node tests/nav-alignment/nav.mjs"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

@@ -1,8 +1,7 @@
 trait Identifiable {
-    entity has identity
-    identity is unique
+    fun id() -> string
 }
 
 docs {
-    Trait for entities that have unique identity.
+    Trait for entities that have an identity. Each id is unique.
 }

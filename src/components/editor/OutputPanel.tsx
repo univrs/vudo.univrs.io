@@ -77,7 +77,7 @@ export function OutputPanel({ output, error, isCompiling, isExecuting = false }:
       }
       // Default
       return (
-        <div key={index} className="text-[var(--glow-green)]/80">
+        <div key={index} className="text-[var(--glow-green)]">
           {line}
         </div>
       );
@@ -95,7 +95,7 @@ export function OutputPanel({ output, error, isCompiling, isExecuting = false }:
           {isWorking ? (
             <>
               <motion.div
-                className="w-2 h-2 rounded-full bg-amber-400"
+                className="w-2 h-2 rounded-full bg-[var(--nx-ink)]"
                 animate={{ opacity: [1, 0.3, 1] }}
                 transition={{
                   duration: 0.6,
@@ -191,7 +191,7 @@ export function OutputPanel({ output, error, isCompiling, isExecuting = false }:
           ) : (
             <motion.div
               key="empty"
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               className="flex items-center justify-center h-full min-h-[120px] text-[var(--text-muted)] text-sm font-mono"
             >

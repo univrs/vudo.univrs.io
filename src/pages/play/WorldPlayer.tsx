@@ -9,6 +9,7 @@ import {
   findConformance, loadSharedHost, loadWebGL2, loadWebGPU, runConformance,
   type Conformance, type Mod,
 } from '../../lib/play/shared-host';
+import { keypadFor, type KeypadButton } from '../../lib/play/keypads.js';
 
 interface Hud {
   tick: number;
@@ -42,6 +43,11 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
   const [log, setLog] = useState<string[]>([]);
   const [inspector, setInspector] = useState<{ count: number; rows: InspectorRow[] } | null>(null);
   const [conf, setConf] = useState<ConformanceState>({ state: 'none' });
+  const [sound, setSound] = useState('-');
+  // On-screen keys (phones): a tap is the key_down then key_up a keyboard
+  // sends, pushed into the same host input queue.
+  const [keypad, setKeypad] = useState<KeypadButton[][] | null>(null);
+  const tapRef = useRef<((usage: number) => void) | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -93,7 +99,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
         }
       }
       if (!alive) return;
-      backend?.setClearColor(sh.gpu.cssColor('#0b0b0a'));
+      backend?.setClearColor(sh.gpu.cssColor('#0B1F44'));
 
       const host = new WorldHost(policy, defaultConfig({ clock: systemClock() }));
       if (backend) host.setGpuBackend(backend);
@@ -112,6 +118,28 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
         return;
       }
       const io = sh.io.attachBrowserIO(host, canvas, { onLock: (on: boolean) => say(`pointer lock ${on ? 'acquired' : 'released'}`) });
+      // Sound (RFC 0010): a world that declares world_sound and exports
+      // world_tick_us() is heard. Connected before init() so the voices it
+      // defines there are kept; audio starts on the first click or key press
+      // (browsers allow audio only after a gesture). Playback never touches
+      // the world, so its state is the same with or without sound.
+      const { host: voices, reason } = sh.sound.soundFor(run, declared.has('world.sound'));
+      setSound(voices ? 'click the view to hear it' : reason);
+      const startSound = () => {
+        if (!voices || voices.started) return;
+        voices.start();
+        setSound('on');
+        say('sound on');
+      };
+      canvas.addEventListener('pointerdown', startSound);
+      canvas.addEventListener('keydown', startSound);
+      const KIND = sh.io.KIND as { KEY_DOWN: number; KEY_UP: number };
+      tapRef.current = (usage: number) => {
+        startSound();
+        host.pushInput({ kind: KIND.KEY_DOWN, modifiers: 0, code: usage, x: 0, y: 0 });
+        host.pushInput({ kind: KIND.KEY_UP, modifiers: 0, code: usage, x: 0, y: 0 });
+      };
+      setKeypad(keypadFor(manifest.name, sh.io.HID as Record<string, number>));
       const s = run.init();
       say(`init() -> ${statusName(s)} · renderer ${backend ? `${backend.name} (${backend.detail})` : 'none: world.render UNAVAILABLE'} · state hash via ${run.hashKind}`);
 
@@ -179,7 +207,11 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
         get backend() { return backend ? backend.name : 'none'; },
       };
       cleanup = () => {
+        tapRef.current = null;
         cancelAnimationFrame(raf);
+        canvas.removeEventListener('pointerdown', startSound);
+        canvas.removeEventListener('keydown', startSound);
+        voices?.stop();
         io.detach();
         run.dispose();
       };
@@ -206,30 +238,49 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] items-start">
       <section>
-        <div className="relative aspect-video w-full overflow-hidden rounded-sm border border-[var(--border-color)] bg-[#0b0b0a]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-sm border border-[var(--border-color)] bg-[var(--nx-ground)]">
           <canvas
             ref={canvasRef}
             tabIndex={0}
             aria-label="Spirit render surface"
-            className="block w-full h-full outline-none focus-visible:shadow-[inset_0_0_0_1px_#e8c25a] cursor-grab touch-none"
+            className="block w-full h-full outline-none focus-visible:shadow-[inset_0_0_0_1px_transparent] cursor-grab touch-none"
           />
           {hud && (
-            <span className="absolute left-3 top-2 font-mono text-[11px] text-[#b9a06c] pointer-events-none">
+            <span className="absolute left-3 top-2 font-mono text-[11px] text-[#C9B37E] pointer-events-none">
               {hud.backend} · tick {hud.tick} · {hud.hash.slice(0, 12)}
             </span>
           )}
           {error && (
-            <div className="absolute inset-0 flex items-center justify-center p-6 bg-[#080808]/80 text-center text-[#f08a78]" data-testid="player-error">
+            <div className="absolute inset-0 flex items-center justify-center p-6 bg-[rgb(var(--nx-ground-rgb)/0.8)] text-center text-[var(--nx-err)]" data-testid="player-error">
               {error}
             </div>
           )}
         </div>
+        {keypad && (
+          <div className="mt-3 flex flex-col gap-2" data-testid="play-keypad">
+            {keypad.map((row, r) => (
+              <div key={r} className="flex flex-wrap gap-2">
+                {row.map((b) => (
+                  <button
+                    key={b.code}
+                    type="button"
+                    data-usage={b.usage}
+                    onClick={() => tapRef.current?.(b.usage)}
+                    className="min-h-[44px] px-3 rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)] font-mono text-sm text-[var(--text-primary)] hover:border-[var(--nx-accent)]"
+                  >
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
         <p className="mt-3 text-[var(--text-muted)] text-base">
           Click the view to focus it, then use the keyboard, pointer and wheel. Every event becomes an InputEvent v1 record in the
           Spirit's <code className="font-mono text-sm">host_input_poll</code> queue.
         </p>
         <div className="mt-4 rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/80 p-4">
-          <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#b9a06c] mb-2">Log</h3>
+          <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[var(--nx-accent)] mb-2">Log</h3>
           <div className="font-mono text-xs text-[var(--text-secondary)] max-h-44 overflow-auto space-y-0.5">
             {log.map((l, i) => (
               <div key={i}>{l}</div>
@@ -245,12 +296,15 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
             <Stat k="fps" v={hud?.fps ? hud.fps.toFixed(0) : '-'} />
           </div>
           <Kv k="state hash">
-            <span className="font-mono text-xs text-[#f4d77c] break-all" data-testid="play-hash">
+            <span className="font-mono text-xs text-[var(--nx-accent)] break-all" data-testid="play-hash">
               {hud?.hash ?? '-'}
             </span>
           </Kv>
           <Kv k="loop">guest-driven: frame() per display frame; the Spirit runs {manifest.world?.fixed_hz ?? 60} Hz itself</Kv>
           <Kv k="input">{hud?.input ?? '-'}</Kv>
+          <Kv k="sound">
+            <span data-testid="play-sound">{sound}</span>
+          </Kv>
         </Panel>
 
         <Panel title="Renderer">
@@ -294,7 +348,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
               {(hud?.caps ?? []).map(([name, st]) => (
                 <tr key={name}>
                   <td className="py-0.5 text-[var(--text-secondary)]">{name}</td>
-                  <td className={`py-0.5 text-right font-mono text-xs ${st === 'GRANTED' ? 'text-[#9fd89f]' : st === 'DENIED' || st === 'UNAVAILABLE' ? 'text-[#f08a78]' : 'text-[var(--text-muted)]'}`}>
+                  <td className={`py-0.5 text-right font-mono text-xs ${st === 'GRANTED' ? 'text-[var(--nx-ok)]' : st === 'DENIED' || st === 'UNAVAILABLE' ? 'text-[var(--nx-err)]' : 'text-[var(--text-muted)]'}`}>
                     {st}
                   </td>
                 </tr>
@@ -326,7 +380,7 @@ export function WorldPlayer({ wasm, wasmSha256, manifest }: { wasm: Uint8Array; 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/85 backdrop-blur-sm p-4">
-      <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[#b9a06c] mb-3">{title}</h3>
+      <h3 className="font-display text-sm tracking-[0.2em] uppercase text-[var(--nx-accent)] mb-3">{title}</h3>
       {children}
     </section>
   );
@@ -336,7 +390,7 @@ function Stat({ k, v, id }: { k: string; v: string; id?: string }) {
   return (
     <div className="flex flex-col">
       <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)]">{k}</span>
-      <span className="font-display text-3xl text-[#e8c25a] leading-none" data-testid={id}>
+      <span className="font-display text-3xl text-[var(--nx-accent)] leading-none" data-testid={id}>
         {v}
       </span>
     </div>

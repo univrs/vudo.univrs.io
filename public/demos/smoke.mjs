@@ -25,7 +25,9 @@
 // and state hash with a GPU backend rendering. The `vudo-serve` page is the
 // real server: a world-template project with the vendored cube.wasm as its
 // build output, served by the `vudo` binary from $VUDO_BIN or
-// vudo/target/{debug,release}/vudo. Without a binary that page is skipped
+// vudo/target/{debug,release}/vudo. `vudo-serve-dol` is the same server on
+// the vendored hello-dol.wasm, a DOL-only world with no time-travel exports,
+// which the player must play without them. Without a binary these are skipped
 // (SMOKE_REQUIRE_VUDO=1 makes that a failure).
 //
 // Playwright: `playwright` or `playwright-core` from demos/node_modules
@@ -36,7 +38,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
 import { DEMOS_DIR, demoDirs, loadDemo } from './build-catalog.mjs';
@@ -93,9 +95,11 @@ function serve() {
 
 /**
  * `vudo serve` on a world-template project whose build output is the
- * vendored cube.wasm. @returns {Promise<{url:string, close:() => void}|string>} a reason string when skipped
+ * vendored cube.wasm, or with `dol` the vendored hello-dol.wasm: a DOL-only
+ * world that exports the core contract and no time-travel exports.
+ * @param {boolean} [dol] @returns {Promise<{url:string, close:() => void}|string>} a reason string when skipped
  */
-async function vudoServe() {
+async function vudoServe(dol = false) {
   const root = join(DEMOS_DIR, '..');
   const bins = process.env.VUDO_BIN ? [process.env.VUDO_BIN]
     : ['debug', 'release'].map((p) => join(root, 'vudo/target', p, 'vudo')).filter((b) => existsSync(b)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
@@ -107,7 +111,11 @@ async function vudoServe() {
   const made = spawnSync(bin, ['new', 'served-world', '--template', 'world'], { cwd: tmp, env, encoding: 'utf8' });
   if (made.status !== 0) throw new Error(`vudo new failed: ${made.stderr}`);
   const proj = join(tmp, 'served-world');
-  copyFileSync(join(DEMOS_DIR, 'cube/vendor/cube.wasm'), join(proj, 'served-world.wasm'));
+  copyFileSync(join(DEMOS_DIR, dol ? 'godseye/vendor/hello.wasm' : 'cube/vendor/cube.wasm'), join(proj, 'served-world.wasm'));
+  if (dol) {
+    const golden = readFileSync(join(DEMOS_DIR, 'godseye/vendor/hello_ticks_600_state_hash.hex'), 'utf8').trim();
+    writeFileSync(join(proj, 'vudo.toml'), `[build]\ntrack = "rust"\noutput = "served-world.wasm"\n\n[[test.golden]]\nname = "idle-600-ticks"\nticks = 600\ntick = 600\nstate_hash = "${golden}"\n`);
+  }
   const child = spawn(bin, ['serve', '--port', '0'], { cwd: proj, env, stdio: ['ignore', 'pipe', 'inherit'] });
   const url = await new Promise((ok, fail) => {
     let out = '';
@@ -137,16 +145,17 @@ for (const dir of demoDirs()) {
   if (!meta || errors.length) { pages.push({ name: dir, url: '' }); continue; }
   pages.push({ name: dir, url: `${srv.url}${dir}/${meta.entry}?backend=webgl2` });
 }
-/** @type {{url:string, close:() => void}|null} */
-let served = null;
-if (!only.length || only.includes('vudo-serve')) {
-  const v = await vudoServe();
+/** @type {{url:string, close:() => void}[]} */
+const served = [];
+for (const [name, dol] of /** @type {[string, boolean][]} */ ([['vudo-serve', false], ['vudo-serve-dol', true]])) {
+  if (only.length && !only.includes(name)) continue;
+  const v = await vudoServe(dol);
   if (typeof v === 'string') {
-    console.log(`SKIP  vudo-serve: ${v}`);
-    if (process.env.SMOKE_REQUIRE_VUDO === '1') pages.push({ name: 'vudo-serve', url: '' });
+    console.log(`SKIP  ${name}: ${v}`);
+    if (process.env.SMOKE_REQUIRE_VUDO === '1') pages.push({ name, url: '' });
   } else {
-    served = v;
-    pages.push({ name: 'vudo-serve', url: `${v.url}?backend=webgl2` });
+    served.push(v);
+    pages.push({ name, url: `${v.url}?backend=webgl2` });
   }
 }
 
@@ -156,7 +165,7 @@ for (const pg of pages.filter((p) => !only.length || only.includes(p.name))) {
   /** @type {string[]} */
   const problems = [];
   if (!pg.url) {
-    results.push({ name: pg.name, ok: false, badges: '-', problems: [pg.name === 'vudo-serve' ? 'no vudo binary (SMOKE_REQUIRE_VUDO=1)' : 'invalid or missing demo.json (see build-catalog --check)'] });
+    results.push({ name: pg.name, ok: false, badges: '-', problems: [pg.name.startsWith('vudo-serve') ? 'no vudo binary (SMOKE_REQUIRE_VUDO=1)' : 'invalid or missing demo.json (see build-catalog --check)'] });
     continue;
   }
   const pageT0 = Date.now();
@@ -272,7 +281,8 @@ if (!only.length || only.includes('godseye-worlds')) {
     { id: 'hello-dol', golden: 'vendor/hello_ticks_600_state_hash.hex', tick: 600, session: 'ticks', nexus: 'match' },
   ];
   // "matches nexus" only if a recorded run is for the vendored wasm; an
-  // older build's run stays as history ("no node run for this build yet").
+  // older build's run with the same hash shows as "other-wasm", any other
+  // as history ("no node run for this build yet").
   const nx = JSON.parse(readFileSync(join(DEMOS_DIR, 'godseye/nexus-runs.json'), 'utf8'));
   // The same holds for every world: expect "match" exactly when a run of its
   // vendored wasm in that session is recorded.
@@ -280,13 +290,20 @@ if (!only.length || only.includes('godseye-worlds')) {
   for (const w of WORLDS) {
     const sha = createHash('sha256').update(readFileSync(join(DEMOS_DIR, 'godseye/vendor', wasmOf[/** @type {'orrery'|'cube'|'hello-dol'} */ (w.id)]))).digest('hex');
     const session = w.session === 'oracle' ? 'scripted' : 'ticks';
-    if (nx.runs.some((/** @type {any} */ r) => r.world === w.id && r.session === session && r.wasm_sha256 === sha)) w.nexus = 'match';
-    else if (w.nexus === 'match') w.nexus = 'none';
+    const golden = readFileSync(join(DEMOS_DIR, 'godseye', w.golden), 'utf8').trim();
+    const runs = nx.runs.filter((/** @type {any} */ r) => r.world === w.id && r.session === session);
+    if (runs.some((/** @type {any} */ r) => r.wasm_sha256 === sha)) w.nexus = 'match';
+    // A run of another build that reached the same hash at the same tick
+    // shows as "same hash, other wasm build" (oracle.js `other-wasm`).
+    else if (runs.some((/** @type {any} */ r) => r.tick === w.tick && r.state_hash === golden)) w.nexus = 'other-wasm';
+    else w.nexus = 'none';
   }
   /** @type {string[]} */
   const problems = [];
   const t0 = Date.now();
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+  // A small window: CI draws every frame in software, and at 1280x900 the
+  // orrery alone could pass its 300 s limit. Hashes don't depend on the size.
+  const ctx = await browser.newContext({ viewport: { width: 640, height: 480 }, colorScheme: 'dark' });
   await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
     const s = document.createElement('style');
     s.textContent = '.grain-overlay{display:none!important}';
@@ -342,7 +359,7 @@ if (!only.length || only.includes('godseye-worlds')) {
 
 await browser.close();
 srv.close();
-served?.close();
+for (const v of served) v.close();
 
 const w = Math.max(...results.map((r) => r.name.length));
 console.log(`\n${'page'.padEnd(w)}  result  badges`);

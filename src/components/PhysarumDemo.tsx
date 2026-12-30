@@ -16,9 +16,6 @@ import React, {
 } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 
 import type {
     Plasmodium,
@@ -102,16 +99,12 @@ const nodeFragmentShader = `
   varying vec3 vPosition;
 
   void main() {
-    // Fresnel effect for glow
+    // Flat shading: a lighter rim and a gentle pulse, no glow
     vec3 viewDir = normalize(cameraPosition - vPosition);
-    float fresnel = pow(1.0 - dot(viewDir, vNormal), 3.0);
+    float rim = pow(1.0 - abs(dot(viewDir, vNormal)), 3.0);
+    float pulse = 0.06 * sin(uPulse);
 
-    // Pulsing glow
-    float pulse = 0.7 + 0.3 * sin(uPulse);
-
-    vec3 glowColor = uColor * uIntensity * (0.5 + fresnel * 0.5) * pulse;
-
-    gl_FragColor = vec4(glowColor, 0.9);
+    gl_FragColor = vec4(mix(uColor, vec3(0.973, 0.969, 0.949), clamp(rim * 0.35 + pulse, 0.0, 1.0)), 1.0);
   }
 `;
 
@@ -143,13 +136,13 @@ const tubeFragmentShader = `
     // Color based on flow intensity
     vec3 color = mix(uColorLow, uColorHigh, vFlowIntensity);
 
-    // Add flow animation
-    color += vec3(0.2, 0.15, 0.05) * flowPulse * vFlowIntensity;
+    // Flow animation: lighter bands travel along the tube
+    color = mix(color, vec3(0.973, 0.969, 0.949), 0.35 * flowPulse);
 
-    // Fade at edges
+    // Fade at the ends
     float edgeFade = smoothstep(0.0, 0.2, vUv.y) * smoothstep(1.0, 0.8, vUv.y);
 
-    gl_FragColor = vec4(color * edgeFade, 0.8);
+    gl_FragColor = vec4(color, 0.9 * edgeFade);
   }
 `;
 
@@ -167,7 +160,6 @@ export const PhysarumDemo: React.FC<PhysarumDemoProps> = ({
     const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
     const sceneRef = useRef<THREE.Scene | null>(null);
     const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-    const composerRef = useRef<EffectComposer | null>(null);
     const controlsRef = useRef<OrbitControls | null>(null);
     const animationRef = useRef<number>(0);
 
@@ -255,25 +247,8 @@ export const PhysarumDemo: React.FC<PhysarumDemoProps> = ({
             renderer.setPixelRatio(
                 Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2),
             );
-            renderer.toneMapping = THREE.ReinhardToneMapping;
-            renderer.toneMappingExposure = 1.5;
             container.appendChild(renderer.domElement);
             rendererRef.current = renderer;
-
-            // Post-processing (bloom) - skip on mobile for performance
-            if (!isMobile) {
-                const composer = new EffectComposer(renderer);
-                composer.addPass(new RenderPass(scene, camera));
-
-                const bloomPass = new UnrealBloomPass(
-                    new THREE.Vector2(width, height),
-                    vizConfig.bloomStrength,
-                    vizConfig.bloomRadius,
-                    vizConfig.bloomThreshold,
-                );
-                composer.addPass(bloomPass);
-                composerRef.current = composer;
-            }
 
             // Controls
             const controls = new OrbitControls(camera, renderer.domElement);
@@ -284,7 +259,7 @@ export const PhysarumDemo: React.FC<PhysarumDemoProps> = ({
             controlsRef.current = controls;
 
             // Ambient light
-            const ambientLight = new THREE.AmbientLight(0x404040, 0.5);
+            const ambientLight = new THREE.AmbientLight(0x6B7280, 0.5);
             scene.add(ambientLight);
 
             // Point light at center
@@ -336,9 +311,6 @@ export const PhysarumDemo: React.FC<PhysarumDemoProps> = ({
                 camera.updateProjectionMatrix();
 
                 renderer.setSize(newWidth, newHeight);
-                if (composerRef.current) {
-                    composerRef.current.setSize(newWidth, newHeight);
-                }
             };
 
             window.addEventListener("resize", handleResize);
@@ -592,49 +564,6 @@ export const PhysarumDemo: React.FC<PhysarumDemoProps> = ({
     }, [isRunning]);
 
     // ─────────────────────────────────────────────────────────────────────────
-    // ANIMATION LOOP (legacy - kept for reference but not used)
-    // ─────────────────────────────────────────────────────────────────────────
-
-    const animate = useCallback(() => {
-        animationRef.current = requestAnimationFrame(animate);
-
-        const controls = controlsRef.current;
-        const composer = composerRef.current;
-
-        if (controls) controls.update();
-
-        // Update simulation
-        if (isRunning && plasmodiumRef.current) {
-            let plasmodium = plasmodiumRef.current;
-
-            // Apply dynamic gradient changes for migration scenario
-            if (config.scenario === "migration" && config.dynamicGradients) {
-                plasmodium = updateGradientsMigration(plasmodium);
-            }
-
-            // Step simulation
-            plasmodium = step(plasmodium);
-            plasmodiumRef.current = plasmodium;
-
-            // Sync visualization
-            syncVisualization(plasmodium);
-
-            // Update metrics
-            const newMetrics = computeMetrics(plasmodium);
-            setMetrics(newMetrics);
-            if (onMetricsUpdate) {
-                onMetricsUpdate(newMetrics);
-            }
-        }
-
-        timeRef.current += 0.016;
-
-        if (composer) {
-            composer.render();
-        }
-    }, [isRunning, config.scenario, config.dynamicGradients]);
-
-    // ─────────────────────────────────────────────────────────────────────────
     // INITIALIZATION (runs once on mount)
     // ─────────────────────────────────────────────────────────────────────────
 
@@ -654,7 +583,6 @@ export const PhysarumDemo: React.FC<PhysarumDemoProps> = ({
             animationRef.current = requestAnimationFrame(runAnimation);
 
             const controls = controlsRef.current;
-            const composer = composerRef.current;
 
             if (controls) controls.update();
 
@@ -682,10 +610,7 @@ export const PhysarumDemo: React.FC<PhysarumDemoProps> = ({
 
             timeRef.current += 0.016;
 
-            // Render - use composer if available (desktop), otherwise direct render (mobile)
-            if (composerRef.current) {
-                composerRef.current.render();
-            } else if (
+            if (
                 rendererRef.current &&
                 sceneRef.current &&
                 cameraRef.current

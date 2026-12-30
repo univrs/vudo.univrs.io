@@ -305,7 +305,7 @@ export function Editor() {
               {nodeId && (
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-[var(--text-muted)] font-mono">node:</span>
-                  <span className="text-xs text-[var(--glow-green)]/60 font-mono" title={nodeId}>
+                  <span className="text-xs text-[var(--glow-green)] font-mono" title={nodeId}>
                     {nodeId.slice(0, 8)}...{nodeId.slice(-4)}
                   </span>
                 </div>

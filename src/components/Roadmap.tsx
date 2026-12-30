@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { VevePattern } from "./VevePattern";
+import { DOL_VERSION } from "../lib/dol-version";
 
 interface Milestone {
     quarter: string;
@@ -21,7 +22,7 @@ const roadmapData: YearData[] = [
         year: 1,
         name: "GENESIS",
         tagline: "The language that writes itself",
-        color: "#e8c25a",
+        color: "var(--nx-accent)",
         milestones: [
             {
                 quarter: "Q1",
@@ -53,7 +54,7 @@ const roadmapData: YearData[] = [
         year: 2,
         name: "MANIFESTATION",
         tagline: "The machine that runs Spirits",
-        color: "#b9a06c",
+        color: "var(--nx-accent)",
         milestones: [
             {
                 quarter: "Q1",
@@ -70,7 +71,7 @@ const roadmapData: YearData[] = [
             {
                 quarter: "Q3",
                 title: "DOL → WASM Compiler",
-                description: "DOL 0.8.3: DOL-compiled Spirits call the 16-function VUDO host ABI and run in the VUDO VM; next: type enforcement + wider language coverage",
+                description: `DOL ${DOL_VERSION}: DOL-compiled Spirits call the 16-function VUDO host ABI and run in the VUDO VM; next: type enforcement + wider language coverage`,
                 status: "current",
             },
             {
@@ -85,7 +86,7 @@ const roadmapData: YearData[] = [
         year: 3,
         name: "EMERGENCE",
         tagline: "The garden that grows itself",
-        color: "#f4d77c",
+        color: "var(--nx-accent)",
         milestones: [
             {
                 quarter: "Q1",
@@ -131,22 +132,22 @@ function MilestoneCard({
     return (
         <motion.div
             className="relative pl-8 pb-8 last:pb-0"
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
         >
-            <div className="absolute left-[11px] top-6 bottom-0 w-px bg-white/10" />
+            <div className="absolute left-[11px] top-6 bottom-0 w-px bg-[var(--bg-hover)]" />
 
             <div
                 className="absolute left-0 top-1.5 w-6 h-6 rounded-full border-2 flex items-center justify-center"
                 style={{
-                    borderColor: isActive ? color : "rgba(255,255,255,0.2)",
+                    borderColor: isActive ? color : "rgb(var(--nx-champagne-rgb) / 0.2)",
                     backgroundColor: isComplete ? color : isCurrent ? color + "20" : "transparent",
                 }}
             >
                 {isComplete && (
-                    <svg className="w-3 h-3 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <svg className="w-3 h-3 text-[var(--nx-ground)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                 )}
@@ -160,15 +161,15 @@ function MilestoneCard({
                 )}
             </div>
 
-            <div className={isActive ? "opacity-100" : "opacity-60"}>
+            <div>
                 <span
                     className="text-xs tracking-wider uppercase"
-                    style={{ color }}
+                    style={{ color: color }}
                 >
                     {milestone.quarter} {isComplete && "✓"}
                 </span>
-                <h4 className="text-lg text-white mt-1">{milestone.title}</h4>
-                <p className="text-sm text-white/50 mt-1">
+                <h4 className="text-lg text-[var(--text-primary)] mt-1">{milestone.title}</h4>
+                <p className="text-sm text-[var(--text-muted)] mt-1">
                     {milestone.description}
                 </p>
             </div>
@@ -186,7 +187,7 @@ function YearSection({ data, index }: { data: YearData; index: number }) {
     return (
         <motion.div
             className="relative"
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: index * 0.2 }}
@@ -205,7 +206,7 @@ function YearSection({ data, index }: { data: YearData; index: number }) {
                     >
                         YEAR {data.year}: {data.name}
                     </h3>
-                    <p className="text-white/50 italic mt-1">
+                    <p className="text-[var(--text-muted)] italic mt-1">
                         &quot;{data.tagline}&quot;
                     </p>
                 </div>
@@ -231,14 +232,14 @@ export function Roadmap() {
             <div className="max-w-4xl mx-auto">
                 <motion.div
                     className="text-center mb-20"
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-sm tracking-[0.3em] uppercase text-[#f4d77c]/80 mb-4">
+                    <h2 className="text-sm tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-4">
                         The Path to Imaginarium
                     </h2>
-                    <p className="text-3xl md:text-4xl text-white/90 font-light">
+                    <p className="text-3xl md:text-4xl text-[var(--text-primary)] font-light">
                         Three years from seed to garden
                     </p>
                 </motion.div>
@@ -255,7 +256,7 @@ export function Roadmap() {
 
                 <motion.div
                     className="mt-20 text-center"
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 1, delay: 0.5 }}
@@ -263,11 +264,11 @@ export function Roadmap() {
                     <VevePattern
                         type="loa"
                         size={100}
-                        color="#f4d77c"
+                        color="var(--nx-accent)"
                         className="mx-auto mb-6"
                         delay={1}
                     />
-                    <p className="text-xl text-white/60 italic">
+                    <p className="text-xl text-[var(--text-muted)] italic">
                         &quot;Systems designed to evolve and adapt to
                         change.&quot;
                     </p>

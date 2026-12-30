@@ -42,6 +42,7 @@ for (const [name, args] of [
   ['play verifier unit tests (tests/play-verify)', ['--test', join(root, 'tests/play-verify/verify.test.mjs')]],
   ['DOL browser build (scripts/check-dol-wasm.mjs)', [join(root, 'scripts/check-dol-wasm.mjs')]],
   ['DOL examples compile (tests/dol-examples)', ['--test', join(root, 'tests/dol-examples/compile.test.mjs')]],
+  ['DOL worlds compile as the dol CLI does (tests/dol-world)', ['--test', join(root, 'tests/dol-world/compile-world.test.mjs'), join(root, 'tests/dol-world/capabilities.test.mjs')]],
 ]) {
   try {
     execFileSync(process.execPath, args, { stdio: ['ignore', 'pipe', 'inherit'] });
@@ -103,8 +104,11 @@ const spa = async (page) => {
   if (!(await page.$('#root > *'))) throw new Error('SPA did not render');
 };
 
-// The compiler label names the DOL release the loaded wasm reports.
-const dolPin = readFileSync(join(root, 'packages/dol-wasm/Cargo.toml'), 'utf8').match(/^dol = \{ version = "=([^"]+)"/m)[1];
+// The compiler label names the DOL version the loaded wasm reports, which
+// build.rs takes from the dol package in Cargo.lock (dol is pinned by git rev).
+const dolPin = readFileSync(join(root, 'packages/dol-wasm/Cargo.lock'), 'utf8')
+  .split('[[package]]').find((p) => /^name = "dol"$/m.test(p))?.match(/^version = "([^"]+)"/m)?.[1];
+if (!dolPin) throw new Error('packages/dol-wasm/Cargo.lock has no dol package');
 const dolLabel = async (page) => {
   await spa(page);
   const want = `DOL ${dolPin} (browser build)`;
@@ -153,6 +157,17 @@ try {
       }
       if (!html.includes('href="/demos/game-of-life"')) throw new Error('/demos has no Game of Life card');
       if (!html.includes('href="/play"')) throw new Error('/demos has no "Play a published Spirit" link');
+      // The principle rooms: played from nexus through /play, never as static
+      // /demos/principle-* pages, each with its DOL source at a pinned commit.
+      const ROOM_AUTHOR = '126a7b4e7c4594d3d50068dabf8448e53b7c2076ba6dd114fcd06892ea0b948c';
+      for (const [room, dol] of [['principle_zero', 'zero_change.dol'], ['principle_one', 'one_principe_lorenz.dol']]) {
+        if (!html.includes(`href="/play/${ROOM_AUTHOR}/${room}@0.1.0"`)) throw new Error(`/demos has no card playing ${room} from nexus`);
+        if (!html.includes(`href="https://github.com/univrs/dol/blob/9163e40c7d5009de71cb2762ccfbd9d6eb7599e5/examples/${dol}"`)) throw new Error(`/demos has no Read the DOL link for ${room}`);
+      }
+      if (!html.includes(`href="/play/${ROOM_AUTHOR}/orrery_choir@0.1.0"`)) throw new Error('/demos has no card playing orrery_choir from nexus');
+      if (!html.includes('href="https://github.com/univrs/dol/blob/821ac81a/worlds/apps/orrery_choir.dol"')) throw new Error('/demos has no Read the DOL link for orrery_choir');
+      if (/href="\/demos\/(principle-|orrery-choir)/.test(html)) throw new Error('/demos links a static principle page');
+      if ((await page.$$('[data-testid="demo-source"]')).length !== 3) throw new Error('expected 3 Read the DOL links');
       const badges = await page.$$eval('main a span.uppercase', (s) => s.map((x) => x.textContent?.trim()));
       if (badges.includes('fail')) throw new Error('a demo badge reads fail');
       if (badges.includes('...')) throw new Error('a demo badge never resolved');
@@ -177,6 +192,43 @@ try {
   }
 
   await playChecks();
+
+  // /play/editor: compile the example in the browser and play it. The bytes
+  // must be the dol CLI's at the pinned rev (tests/dol-world/fixtures), the
+  // grant the checklist's own permit clause, and the world must tick; a
+  // source that does not compile shows its error, and nothing plays.
+  const want = JSON.parse(readFileSync(join(root, 'tests/dol-world/fixtures/expected.json'), 'utf8')).worlds['checklist.dol'];
+  await visit('/play/editor', {
+    settle: 500,
+    assert: async (page) => {
+      await page.click('[data-testid="editor-compile"]');
+      const ok = await page.waitForSelector('[data-testid="editor-ok"]', { timeout: 30000 });
+      const sha = await ok.getAttribute('data-sha256');
+      if (sha !== want.sha256) throw new Error(`browser compile gave ${sha}, the dol CLI ${want.sha256}`);
+      const text = (await ok.textContent()) ?? '';
+      if (!/grants world_input, world_render, world_time \(from its permit clause/.test(text)) throw new Error(`unexpected grant: ${text}`);
+      const tick = async () => Number(((await page.textContent('[data-testid="play-tick"]', { timeout: 15000 })) ?? '').replace(/\D/g, ''));
+      await page.waitForSelector('[data-testid="play-tick"], [data-testid="player-error"]', { timeout: 15000 });
+      if (await page.$('[data-testid="player-error"]')) throw new Error(`player error: ${await page.textContent('[data-testid="player-error"]')}`);
+      const t1 = await tick();
+      await page.waitForTimeout(1200);
+      const t2 = await tick();
+      if (!(t2 > t1)) throw new Error(`the compiled world is not ticking (${t1} -> ${t2})`);
+      console.log(`     /play/editor: checklist ${sha.slice(0, 12)}… (= dol CLI), tick ${t2}`);
+
+      await page.fill('[data-testid="editor-source"]', 'use ui.nowhere.{ x }\n\nfun main() -> i64 { return 0 }\n');
+      await page.click('[data-testid="editor-compile"]');
+      await page.waitForSelector('[data-testid="editor-error"]', { timeout: 15000 });
+      if (await page.$('[data-testid="editor-ok"]')) throw new Error('a failed compile still shows a world');
+      if (await page.$('[data-testid="play-tick"]')) throw new Error('a failed compile still plays the previous world');
+    },
+  });
+  await visit('/play', {
+    settle: 500,
+    assert: async (page) => {
+      if (!(await page.$('[data-testid="play-editor-link"][href="/play/editor"]'))) throw new Error('/play does not link the editor');
+    },
+  });
 } finally {
   await browser.close();
   await mock?.close();
@@ -215,6 +267,28 @@ async function playChecks() {
     if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
     console.log(`     ${name}: verified (${c.length} checks), tick ${t2}, backend ${await page.textContent('[data-testid="play-backend"]')}, golden ${golden.slice(0, 8)}… @ 634`);
   };
+  /**
+   * A principle room (univrs/vudo#55): verified, and it keeps ticking. Its
+   * commit loop calls host_rule_check for every dol_rule.* export, so a
+   * shared host without it fails to link and shows a player error.
+   */
+  const roomPlays = (name) => async (page) => {
+    await spa(page);
+    if ((await badge(page)) !== 'true') throw new Error(`badge is not verified: ${await checks(page)}`);
+    const c = await checks(page);
+    if (c.some((x) => x.endsWith('=false'))) throw new Error(`failed checks: ${c}`);
+    const tick = async () => Number(((await page.textContent('[data-testid="play-tick"]', { timeout: 15000 })) ?? '').replace(/\D/g, ''));
+    await page.waitForSelector('[data-testid="play-tick"], [data-testid="player-error"]', { timeout: 15000 });
+    if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
+    const t1 = await tick();
+    await page.waitForTimeout(1500);
+    const t2 = await tick();
+    if (!(t2 > t1 && t2 > 30)) throw new Error(`not ticking (${t1} -> ${t2})`);
+    if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
+    const hash = await page.textContent('[data-testid="play-hash"]');
+    if (!/^[0-9a-f]{64}$/.test(hash)) throw new Error(`no live state hash: ${hash}`);
+    console.log(`     ${name}: verified (${c.length} checks), tick ${t2}, backend ${await page.textContent('[data-testid="play-backend"]')}`);
+  };
   const refused = (why) => async (page) => {
     await spa(page);
     const v = await badge(page);
@@ -238,6 +312,34 @@ async function playChecks() {
       await page.reload({ waitUntil: 'load' });
       if ((await badge(page)) !== 'true') throw new Error('not verified after reload');
       if (mock.counts.resolve - before !== 1) throw new Error(`resolve was not cached: ${mock.counts.resolve - before} requests`);
+    },
+  });
+  for (const room of mock.rooms) await visit(`/play/${room.name}${q}`, { settle: 500, assert: roomPlays(room.name.split('/')[1]) });
+  // On-screen keys (phones): the Orrery Choir's acts are key presses. Its pad
+  // sends the room page's HID codes; a tap reaches the guest's input queue
+  // and the world keeps ticking. A world without a pad shows none.
+  const choir = mock.rooms.find((r) => r.name.endsWith('/orrery_choir@0.1.0'));
+  await visit(`/play/${choir.name}${q}`, {
+    settle: 500,
+    assert: async (page) => {
+      await roomPlays('orrery_choir keypad')(page);
+      const usages = await page.$$eval('[data-testid="play-keypad"] button', (b) => b.map((x) => Number(x.getAttribute('data-usage'))));
+      const want = [0x51, 0x52, 0x50, 0x4f, 0x11, 0x2c, 0x0b, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25];
+      if (JSON.stringify(usages) !== JSON.stringify(want)) throw new Error(`keypad sends ${usages}, not ${want}`);
+      const before = Number(((await page.textContent('[data-testid="play-tick"]')) ?? '').replace(/\D/g, ''));
+      for (const label of ['Excite', '+ Bass', 'Heart']) await page.getByRole('button', { name: label, exact: true }).click();
+      await page.waitForTimeout(1000);
+      if (await page.$('[data-testid="player-error"]')) throw new Error(await page.textContent('[data-testid="player-error"]'));
+      const after = Number(((await page.textContent('[data-testid="play-tick"]')) ?? '').replace(/\D/g, ''));
+      if (!(after > before)) throw new Error(`stopped ticking after taps (${before} -> ${after})`);
+      console.log(`     orrery_choir: keypad ${usages.length} keys, 3 taps, tick ${before} -> ${after}`);
+    },
+  });
+  await visit(`/play/${mock.world.name}${q}`, {
+    settle: 500,
+    assert: async (page) => {
+      await page.waitForSelector('[data-testid="play-tick"]', { timeout: 15000 });
+      if (await page.$('[data-testid="play-keypad"]')) throw new Error('the cube got a keypad');
     },
   });
   await visit(`/play/${mock.tampered}${q}`, { settle: 500, assert: refused('unverified') });

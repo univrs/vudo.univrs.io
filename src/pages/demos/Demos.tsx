@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MyceliumBackground } from '../../components/MyceliumBackground';
 import { VevePattern } from '../../components/VevePattern';
 import { loadDemos, loadStatuses, type Demo, type DemoStatus, type DemosData } from '../../lib/demos';
 
@@ -55,19 +54,19 @@ function Preview({ demo }: { demo: Demo }) {
   }
   const veve = VEVES[hashId(demo.id) % VEVES.length];
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,194,90,0.10),transparent_65%),linear-gradient(160deg,#12110c,#080808_60%,#0b1414)]">
+    <div className="absolute inset-0 bg-[var(--bg-hover)]">
       <div
         className="absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(232,194,90,1) 1px, transparent 1px), linear-gradient(90deg, rgba(232,194,90,1) 1px, transparent 1px)',
+            'linear-gradient(var(--nx-accent) 1px, transparent 1px), linear-gradient(90deg, var(--nx-accent) 1px, transparent 1px)',
           backgroundSize: '32px 32px',
         }}
       />
       <div className="absolute inset-0 flex items-center justify-center opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
-        <VevePattern type={veve} size={96} color="#e8c25a" strokeWidth={1.2} animated={false} />
+        <VevePattern type={veve} size={96} color="var(--nx-accent)" strokeWidth={1.2} animated={false} />
       </div>
-      <span className="absolute left-4 bottom-3 font-mono text-[11px] tracking-[0.2em] uppercase text-[#b9a06c]/70">
+      <span className="absolute left-4 bottom-3 font-mono text-[11px] tracking-[0.2em] uppercase text-[var(--nx-accent)]">
         {demo.id}
       </span>
     </div>
@@ -90,13 +89,13 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
     <>
       <div className="relative aspect-[16/9] overflow-hidden border-b border-[var(--border-color)]">
         <Preview demo={demo} />
-        <span className="absolute right-3 top-3 px-2 py-1 rounded-sm bg-[#080808]/70 backdrop-blur-sm text-[11px] tracking-[0.15em] uppercase text-[#e8c25a] opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="absolute right-3 top-3 px-2 py-1 rounded-sm bg-[rgb(var(--nx-ground-rgb)/0.7)] backdrop-blur-sm text-[11px] tracking-[0.15em] uppercase text-[var(--nx-accent)] opacity-0 group-hover:opacity-100 transition-opacity">
           Open →
         </span>
       </div>
       <div className="flex flex-col gap-4 p-5 md:p-6 flex-1">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="font-display text-xl md:text-2xl text-[var(--text-primary)] group-hover:text-[#e8c25a] transition-colors">
+          <h2 className="font-display text-xl md:text-2xl text-[var(--text-primary)] group-hover:text-[var(--nx-accent)] transition-colors">
             {demo.title}
           </h2>
           <Badge status={demo.status} />
@@ -109,7 +108,7 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
         {demo.rfc.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {demo.rfc.map((r) => (
-              <span key={r} className="px-2 py-0.5 rounded-sm border border-[#e8c25a]/25 text-[11px] font-mono text-[#e8c25a]/90">
+              <span key={r} className="px-2 py-0.5 rounded-sm border border-[rgb(var(--nx-champagne-rgb)/0.25)] text-[11px] font-mono text-[var(--nx-accent)]">
                 {r}
               </span>
             ))}
@@ -118,7 +117,7 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
         {demo.tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {demo.tags.map((t) => (
-              <span key={t} className="px-2 py-0.5 rounded bg-white/5 text-[var(--text-muted)] text-xs">
+              <span key={t} className="px-2 py-0.5 rounded bg-[var(--bg-hover)] text-[var(--text-muted)] text-xs">
                 {t}
               </span>
             ))}
@@ -131,25 +130,37 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
               {demo.status.dateFromPin ? `as of pin · ${date}` : `ran ${date}`}
             </span>
           )}
-          {demo.runner && <span className="text-[var(--text-muted)]/70">node {demo.runner}</span>}
+          {demo.runner && <span className="text-[var(--text-muted)]">node {demo.runner}</span>}
         </div>
       </div>
     </>
   );
   const cls =
-    'group h-full flex flex-col overflow-hidden rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/90 backdrop-blur-sm hover:border-[#e8c25a]/50 hover:shadow-[0_0_30px_rgba(232,194,90,0.1)] transition-all duration-300';
+    'group h-full flex flex-col overflow-hidden rounded-sm border border-[var(--border-color)] bg-[var(--bg-surface)]/90 backdrop-blur-sm hover:border-[rgb(var(--nx-champagne-rgb)/0.5)] transition-all duration-300';
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
     >
-      {/* Static demos are full page loads (they live outside the SPA). */}
-      {demo.spa ? (
-        <Link to={demo.href} className={cls}>{body}</Link>
-      ) : (
-        <a href={demo.href} className={cls}>{body}</a>
-      )}
+      <div className="relative h-full">
+        {/* Static demos are full page loads (they live outside the SPA). */}
+        {demo.spa ? (
+          <Link to={demo.href} className={cls}>{body}</Link>
+        ) : (
+          <a href={demo.href} className={cls}>{body}</a>
+        )}
+        {/* A sibling of the card link, not inside it: links do not nest. */}
+        {demo.source && (
+          <a
+            href={demo.source.href}
+            data-testid="demo-source"
+            className="absolute right-5 md:right-6 bottom-5 md:bottom-6 font-mono leading-4 text-[11px] tracking-[0.12em] uppercase text-[var(--nx-accent)] hover:underline underline-offset-4"
+          >
+            {demo.source.label} →
+          </a>
+        )}
+      </div>
     </motion.div>
   );
 }
@@ -177,14 +188,12 @@ export function Demos() {
 
   return (
     <div className="relative min-h-screen text-[var(--text-primary)] antialiased">
-      <MyceliumBackground nodeCount={40} connectionProbability={0.2} />
-
       <main className="relative z-10 pt-20">
         <section className="max-w-6xl mx-auto px-6 pt-12 pb-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <p className="text-xs tracking-[0.3em] uppercase text-[#b9a06c]/80 mb-4">Primitive Spirits</p>
+          <motion.div initial={{ y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <p className="text-xs tracking-[0.3em] uppercase text-[var(--nx-accent)] mb-4">Primitive Spirits</p>
             <h1 className="font-display text-4xl md:text-6xl font-light text-[var(--text-primary)] mb-6">
-              The <span className="text-[#e8c25a]">Demos</span>
+              The <span className="text-[var(--nx-accent)]">Demos</span>
             </h1>
             <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-3xl leading-relaxed">
               Each demo is a primitive Spirit, running live in your browser on the VUDO host: the seed of the
@@ -194,14 +203,14 @@ export function Demos() {
             </p>
             <Link
               to="/play"
-              className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-[#e8c25a]/50 text-[#e8c25a] hover:bg-[#e8c25a]/10 tracking-[0.12em] uppercase text-sm transition-colors"
+              className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-[rgb(var(--nx-champagne-rgb)/0.5)] text-[var(--nx-accent)] hover:bg-[var(--border-color)] tracking-[0.12em] uppercase text-sm transition-colors"
             >
               Play a published Spirit →
             </Link>
             {pin && (
               <p className="mt-6 font-mono text-xs text-[var(--text-muted)]">
                 synced from{' '}
-                <a href={`${repoUrl}/tree/${pin.commit}/demos`} className="text-[#e8c25a]/80 hover:text-[#e8c25a]">
+                <a href={`${repoUrl}/tree/${pin.commit}/demos`} className="text-[var(--nx-accent)] hover:text-[var(--nx-accent)]">
                   univrs/vudo@{pin.commit.slice(0, 7)}
                 </a>{' '}
                 · {formatDate(pin.commit_date)}
@@ -213,7 +222,7 @@ export function Demos() {
         <section className="max-w-6xl mx-auto px-6 pb-24">
           {!data ? (
             <div className="flex justify-center py-24">
-              <div className="w-12 h-12 border-2 border-[#e8c25a]/30 border-t-[#e8c25a] rounded-full animate-spin" />
+              <div className="w-12 h-12 border-2 border-[rgb(var(--nx-champagne-rgb)/0.3)] border-t-[var(--nx-accent)] rounded-full animate-spin" />
             </div>
           ) : (
             <div className="grid md:grid-cols-2 gap-6 md:gap-8">

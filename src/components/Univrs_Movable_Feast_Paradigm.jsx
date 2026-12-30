@@ -93,7 +93,7 @@ const MovableFeastParadigm = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-[var(--text-primary)] p-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -112,7 +112,7 @@ const MovableFeastParadigm = () => {
               onClick={() => setActiveSection(item.key)}
               className={`px-4 py-2 rounded-lg transition-all duration-300 ${
                 activeSection === item.key
-                  ? 'bg-gradient-to-r from-cyan-500 to-purple-500 text-white shadow-lg shadow-purple-500/25'
+                  ? 'bg-gradient-to-r from-cyan-500 to-purple-500 text-[var(--text-primary)] shadow-lg shadow-purple-500/25'
                   : 'bg-slate-700/50 text-slate-300 hover:bg-slate-600/50'
               }`}
             >
@@ -190,7 +190,7 @@ const MovableFeastParadigm = () => {
                 </div>
                 <div className="bg-slate-900/50 rounded-lg p-4 border border-pink-500/20">
                   <div className="text-pink-400 mb-1">Univrs.io asks:</div>
-                  <div className="text-white font-semibold">"Did something emerge we couldn't have designed?"</div>
+                  <div className="text-[var(--text-primary)] font-semibold">"Did something emerge we couldn't have designed?"</div>
                 </div>
               </div>
             </div>

@@ -24,7 +24,7 @@ npm run deploy
 - **Vite** for build
 - **Tailwind CSS** for styling
 - **Framer Motion** for animations
-- **Three.js** + React Three Fiber for 3D mycelium background
+- **Three.js** + React Three Fiber for the Physarum simulation
 - **Cloudflare Pages** for hosting
 
 ## Structure
@@ -36,7 +36,6 @@ vudo-landing/
 ├── src/
 │   ├── components/
 │   │   ├── Hero.tsx         # Hero section with title
-│   │   ├── MyceliumBackground.tsx  # 3D procedural network
 │   │   ├── Roadmap.tsx      # 3-year timeline
 │   │   └── VevePattern.tsx  # Animated sacred geometry
 │   ├── App.tsx              # Main application
@@ -52,10 +51,16 @@ vudo-landing/
 
 ## Colors
 
-- Primary (VUDO Glow): `#00ff88`
-- Secondary (Mycelium): `#8b5cf6`
-- Accent (Veve Gold): `#fbbf24`
-- Background: `#0a0a0f`
+The Nexus palette, matching nexus.univrs.io (one theme, no background canvas):
+
+- Ground (ivory): `#F8F7F2`
+- Ink (navy): `#0B1F44`
+- Accent (champagne): `#C9B37E`, or `#7D6530` as text
+- Secondary text (slate): `#6B7280`
+- Type: Cormorant Garamond headings, Inter body
+
+`public/demos/` is synced and pinned, so `scripts/nexus-demos.mjs` restyles the built copy in `dist/demos/`.
+`npm run test:palette` checks the sources.
 
 ## Deployment
 

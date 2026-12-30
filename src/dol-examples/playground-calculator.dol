@@ -1,12 +1,11 @@
 // A Gen defines ontological structure
 gen Calculator {
-    calculator has value
-    calculator has history
-    calculator is stateful
+    value: i64
+    history: Vec<i64>
 }
 
 docs {
-    A Calculator gen stores a value and tracks history.
+    A Calculator gen stores a value and tracks history. It is stateful.
 }
 
 // Pure functions compile to WebAssembly

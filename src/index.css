@@ -7,27 +7,18 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
-    --bg-primary: #080808;
-    --bg-surface: #0f0f0c;
-    --text-primary: #f3ecd8;
-    --text-secondary: #d4cab0;
-    --text-muted: #9a907a;
-    --glow-green: #e8c25a;
-    --glow-purple: #b9a06c;
-    --glow-gold: #f4d77c;
-    --border-color: rgba(232, 194, 90, 0.22);
-}
-
-.light {
-    --bg-primary: #faf8f0;
-    --bg-surface: #ffffff;
-    --text-primary: #221d12;
-    --text-secondary: #4a4232;
-    --text-muted: #6b6353;
-    --glow-green: #7a6a32;
-    --glow-purple: #b9a06c;
-    --glow-gold: #7a6a32;
-    --border-color: rgba(122, 106, 50, 0.3);
+    --bg-primary: var(--nx-ground);
+    --bg-surface: var(--nx-panel);
+    --bg-hover: var(--nx-hover);
+    --text-primary: var(--nx-ink);
+    --text-secondary: var(--nx-tint);
+    --text-muted: var(--nx-slate);
+    --champagne: var(--nx-champagne);
+    /* Names kept from the old theme; all three are accents that must read as text. */
+    --glow-green: var(--nx-accent);
+    --glow-purple: var(--nx-tint);
+    --glow-gold: var(--nx-accent);
+    --border-color: var(--nx-rule);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -35,6 +26,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 html {
+    color-scheme: light;
     background-color: var(--bg-primary);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -44,7 +36,7 @@ html {
 body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: "Cormorant Garamond", "Iowan Old Style", Garamond, serif;
+    font-family: Inter, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
@@ -53,7 +45,7 @@ body {
 }
 
 ::selection {
-    background-color: rgba(232, 194, 90, 0.3);
+    background-color: rgb(var(--nx-champagne-rgb) / 0.4);
     color: var(--text-primary);
 }
 
@@ -138,141 +130,29 @@ a {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   LIGHT MODE OVERRIDES
+   HEADINGS AND FOCUS
    ═══════════════════════════════════════════════════════════════════ */
 
-.light .bg-\[\#080808\] {
-    background-color: var(--bg-primary);
+h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-variant-numeric: lining-nums;
+    font-weight: 600;
 }
 
-.light .bg-\[\#0c0c0a\] {
-    background-color: var(--bg-surface);
-}
+:focus-visible { outline: 2px solid var(--nx-ink); outline-offset: 2px; }
 
-.light .text-white {
-    color: var(--text-primary);
-}
-
-.light .text-white\/90 {
-    color: var(--text-secondary);
-}
-
-.light .text-white\/60,
-.light .text-white\/50,
-.light .text-white\/40 {
-    color: var(--text-muted);
-}
-
-.light .border-white\/10 {
-    border-color: var(--border-color);
-}
-
-.light .bg-white\/5 {
-    background-color: rgba(34, 29, 18, 0.05);
-}
-
-.light .bg-white\/10 {
-    background-color: rgba(34, 29, 18, 0.1);
-}
-
-/* Green text overrides for accessibility in light mode */
-.light .text-\[\#e8c25a\] {
-    color: var(--glow-green);
-}
-
-.light .text-\[\#e8c25a\]\/80 {
-    color: color-mix(in srgb, var(--glow-green) 80%, transparent);
-}
-
-.light .text-\[\#e8c25a\]\/60 {
-    color: color-mix(in srgb, var(--glow-green) 60%, transparent);
-}
-
-.light .border-\[\#e8c25a\]\/30 {
-    border-color: color-mix(in srgb, var(--glow-green) 30%, transparent);
-}
-
-.light .border-\[\#e8c25a\]\/50 {
-    border-color: color-mix(in srgb, var(--glow-green) 50%, transparent);
-}
-
-.light .bg-\[\#e8c25a\]\/10 {
-    background-color: color-mix(in srgb, var(--glow-green) 10%, transparent);
-}
-
-.light .bg-\[\#e8c25a\]\/20 {
-    background-color: color-mix(in srgb, var(--glow-green) 20%, transparent);
-}
-
-.light .hover\:bg-\[\#e8c25a\]\/20:hover {
-    background-color: color-mix(in srgb, var(--glow-green) 20%, transparent);
-}
-
-.light .hover\:border-\[\#e8c25a\]\/50:hover {
-    border-color: color-mix(in srgb, var(--glow-green) 50%, transparent);
-}
-
-.light .hover\:text-\[\#e8c25a\]\/80:hover {
-    color: color-mix(in srgb, var(--glow-green) 80%, transparent);
-}
-
-/* Hero title gradient override for light mode */
-.light .bg-gradient-to-b.from-white.to-white\/60 {
-    --tw-gradient-from: #221d12;
-    --tw-gradient-to: rgba(34, 29, 18, 0.7);
-    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-
-/* Link hover states for light mode */
-.light .hover\:text-white\/90:hover {
-    color: var(--text-primary);
-}
-
-.light .hover\:text-white\/80:hover {
-    color: var(--text-secondary);
-}
-
-.light .hover\:border-white\/30:hover {
-    border-color: var(--border-color);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   STATIC BACKGROUND ANIMATIONS (Mobile Fallback)
-   ═══════════════════════════════════════════════════════════════════ */
-
-@keyframes pulse-slow {
-    0%,
-    100% {
-        opacity: 0.5;
-        transform: scale(1);
-    }
-    50% {
-        opacity: 0.8;
-        transform: scale(1.1);
-    }
-}
-
-.animate-pulse-slow {
-    animation: pulse-slow 8s ease-in-out infinite;
-}
-
-.animation-delay-1000 {
-    animation-delay: 1s;
-}
-
-.animation-delay-2000 {
-    animation-delay: 2s;
-}
-
-/* Shamsa / sun medallion rotation: animation: spin 220s linear infinite; */
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
+/* Grid items may shrink, so wide content scrolls inside its box instead of widening the page on phones. */
+.grid > * { min-width: 0; }
 
 /* /demos runner badges */
-.demo-badge-pass { color: #9fd89f; border-color: rgba(127, 191, 127, 0.5); background: rgba(127, 191, 127, 0.1); }
-.demo-badge-fail { color: #f08a78; border-color: rgba(224, 108, 90, 0.6); background: rgba(224, 108, 90, 0.1); }
-.light .demo-badge-pass { color: #2f6b2f; border-color: rgba(47, 107, 47, 0.45); background: rgba(47, 107, 47, 0.08); }
-.light .demo-badge-fail { color: #a8321f; border-color: rgba(168, 50, 31, 0.5); background: rgba(168, 50, 31, 0.08); }
+.demo-badge-pass { color: var(--nx-ok); border-color: rgb(var(--nx-ok-rgb) / 0.45); background: rgb(var(--nx-ok-rgb) / 0.07); }
+.demo-badge-fail { color: var(--nx-err); border-color: rgb(var(--nx-err-rgb) / 0.45); background: rgb(var(--nx-err-rgb) / 0.07); }
+
+/* Slate and champagne ink are only legible on the ivory ground: darken them wherever a wash sits behind. */
+[class*="bg-[var(--bg-hover)]"],
+[class*="bg-[var(--border-color)]"],
+[class*="/5"],
+[class*="/10"] {
+    --text-muted: var(--nx-tint);
+    --glow-green: var(--nx-accent);
+}

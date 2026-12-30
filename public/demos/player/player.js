@@ -20,6 +20,7 @@ import { sha256, hex } from '../_shared/sha256.js';
 import { SpiritRun } from '../_shared/spirit-run.js';
 import { parseInspectorFrame, kindName, entityKey, fmtM, Q16, INSPECTOR, globalM } from '../_shared/inspector.js';
 import { Timeline, travelTo, missingTravelExports } from '../_shared/timeline.js';
+import { soundFor } from '../_shared/sound.js';
 import { parseProject, loadSession, projectPolicy, playHeadless, verdict, SessionPlayer } from './session.js';
 
 initSoul();
@@ -134,10 +135,37 @@ let cur = /** @type {any} */ (null);
 let travel = null;
 const timeline = new Timeline({ every: 120 });
 let travelMissing = /** @type {string[]} */ ([]);
+/** Records the run's tick on the timeline; a guest without the time-travel
+ * exports (a DOL-only world) has no timeline, as on the God's Eye page.
+ * @param {SpiritRun} r */
+const observe = (r) => { if (!missingTravelExports(r).length) timeline.observe(r); };
 /** @type {{name:string, done:boolean, tick:number, hash:string, verdict:{ok:boolean|null, detail:string}, error:string|null}|null} */
 let sessionResult = null;
 const activeRun = () => (travel ? travel.run : cur.run);
 const activeHost = () => (travel ? travel.host : cur.host);
+
+// ----- sound (RFC 0010) ---------------------------------------------------------
+// Live runs only: a session or time travel replays ticks faster than real
+// time, so its notes would be late or crowded. Audio starts on the first
+// click or key press on the canvas (browsers allow audio only after a gesture).
+/** @type {import('../_shared/sound.js').SoundHost | null} */
+let sound = null;
+/** @param {SpiritRun | null} r a fresh live run, before init(); null: silence */
+function attachSound(r) {
+  sound?.stop();
+  sound = null;
+  if (!r) { badge('sound-badge', 'idle', 'live runs only'); return; }
+  const { host, reason } = soundFor(r, project.capabilities.includes('world_sound'));
+  sound = host;
+  badge('sound-badge', 'idle', host ? 'click the world to hear it' : reason);
+}
+const startSound = () => {
+  if (!sound || sound.started) return;
+  sound.start();
+  badge('sound-badge', 'ok', 'on');
+};
+canvas.addEventListener('pointerdown', startSound);
+canvas.addEventListener('keydown', startSound);
 
 function applyCaps(/** @type {WorldHost} */ h) {
   if (project.capabilities.includes('world_render')) h.setPolicy('world.render', want_.renderDenied ? 'denied' : 'granted');
@@ -161,10 +189,11 @@ async function startLive() {
   const h = new WorldHost(projectPolicy(project.capabilities), defaultConfig({ clock: systemClock() }));
   const r = await SpiritRun.create(bytes, { host: h });
   swapIn(h, r, { name: 'live' });
+  attachSound(r);
   io.setHost(h);
   mode = 'live';
   const s = r.init();
-  timeline.observe(r);
+  observe(r);
   log(`live: init() -> ${statusName(s)} · system clock · browser input on`);
   canvas.focus();
 }
@@ -183,13 +212,14 @@ async function startSession(i) {
   const h = new WorldHost(projectPolicy(project.capabilities), defaultConfig({ clock }));
   const r = await SpiritRun.create(bytes, { host: h });
   swapIn(h, r, { clock, name: spec.name });
+  attachSound(null);
   io.setHost(sink);
   const s = r.init();
   cur.player = new SessionPlayer(r, clock, loaded);
   mode = 'session';
   pace.simUs = 0; pace.usedUs = 0; pace.owed = 0;
   sessionResult = null;
-  timeline.observe(r);
+  observe(r);
   badge('session-badge', 'idle', 'running');
   $('sess-info').textContent = `${spec.name} (${spec.from}, ${spec.kind}${spec.count ? ` ${spec.count}` : ''}) · ${cur.player.total} units`;
   $('sess-golden').textContent = spec.golden ? `${spec.golden.state_hash}${spec.golden.tick == null ? '' : ` @ tick ${spec.golden.tick}`}` : 'none';
@@ -377,7 +407,7 @@ function stepSession(/** @type {number} */ elapsedMs) {
     pace.owed -= n;
     if (n > 0) p.advance(n, true);
   }
-  timeline.observe(cur.run);
+  observe(cur.run);
   $('progress').style.width = `${p.total ? (100 * Math.min(p.done ? p.total : p.pos, p.total)) / p.total : 100}%`;
   if (p.done) finishSession();
 }
@@ -390,7 +420,7 @@ function loop(/** @type {number} */ now) {
   applyCaps(h);
   try {
     if (travel) travel.run.frame();
-    else if (mode === 'live') { cur.run.frame(); timeline.observe(cur.run); }
+    else if (mode === 'live') { cur.run.frame(); observe(cur.run); }
     else if (mode === 'session') stepSession(elapsed);
     else cur.run.frame(); // done: present only; the manual clock is still, so nothing ticks
   } catch (e) {

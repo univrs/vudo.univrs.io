@@ -15,14 +15,15 @@ export interface SharedHost {
   io: Mod; // browser-io.js: attachBrowserIO
   gpu: Mod; // gpu-common.js: cssColor
   inspector: Mod; // inspector.js: parseInspectorFrame, kindName
+  sound: Mod; // sound.js: soundFor, SoundHost (RFC 0010)
 }
 
 let shared: Promise<SharedHost> | null = null;
 
 export function loadSharedHost(): Promise<SharedHost> {
   shared ??= Promise.all(
-    ['vudo-host.js', 'spirit-run.js', 'browser-io.js', 'gpu-common.js', 'inspector.js'].map((f) => load(SHARED + f)),
-  ).then(([host, run, io, gpu, inspector]) => ({ host, run, io, gpu, inspector }));
+    ['vudo-host.js', 'spirit-run.js', 'browser-io.js', 'gpu-common.js', 'inspector.js', 'sound.js'].map((f) => load(SHARED + f)),
+  ).then(([host, run, io, gpu, inspector, sound]) => ({ host, run, io, gpu, inspector, sound }));
   return shared;
 }
 
@@ -44,6 +45,7 @@ export const loadWebGL2 = () => load(`${SHARED}gpu-webgl2.js`);
 export const KNOWN_CUBE_BUILDS: Record<string, string> = {
   '4756eb70bff874b5fddb3a47ceaca33016c3f0562e68b956cc1f421aa05564e1': 'univrs-dol cube.wasm before world_id_ptr (dol 420e819); vendored at univrs-vudo 9af1567',
   '9d7016e1d6e59f709ac7e0a4c3b591affa6f56a228d847e12e133c0ad47d016b': 'vudo new --template world at univrs-vudo 7035c8c; published as cube@0.1.0 (package 559d6935…), node run 2026-12-06 reached the golden',
+  '7959ff19b1b1d8c0ecbf76af08d7c25fc765027514c08f59e8327047e99b03f2': 'published as cube@0.1.1 (package 7f67e09b…); vudo run with the cube script reached the golden at univrs-vudo 8eebf0f (2026-12-26)',
 };
 export interface Conformance {
   id: string;

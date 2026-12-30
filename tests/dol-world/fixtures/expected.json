@@ -1,0 +1,16 @@
+{
+  "note": "Bytes `dol compile --deny-fallback worlds/apps/<file>` writes at dol_rev (three runs, one hash). Sources: each world's `path`, a copy of worlds/apps/<file> at that rev (the checklist is also the /play editor's example). A dol bump re-records them: copy the sources, compile with the dol CLI at the new rev, update the hashes.",
+  "dol_rev": "b5e6b86776703ddec37aa23253418ac5cd12ac2e",
+  "worlds": {
+    "principle_two.dol": {
+      "sha256": "364a0223884216f63bf69b9774b68faa1758e3857514f5a59995977881de39c4",
+      "bytes": 27633,
+      "path": "tests/dol-world/fixtures/principle_two.dol"
+    },
+    "checklist.dol": {
+      "sha256": "73ae47345eb1578231a77ccf42c672e542cc76bf6cbd10fdfa77a9e0f7b6cfc7",
+      "bytes": 22306,
+      "path": "src/play-examples/checklist.dol"
+    }
+  }
+}

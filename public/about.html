@@ -1,27 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The Sun Lion and the Mycelium — Univrs</title>
+  <meta name="theme-color" content="#F8F7F2">
 <meta name="description" content="An invitation to build a regenerative civilization — owned by its people, grown like a living network. The unifying manifesto of the Univrs ecosystem." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --void:#080808;
-    --soil:#120d07;
-    --umber:#241a0f;
-    --gold:#e8c25a;
-    --gold-bright:#f4d77c;
-    --amber:#b9a06c;
-    --ember:#7a6a32;
-    --spore:#f3ecd8;
-    --spore-dim:#9a907a;
-    --myc:#83a86a;
-    --thread:rgba(232,194,90,.20);
-    --line:rgba(232,194,90,.16);
+    --void:var(--nx-ground);
+    --soil:var(--nx-ground);
+    --umber:var(--nx-ground);
+    --gold:var(--nx-accent);
+    --gold-bright:var(--nx-ink);
+    --amber:var(--nx-accent);
+    --ember:var(--nx-accent);
+    --spore:var(--nx-ink);
+    --spore-dim:var(--nx-slate);
+    --myc:var(--nx-tint);
+    --thread:var(--nx-rule);
+    --line:var(--nx-rule);
     --maxw:1080px;
   }
 
@@ -30,40 +32,29 @@
   body{
     background:var(--void);
     color:var(--spore);
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-size:clamp(18px,1.15vw,21px);
+    font-family:Inter, system-ui, sans-serif;
+    font-size:17px;
     line-height:1.6;
     overflow-x:hidden;
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ── ambient 3d mycelial network canvas ── */
-  #mycelium{
-    position:fixed;
-    inset:0;
-    width:100%;
-    height:100%;
-    z-index:0;
-    display:block;
-  }
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(120% 90% at 50% 18%,transparent 38%,rgba(8,8,8,.55) 72%,rgba(8,8,8,.92) 100%);
-  }
-
+  /* 3D network of nodes and edges behind this page only */
+  #universe{position:fixed;inset:0;z-index:0;pointer-events:none}
   .wrap{position:relative;z-index:2}
 
   /* ── typography roles ── */
   .eyebrow{
-    font-family:"Space Mono",monospace;
+    font-family:Inter, system-ui, sans-serif;
     font-size:.72rem;
-    letter-spacing:.42em;
+    letter-spacing:.18em;
     text-transform:uppercase;
     color:var(--gold);
     font-weight:400;
   }
-  h1,h2,h3{font-family:"Cinzel",serif;font-weight:600;line-height:1.08;letter-spacing:.01em}
-  .serif-lead{font-family:"Cormorant Garamond",serif}
+  h1,h2,h3{font-family:'Cormorant Garamond', Georgia, serif;font-weight:600;line-height:1.08;letter-spacing:.01em}
+  h1,h2,h3,.num{font-variant-numeric:lining-nums}
+  .serif-lead{font-family:Inter, system-ui, sans-serif}
 
   /* ── HERO ── */
   header.hero{
@@ -87,24 +78,18 @@
     position:relative;
     transform:translateZ(80px);
     margin-bottom:2.4rem;
-    filter:drop-shadow(0 0 40px rgba(232,194,90,.35));
   }
   .medallion .shamsa{
     width:100%;height:100%;display:block;object-fit:contain;
-    animation:spin 220s linear infinite;
-    transform-origin:50% 50%;
   }
-  @keyframes spin{to{transform:rotate(360deg)}}
 
   .hero h1{
     font-size:clamp(2.3rem,6.2vw,4.6rem);
     transform:translateZ(46px);
-    background:linear-gradient(178deg,#fbe6b4 0%,var(--gold) 48%,var(--ember) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;
+    color:var(--spore);
     text-wrap:balance;
   }
-  .hero h1 .amp{display:block;font-size:.42em;color:var(--amber);-webkit-text-fill-color:var(--amber);font-weight:400;margin:.35em 0;letter-spacing:.3em}
+  .hero h1 .amp{display:block;font-size:.42em;color:var(--amber);font-weight:400;margin:.35em 0;letter-spacing:.3em}
   .hero .sub{
     transform:translateZ(28px);
     max-width:30ch;
@@ -121,11 +106,11 @@
     max-width:60ch;
   }
   .epigraph{font-size:.95rem;color:var(--spore-dim);font-style:italic;max-width:24ch}
-  .epigraph cite{display:block;font-style:normal;font-family:"Space Mono",monospace;font-size:.62rem;letter-spacing:.2em;color:var(--amber);margin-top:.5rem;text-transform:uppercase}
+  .epigraph cite{display:block;font-style:normal;font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.2em;color:var(--amber);margin-top:.5rem;text-transform:uppercase}
 
   .scrollcue{
-    margin-top:3.2rem;font-family:"Space Mono",monospace;font-size:.62rem;
-    letter-spacing:.36em;text-transform:uppercase;color:var(--spore-dim);
+    margin-top:3.2rem;font-family:Inter, system-ui, sans-serif;font-size:.75rem;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--spore-dim);
     display:flex;flex-direction:column;align-items:center;gap:.7rem;
   }
   .scrollcue .arrow{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:drop 2.4s ease-in-out infinite}
@@ -136,29 +121,30 @@
   .movement{
     padding:7rem 0;
     border-top:1px solid var(--line);
-    opacity:0;transform:translateY(46px) rotateX(7deg);
+    transform:translateY(24px);
     transform-origin:top center;
-    transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);
+    transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
   }
-  .movement.in{opacity:1;transform:none}
+  .movement.in{transform:none}
   .movement:first-of-type{border-top:none}
 
   .mhead{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:2rem;flex-wrap:wrap}
-  .numeral{font-family:"Cinzel",serif;font-size:1.05rem;color:var(--gold);letter-spacing:.2em;border:1px solid var(--line);border-radius:999px;padding:.35em .9em;line-height:1}
+  .numeral{font-family:Inter, system-ui, sans-serif;font-size:1.05rem;color:var(--gold);letter-spacing:.2em;border:1px solid var(--line);border-radius:999px;padding:.35em .9em;line-height:1}
   .movement h2{font-size:clamp(1.7rem,3.6vw,2.7rem);color:var(--spore)}
-  .movement h2 em{color:var(--gold);font-style:normal;-webkit-text-fill-color:initial}
+  .movement h2 em{color:var(--gold);font-style:normal}
 
-  .prose p{margin:1.1rem 0;max-width:64ch;color:#d4cab0}
+  .prose p{margin:1.1rem 0;max-width:64ch;color:var(--nx-ink)}
   .prose strong{color:var(--gold-bright);font-weight:600}
+  .prose a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
   .prose .quietlabel{color:var(--amber)}
 
   .pull{
-    font-family:"Cormorant Garamond",serif;
+    font-family:'Cormorant Garamond', Georgia, serif;
     font-style:italic;font-weight:500;
     font-size:clamp(1.5rem,3.4vw,2.2rem);
     line-height:1.32;
     color:var(--gold-bright);
-    border-left:2px solid var(--gold);
+    border-left:3px solid var(--nx-champagne);
     padding:.2em 0 .2em 1.4rem;
     margin:2.4rem 0;
     max-width:48ch;
@@ -169,7 +155,7 @@
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;margin-top:2.6rem;perspective:1200px}
   .card{
     position:relative;
-    background:linear-gradient(165deg,rgba(36,26,15,.75),rgba(12,9,6,.6));
+    background:var(--nx-panel);
     border:1px solid var(--line);
     border-radius:14px;
     padding:2rem 1.7rem;
@@ -178,15 +164,9 @@
     will-change:transform;
     overflow:hidden;
   }
-  .card::before{
-    content:"";position:absolute;inset:0;border-radius:14px;
-    background:radial-gradient(120% 80% at 50% 0%,rgba(232,194,90,.12),transparent 60%);
-    opacity:0;transition:opacity .35s ease;pointer-events:none;
-  }
-  .card:hover{border-color:rgba(232,194,90,.5);box-shadow:0 24px 50px -28px rgba(232,194,90,.4)}
-  .card:hover::before{opacity:1}
-  .card .flag{font-family:"Space Mono",monospace;font-size:.62rem;letter-spacing:.22em;color:var(--spore-dim);text-transform:uppercase;transform:translateZ(20px)}
-  .card .num{font-family:"Cinzel",serif;font-size:clamp(2.1rem,5vw,3rem);color:var(--gold);margin:.5rem 0 .1rem;transform:translateZ(38px);line-height:1}
+  .card:hover{border-color:rgb(var(--nx-champagne-rgb) / 0.5);}
+  .card .flag{font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.22em;color:var(--spore-dim);text-transform:uppercase;transform:translateZ(20px)}
+  .card .num{font-family:'Cormorant Garamond', Georgia, serif;font-weight:600;font-size:clamp(2.1rem,5vw,3rem);color:var(--gold);margin:.5rem 0 .1rem;transform:translateZ(38px);line-height:1}
   .card .name{font-size:1.25rem;color:var(--spore);font-weight:600;transform:translateZ(26px)}
   .card .desc{font-size:.95rem;color:var(--spore-dim);margin-top:.5rem;transform:translateZ(14px)}
 
@@ -203,9 +183,9 @@
   .layer{
     position:absolute;inset:0;margin:auto;width:220px;height:120px;
     border:1px solid var(--line);border-radius:10px;
-    background:rgba(20,14,8,.5);
+    background:var(--nx-panel);
     display:flex;align-items:center;justify-content:center;
-    font-family:"Space Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--spore-dim);
+    font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--spore-dim);
     backface-visibility:hidden;
     transition:transform .9s cubic-bezier(.2,.7,.2,1),border-color .4s,color .4s,box-shadow .4s;
   }
@@ -213,7 +193,7 @@
   .layer.l2{transform:translateZ(-20px)}
   .layer.l3{transform:translateZ(20px)}
   .layer.l4{transform:translateZ(60px)}
-  .layer.l5{transform:translateZ(108px);border-color:rgba(232,194,90,.65);color:var(--gold-bright);box-shadow:0 0 40px -6px rgba(232,194,90,.5);background:rgba(36,26,15,.8)}
+  .layer.l5{transform:translateZ(108px);border-color:rgb(var(--nx-champagne-rgb) / 0.65);color:var(--gold-bright);background:var(--nx-hover)}
   .layer.l6{transform:translateZ(150px);border-style:dashed;color:var(--myc)}
   .stage3d:hover .layer.l1{transform:translateZ(-96px)}
   .stage3d:hover .layer.l2{transform:translateZ(-34px)}
@@ -221,45 +201,44 @@
   .stage3d:hover .layer.l4{transform:translateZ(100px)}
   .stage3d:hover .layer.l5{transform:translateZ(168px)}
   .stage3d:hover .layer.l6{transform:translateZ(236px)}
-  .stack-legend p{margin:.7rem 0;font-size:1rem;color:#d4cab0;max-width:34ch}
-  .stack-legend .up{font-family:"Space Mono",monospace;font-size:.66rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+  .stack-legend p{margin:.7rem 0;font-size:1rem;color:var(--nx-ink);max-width:34ch}
+  .stack-legend .up{font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
 
   /* ── ethos grid ── */
   .ethos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;margin-top:2.6rem;perspective:1300px}
   .tenet{
-    background:linear-gradient(160deg,rgba(28,20,12,.6),rgba(10,8,5,.5));
+    background:var(--nx-panel);
     border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.4rem;
     transition:transform .35s ease,border-color .35s ease;
     transform-style:preserve-3d;will-change:transform;
   }
-  .tenet:hover{border-color:rgba(232,194,90,.45)}
-  .tenet .t-n{font-family:"Cinzel",serif;font-size:.85rem;color:var(--amber);letter-spacing:.18em;transform:translateZ(22px)}
+  .tenet:hover{border-color:rgb(var(--nx-champagne-rgb) / 0.45)}
+  .tenet .t-n{font-family:Inter, system-ui, sans-serif;font-size:.85rem;color:var(--amber);letter-spacing:.18em;transform:translateZ(22px)}
   .tenet h3{font-size:1.2rem;color:var(--gold-bright);margin:.5rem 0 .4rem;transform:translateZ(30px)}
   .tenet p{font-size:.96rem;color:var(--spore-dim);transform:translateZ(12px)}
 
   /* ── invitation / close ── */
   .invitation{text-align:center;padding:8rem 0 5rem}
   .invitation .big{
-    font-family:"Cinzel",serif;font-weight:600;
+    font-family:'Cormorant Garamond', Georgia, serif;font-weight:600;
     font-size:clamp(1.8rem,4.6vw,3.2rem);
-    background:linear-gradient(178deg,#fbe6b4,var(--gold) 55%,var(--ember));
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    color:var(--spore);
     line-height:1.16;text-wrap:balance;
   }
-  .invitation .reseau{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--myc);margin-top:2rem;font-size:1.3rem;letter-spacing:.05em}
-  .invitation p.lead{max-width:54ch;margin:2rem auto;color:#d4cab0}
+  .invitation .reseau{font-family:Inter, system-ui, sans-serif;font-style:italic;color:var(--myc);margin-top:2rem;font-size:1.3rem;letter-spacing:.05em}
+  .invitation p.lead{max-width:54ch;margin:2rem auto;color:var(--nx-ink)}
 
   .nodes{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:3rem}
   .nodes a{
-    font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:lowercase;
+    font-family:Inter, system-ui, sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:lowercase;
     color:var(--spore-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;
     padding:.55em 1.1em;transition:all .3s ease;
   }
-  .nodes a:hover{color:var(--void);background:var(--gold);border-color:var(--gold)}
+  .nodes a:hover{color:var(--nx-ground);background:var(--nx-ink);border-color:var(--nx-ink)}
 
-  footer{text-align:center;padding:3rem 1.5rem;border-top:1px solid var(--line);color:var(--spore-dim);font-family:"Space Mono",monospace;font-size:.68rem;letter-spacing:.14em}
+  footer{text-align:center;padding:3rem 1.5rem;border-top:1px solid var(--line);color:var(--spore-dim);font-family:Inter, system-ui, sans-serif;font-size:.75rem;letter-spacing:.14em}
 
-  a:focus-visible,.card:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+  a:focus-visible,.card:focus-visible{outline:2px solid var(--nx-ink);outline-offset:3px}
 
   /* ── responsive ── */
   @media(max-width:760px){
@@ -272,19 +251,18 @@
     .movement{opacity:1;transform:none;transition:none}
   }
 </style>
+    <link rel="stylesheet" href="/nexus-theme.css" />
+    <script src="/nexus-theme.js" data-auto></script>
 </head>
 <body>
-
-
-<canvas id="mycelium" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
+<canvas id="universe" aria-hidden="true"></canvas>
 
 <div class="wrap">
 <!-- ════ HERO ════ -->
 <header class="hero">
   <div class="hero-stage" id="heroStage">
     <div class="medallion" aria-hidden="true">
-      <img class="shamsa" src="/sunlion-medallion.webp"
+      <img class="shamsa" src="/assets/sunlion-navy.webp"
         alt="Shir-o-Khorshid — the Persian Sun Lion" width="210" height="210">
     </div>
 
@@ -386,7 +364,7 @@
   <section class="movement reveal">
     <div class="mhead"><span class="numeral">V</span><h2>Culture is not decoration. It is <em>sovereignty.</em></h2></div>
     <div class="prose">
-      <p>A civilization is not infrastructure alone. Humans live on stories, symbols, art, and the felt sense of being someone. So the ecosystem grows a second canopy: <strong>Shine</strong> recovers the Zoroastrian <em>Saoshyant</em> — in the oldest hymns not one coming savior but a common noun, spoken in the plural: <em>anyone who brings benefit</em>. <strong>VUDO</strong> turns creation into invocation. <strong>Tarot</strong> restores intuition as a way of knowing. <strong>Imagine</strong> insists creativity itself is infrastructure.</p>
+      <p>A civilization is not infrastructure alone. Humans live on stories, symbols, art, and the felt sense of being someone. So the ecosystem grows a second canopy: <strong><a href="https://shine.univrs.io">Shine</a></strong> recovers the Zoroastrian <em>Saoshyant</em> — in the oldest hymns not one coming savior but a common noun, used in both singular and plural: <em>anyone who brings benefit</em>. <strong>VUDO</strong> turns creation into invocation. <strong><a href="https://elixir.univrs.io">Elixir</a></strong> is the mind’s intuition for design — the house where ideas take a form that is beautiful and exact. <strong><a href="https://imagine.univrs.io">Imagine</a></strong> insists creativity itself is infrastructure.</p>
       <p>Together they say what technical projects forget: <strong>technological sovereignty without cultural sovereignty is incomplete.</strong> The Sun Lion — the Persian <em>Shir-o-Khorshid</em> — is the sigil of exactly this: strength in service of illumination.</p>
     </div>
   </section>
@@ -409,7 +387,7 @@
   <!-- INVITATION -->
   <section class="invitation reveal movement" style="border-top:none">
     <p class="eyebrow" style="display:block;margin-bottom:1.6rem">The Invitation</p>
-    <p class="big">The Saoshyant was always plural.<br/>Not the one who is coming —<br/>the many already here.</p>
+    <p class="big">Before it was one, the Saoshyant was many.<br/>Not the one who is coming —<br/>the many already here.</p>
     <p class="lead">You do not join by signing a card. You join the way a new strand joins a mycelial network: by connecting where you are, and moving something useful toward someone who needs it. Contribute a commit. Start a credit circle. Translate a page. Found a node. Make art that imagines the thing into being.</p>
     <p class="reseau">Le réseau est Bondieu — the network is you.</p>
 
@@ -421,7 +399,7 @@
       <a href="https://learn.univrs.io">learn</a>
       <a href="https://vudo.univrs.io">vudo</a>
       <a href="https://shine.univrs.io">shine</a>
-      <a href="https://tarot.univrs.io">tarot</a>
+      <a href="https://elixir.univrs.io">elixir</a>
       <a href="https://nexus.univrs.io">nexus</a>
       <a href="https://imagine.univrs.io">imagine</a>
       <a href="https://metalearn.org">metalearn</a>
@@ -436,21 +414,53 @@
 
 <script>
 (() => {
+  /* ───────── scroll reveal ───────── */
+  const io = new IntersectionObserver((ents)=>{
+    ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  }, {threshold:0.18});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ───────── count-up numbers ───────── */
+  const fmt = n => n>=1000 ? Math.round(n).toLocaleString() : Math.round(n);
+  const cio = new IntersectionObserver((ents)=>{
+    ents.forEach(en=>{
+      if(!en.isIntersecting) return;
+      const el=en.target, to=+el.dataset.to, pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
+      const dur=1400, t0=performance.now();
+      const step=now=>{
+        const p=Math.min((now-t0)/dur,1), e=1-Math.pow(1-p,3);
+        el.textContent = pre+fmt(to*e)+suf;
+        if(p<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step); cio.unobserve(el);
+    });
+  }, {threshold:0.6});
+  document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+})();
+
+/* universe:start */
+(() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ───────── 3D mycelial network on canvas ───────── */
-  const canvas = document.getElementById('mycelium');
+  /* ───────── 3D network on canvas ───────── */
+  const canvas = document.getElementById('universe');
   const ctx = canvas.getContext('2d');
-  let W, H, DPR, cx, cy, R;
+  let wide, W, H, DPR, cx, cy, R;
   let nodes = [], edges = [], particles = [];
+  let line, gold, ink;                              // theme colours as "r g b"
+  function colours(){
+    const css = getComputedStyle(document.documentElement);
+    [line, gold, ink] = ['--nx-tint-rgb','--nx-champagne-rgb','--nx-ink-rgb'].map(k=>css.getPropertyValue(k).trim());
+  }
 
   function resize(){
     DPR = Math.min(window.devicePixelRatio || 1, 2);
+    wide = innerWidth;                              // phones resize as the address bar hides: ignore height-only changes
     W = canvas.width = innerWidth * DPR;
     H = canvas.height = innerHeight * DPR;
     canvas.style.width = innerWidth + 'px';
     canvas.style.height = innerHeight + 'px';
-    cx = W/2; cy = H*0.36; R = Math.min(W,H)*0.42;
+    cx = W/2; cy = H*0.46; R = Math.min(W,H)*0.85; // wide enough to surround the title
   }
 
   function build(){
@@ -510,6 +520,8 @@
     ax += 0.0016; ay += (tay - ay)*0.05; const bx = -0.5 + (tax)*0.4 + Math.sin(t*0.4)*0.05;
     const ca=Math.cos(ax+ay), sa=Math.sin(ax+ay), cb=Math.cos(bx), sb=Math.sin(bx);
     ctx.clearRect(0,0,W,H);
+    // step back behind the long text once the opening has scrolled past
+    ctx.globalAlpha = Math.max(0.35, 1 - scrollY/innerHeight*0.65);
 
     const pr = nodes.map(n=>project(n,ca,sa,cb,sb));
 
@@ -518,27 +530,19 @@
     for(const e of edges){
       const A=pr[e.a], B=pr[e.b];
       const depth = (A.scale+B.scale)/2;
-      ctx.strokeStyle = `rgba(232,194,90,${0.05+depth*0.10})`;
+      ctx.strokeStyle = `rgb(${line} / ${0.12+depth*0.28})`;
       ctx.beginPath(); ctx.moveTo(A.sx,A.sy); ctx.lineTo(B.sx,B.sy); ctx.stroke();
     }
     // nodes (spores)
     for(let i=0;i<nodes.length;i++){
       const p=pr[i], n=nodes[i];
       const glow = 0.5+0.5*Math.sin(t*2+n.pulse);
-      const rad = (1.1+glow*1.4)*p.scale*DPR;
+      const rad = (2.3+glow*1.6)*p.scale*DPR;
       const bright = 0.25 + (1-n.need)*0.5;
       ctx.beginPath();
-      ctx.fillStyle=`rgba(244,215,124,${bright*p.scale})`;
+      ctx.fillStyle=`rgb(${i%3 ? gold : ink} / ${Math.min(1,(bright+0.25)*p.scale)})`;
       ctx.arc(p.sx,p.sy,rad,0,7); ctx.fill();
     }
-    // luminous sun core at centre
-    const coreR = R*0.5;
-    const grd = ctx.createRadialGradient(cx,cy,0,cx,cy,coreR);
-    grd.addColorStop(0,'rgba(255,244,214,0.16)');
-    grd.addColorStop(0.4,'rgba(232,194,90,0.06)');
-    grd.addColorStop(1,'rgba(232,194,90,0)');
-    ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(cx,cy,coreR,0,7); ctx.fill();
-
     // nutrient particles flowing toward needier nodes
     for(const part of particles){
       part.t += part.spd;
@@ -547,11 +551,11 @@
       const x=A.sx+(B.sx-A.sx)*part.t, y=A.sy+(B.sy-A.sy)*part.t;
       const sc=A.scale+(B.scale-A.scale)*part.t;
       ctx.beginPath();
-      ctx.fillStyle=`rgba(255,238,190,${0.9*sc})`;
+      ctx.fillStyle=`rgb(${ink} / ${0.7*sc})`;
       ctx.arc(x,y,2.0*sc*DPR,0,7); ctx.fill();
     }
 
-    if(!reduce) requestAnimationFrame(frame);
+    if (!reduce) requestAnimationFrame(frame);
   }
 
   // pointer tilt for the whole network
@@ -560,8 +564,9 @@
     tay = (e.clientY/innerHeight - 0.5)*0.6;
   }, {passive:true});
 
-  function init(){ resize(); build(); if(reduce){frame();} else {requestAnimationFrame(frame);} }
-  let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{resize();build();},200);});
+  function init(){ colours(); resize(); build(); if(reduce){frame();} else {requestAnimationFrame(frame);} }
+  let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ if(innerWidth===wide) return; resize();build(); if(reduce) frame(); },200);});
+  document.addEventListener('nx-theme',()=>{ colours(); if(reduce) frame(); });
   init();
 
   /* ───────── hero 3D parallax ───────── */
@@ -575,29 +580,6 @@
     }, {passive:true});
   }
 
-  /* ───────── scroll reveal ───────── */
-  const io = new IntersectionObserver((ents)=>{
-    ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
-  }, {threshold:0.18});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-  /* ───────── count-up numbers ───────── */
-  const fmt = n => n>=1000 ? Math.round(n).toLocaleString() : Math.round(n);
-  const cio = new IntersectionObserver((ents)=>{
-    ents.forEach(en=>{
-      if(!en.isIntersecting) return;
-      const el=en.target, to=+el.dataset.to, pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
-      const dur=1400, t0=performance.now();
-      const step=now=>{
-        const p=Math.min((now-t0)/dur,1), e=1-Math.pow(1-p,3);
-        el.textContent = pre+fmt(to*e)+suf;
-        if(p<1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step); cio.unobserve(el);
-    });
-  }, {threshold:0.6});
-  document.querySelectorAll('.count').forEach(el=>cio.observe(el));
-
   /* ───────── 3D tilt on cards / tenets ───────── */
   if(fine && !reduce){
     document.querySelectorAll('.tilt').forEach(card=>{
@@ -610,6 +592,7 @@
     });
   }
 })();
+/* universe:end */
 </script>
 </body>
 </html>

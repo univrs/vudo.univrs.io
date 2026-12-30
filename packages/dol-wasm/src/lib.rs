@@ -13,7 +13,7 @@
 //! maintaining a separate parser implementation.
 
 use metadol::{
-    ast::{Declaration, DolFile, Quantifier, Statement, Visibility},
+    ast::{Declaration, DolFile, Statement, Visibility},
     parse_and_validate, parse_file, parse_file_all,
     wasm::WasmCompiler,
     ParseError,
@@ -110,6 +110,29 @@ pub enum AstNode {
         const_type: Option<String>,
         line: usize,
     },
+    /// A role: who may act (RFC 0007 §4)
+    Role {
+        name: String,
+        param: String,
+        exegesis: String,
+        line: usize,
+    },
+    /// An action: an entry point norms govern (RFC 0007 §4)
+    Action {
+        name: String,
+        params: Vec<ParamNode>,
+        line: usize,
+    },
+    /// A norm: permit, prohibit or oblige a role to take an action (RFC 0008 §4)
+    Norm {
+        name: String,
+        modality: String,
+        role: String,
+        action: String,
+        overrides: Vec<String>,
+        exegesis: String,
+        line: usize,
+    },
 }
 
 /// Statement node for browser consumption
@@ -117,10 +140,7 @@ pub enum AstNode {
 #[serde(tag = "kind")]
 pub enum StatementNode {
     /// Property possession: subject has property
-    Has {
-        subject: String,
-        property: String,
-    },
+    Has { subject: String, property: String },
     /// Typed field declaration: has field: Type
     HasField {
         name: String,
@@ -128,52 +148,28 @@ pub enum StatementNode {
         default_value: Option<String>,
     },
     /// State or behavior: subject is state
-    Is {
-        subject: String,
-        state: String,
-    },
+    Is { subject: String, state: String },
     /// Origin relationship: subject derives from origin
-    DerivesFrom {
-        subject: String,
-        origin: String,
-    },
+    DerivesFrom { subject: String, origin: String },
     /// Dependency: subject requires requirement
     Requires {
         subject: String,
         requirement: String,
     },
     /// Composition: uses reference
-    Uses {
-        reference: String,
-    },
+    Uses { reference: String },
     /// Event production: action emits event
-    Emits {
-        action: String,
-        event: String,
-    },
+    Emits { action: String, event: String },
     /// Equivalence constraint: subject matches target
-    Matches {
-        subject: String,
-        target: String,
-    },
+    Matches { subject: String, target: String },
     /// Negative constraint: subject never action
-    Never {
-        subject: String,
-        action: String,
-    },
+    Never { subject: String, action: String },
     /// Quantified statement: each/all subject predicate
-    Quantified {
-        quantifier: String,
-        phrase: String,
-    },
+    Quantified { quantifier: String, phrase: String },
     /// Nested function
-    Function {
-        name: String,
-    },
+    Function { name: String },
     /// Other statement types
-    Other {
-        description: String,
-    },
+    Other { description: String },
 }
 
 /// Requirement node for system dependencies
@@ -225,68 +221,13 @@ fn visibility_to_string(vis: &Visibility) -> String {
 /// Convert metadol Statement to browser-friendly StatementNode
 fn convert_statement(stmt: &Statement) -> StatementNode {
     match stmt {
-        Statement::Has {
-            subject,
-            property,
-            ..
-        } => StatementNode::Has {
-            subject: subject.clone(),
-            property: property.clone(),
-        },
         Statement::HasField(field) => StatementNode::HasField {
             name: field.name.clone(),
             field_type: format!("{:?}", field.type_),
             default_value: field.default.as_ref().map(|v| format!("{:?}", v)),
         },
-        Statement::Is {
-            subject, state, ..
-        } => StatementNode::Is {
-            subject: subject.clone(),
-            state: state.clone(),
-        },
-        Statement::DerivesFrom {
-            subject, origin, ..
-        } => StatementNode::DerivesFrom {
-            subject: subject.clone(),
-            origin: origin.clone(),
-        },
-        Statement::Requires {
-            subject,
-            requirement,
-            ..
-        } => StatementNode::Requires {
-            subject: subject.clone(),
-            requirement: requirement.clone(),
-        },
         Statement::Uses { reference, .. } => StatementNode::Uses {
             reference: reference.clone(),
-        },
-        Statement::Emits { action, event, .. } => StatementNode::Emits {
-            action: action.clone(),
-            event: event.clone(),
-        },
-        Statement::Matches {
-            subject, target, ..
-        } => StatementNode::Matches {
-            subject: subject.clone(),
-            target: target.clone(),
-        },
-        Statement::Never {
-            subject, action, ..
-        } => StatementNode::Never {
-            subject: subject.clone(),
-            action: action.clone(),
-        },
-        Statement::Quantified {
-            quantifier,
-            phrase,
-            ..
-        } => StatementNode::Quantified {
-            quantifier: match quantifier {
-                Quantifier::Each => "each".to_string(),
-                Quantifier::All => "all".to_string(),
-            },
-            phrase: phrase.clone(),
         },
         Statement::Function(func) => StatementNode::Function {
             name: func.name.clone(),
@@ -319,11 +260,8 @@ fn convert_declaration(decl: &Declaration) -> AstNode {
         Declaration::Constraint(constraint) => AstNode::Constraint {
             name: constraint.name.clone(),
             visibility: visibility_to_string(&constraint.visibility),
-            statements: constraint
-                .statements
-                .iter()
-                .map(convert_statement)
-                .collect(),
+            // Since dol 0.9 a rule holds only `holds { }` checks, no statements.
+            statements: Vec::new(),
             exegesis: constraint.exegesis.clone(),
             line: constraint.span.line,
         },
@@ -389,6 +327,58 @@ fn convert_declaration(decl: &Declaration) -> AstNode {
             const_type: var.type_ann.as_ref().map(|t| format!("{:?}", t)),
             line: var.span.line,
         },
+        Declaration::Role(role) => AstNode::Role {
+            name: role.name.clone(),
+            param: role.param.clone(),
+            exegesis: role.exegesis.clone(),
+            line: role.span.line,
+        },
+        Declaration::Action(func) => AstNode::Action {
+            name: func.name.clone(),
+            params: func
+                .params
+                .iter()
+                .map(|p| ParamNode {
+                    name: p.name.clone(),
+                    param_type: format!("{:?}", p.type_ann),
+                })
+                .collect(),
+            line: func.span.line,
+        },
+        Declaration::Norm(norm) => {
+            let spirit = "spirit".to_string();
+            let (modality, role, action) = match &norm.clause {
+                metadol::ast::NormClause::Deontic {
+                    modality,
+                    role,
+                    action,
+                    ..
+                } => (
+                    match modality {
+                        metadol::ast::Modality::Permit => "permit",
+                        metadol::ast::Modality::Prohibit => "prohibit",
+                    },
+                    role,
+                    action.action.clone(),
+                ),
+                metadol::ast::NormClause::Oblige { role, required, .. } => {
+                    ("oblige", role, required.action.clone())
+                }
+                // `permit spirit to use <family>, …`: the host capability manifest.
+                metadol::ast::NormClause::Host { families, .. } => {
+                    ("permit", &spirit, format!("use {}", families.join(", ")))
+                }
+            };
+            AstNode::Norm {
+                name: norm.name.clone(),
+                modality: modality.to_string(),
+                role: role.clone(),
+                action,
+                overrides: norm.overrides.clone(),
+                exegesis: norm.exegesis.clone(),
+                line: norm.span.line,
+            }
+        }
     }
 }
 
@@ -430,8 +420,10 @@ pub fn compile_dol(source: &str) -> Result<JsValue, JsValue> {
                     AstNode::Trait { .. } => trait_count += 1,
                     AstNode::Constraint { .. } => constraint_count += 1,
                     AstNode::System { .. } => system_count += 1,
-                    AstNode::Function { .. } | AstNode::Const { .. } => function_count += 1,
-                    AstNode::Evolution { .. } => {}
+                    AstNode::Function { .. } | AstNode::Const { .. } | AstNode::Action { .. } => {
+                        function_count += 1
+                    }
+                    AstNode::Evolution { .. } | AstNode::Role { .. } | AstNode::Norm { .. } => {}
                 }
             }
 
@@ -562,7 +554,7 @@ pub fn get_version() -> String {
 }
 
 /// Get the version of the DOL compiler (the `dol` crate, lib `metadol`)
-/// compiled into this module, e.g. `"0.8.3"`.
+/// compiled into this module (the `dol` version in Cargo.lock).
 #[wasm_bindgen]
 pub fn dol_version() -> String {
     env!("DOL_VERSION").to_string()
@@ -768,6 +760,69 @@ pub fn compile_to_wasm_bytes(source: &str) -> Result<Vec<u8>, JsValue> {
     compiler
         .compile_file(&dol_file)
         .map_err(|err| JsValue::from_str(&format!("WASM compilation error: {}", err)))
+}
+
+/// Result of compiling a DOL world with [`compile_world`].
+#[derive(Serialize)]
+pub struct WorldCompileResult {
+    pub success: bool,
+    /// The module, as `dol compile` writes it.
+    pub bytecode: Option<Vec<u8>>,
+    pub error: Option<String>,
+    /// The compiler's warnings (`dol compile` prints them).
+    pub warnings: Vec<String>,
+    /// Functions compiled by the old AST emitter; `dol compile
+    /// --deny-fallback` refuses a module with any.
+    pub fallbacks: Vec<String>,
+}
+
+/// Compile a DOL world the way `dol compile` does (no `-O`), resolving its
+/// `use` declarations (ADR-015) from `modules`: a JS object of library
+/// sources keyed by path (`ui/text.dol`), such as `public/wasm/dol-lib.json`
+/// `files`, which build.sh takes from `worlds/lib` at the pinned dol rev.
+/// `name` is the file name errors are reported against.
+#[wasm_bindgen]
+pub fn compile_world(name: &str, source: &str, modules: JsValue) -> Result<JsValue, JsValue> {
+    let modules: std::collections::HashMap<String, String> =
+        serde_wasm_bindgen::from_value(modules)
+            .map_err(|e| JsValue::from_str(&format!("modules: {e}")))?;
+    let result = match metadol::wasm::modules::resolve_source(name, source, &modules) {
+        Err(e) => WorldCompileResult {
+            success: false,
+            bytecode: None,
+            error: Some(e.message),
+            warnings: Vec::new(),
+            fallbacks: Vec::new(),
+        },
+        Ok(file) => {
+            let mut compiler = WasmCompiler::new();
+            let out = compiler.compile_file(&file);
+            let warnings = compiler.warnings().to_vec();
+            let fallbacks = compiler
+                .ast_fallbacks()
+                .iter()
+                .map(|(name, reason)| format!("{name}: {reason}"))
+                .collect();
+            match out {
+                Ok(bytes) => WorldCompileResult {
+                    success: true,
+                    bytecode: Some(bytes),
+                    error: None,
+                    warnings,
+                    fallbacks,
+                },
+                Err(e) => WorldCompileResult {
+                    success: false,
+                    bytecode: None,
+                    error: Some(e.message),
+                    warnings,
+                    fallbacks,
+                },
+            }
+        }
+    };
+    serde_wasm_bindgen::to_value(&result)
+        .map_err(|e| JsValue::from_str(&format!("Serialization error: {}", e)))
 }
 
 #[cfg(test)]

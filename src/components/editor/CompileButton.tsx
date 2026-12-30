@@ -29,7 +29,7 @@ export function CompileButton({
         transition-all duration-300 min-w-[140px]
         ${
           isDisabled
-            ? "bg-[var(--glow-green)]/10 text-[var(--glow-green)]/40 border border-[var(--glow-green)]/20 cursor-not-allowed"
+            ? "bg-[var(--glow-green)]/10 text-[var(--glow-green)] border border-[var(--glow-green)]/20 cursor-not-allowed"
             : "bg-[var(--glow-green)]/20 text-[var(--glow-green)] border border-[var(--glow-green)]/50 hover:bg-[var(--glow-green)]/30 hover:border-[var(--glow-green)]/70"
         }
       `}

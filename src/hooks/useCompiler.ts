@@ -12,7 +12,7 @@ export interface CompileResult {
 /** Whether the in-browser DOL compiler (public/wasm/dol_wasm*) loaded. */
 export type CompilerState = 'loading' | 'loaded' | 'unavailable';
 
-/** Label naming the loaded DOL compiler, e.g. "DOL 0.8.3 (browser build)". */
+/** Label naming the loaded DOL compiler, e.g. "DOL x.y.z (browser build)". */
 export function compilerLabel(state: CompilerState, dolVersion: string | null): string {
   if (state === 'loading') return 'Loading DOL compiler…';
   if (state === 'unavailable') return 'DOL compiler not loaded';
