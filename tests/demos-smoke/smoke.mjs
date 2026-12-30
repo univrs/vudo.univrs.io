@@ -166,8 +166,10 @@ try {
       }
       if (!html.includes(`href="/play/${ROOM_AUTHOR}/orrery_choir@0.1.0"`)) throw new Error('/demos has no card playing orrery_choir from nexus');
       if (!html.includes('href="https://github.com/univrs/dol/blob/821ac81a/worlds/apps/orrery_choir.dol"')) throw new Error('/demos has no Read the DOL link for orrery_choir');
+      if (!html.includes(`href="/play/${ROOM_AUTHOR}/principle_two@0.1.0"`)) throw new Error('/demos has no card playing principle_two from nexus');
+      if (!html.includes('href="https://github.com/univrs/dol/blob/15d66c48/worlds/apps/principle_two.dol"')) throw new Error('/demos has no Read the DOL link for principle_two');
       if (/href="\/demos\/(principle-|orrery-choir)/.test(html)) throw new Error('/demos links a static principle page');
-      if ((await page.$$('[data-testid="demo-source"]')).length !== 3) throw new Error('expected 3 Read the DOL links');
+      if ((await page.$$('[data-testid="demo-source"]')).length !== 4) throw new Error('expected 4 Read the DOL links');
       const badges = await page.$$eval('main a span.uppercase', (s) => s.map((x) => x.textContent?.trim()));
       if (badges.includes('fail')) throw new Error('a demo badge reads fail');
       if (badges.includes('...')) throw new Error('a demo badge never resolved');

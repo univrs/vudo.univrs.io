@@ -110,8 +110,14 @@ const room = (
 export const ROOMS: Demo[] = [
   room(0, 'principle-zero', 'Principle 0', 'The only constant is natural change. One object: a thing from the front, and that thing over time from the side. Turn the room and see it.', 'zero_change.dol'),
   room(1, 'principle-one', 'Principle 1', 'A form holds while everything in it changes: sixty-four lights on the Lorenz attractor, one form that holds.', 'one_principe_lorenz.dol'),
+  // Principle 2 (univrs/vudo#75), built from univrs/dol 15d66c48: restores
+  // from a snapshot, so its runs can be recorded in segments.
+  room(2, 'principle-two', 'Principle 2', 'Meaning manifests where life, being and change meet: four lights orbit a sun at simple ratios, each sounding a note as it crosses the top. Change its mood or retune it with the buttons in the view.', 'principle_two.dol', {
+    source: 'https://github.com/univrs/dol/blob/15d66c48/worlds/apps/principle_two.dol',
+    tags: ['world', 'dol', 'principle', 'sound', 'music'],
+  }),
   // Principle 2's second room (univrs/vudo#74), built from univrs/dol 821ac81a.
-  room(2, 'orrery-choir', 'Principle 2 · The Orrery Choir', 'Meaning manifests where life, being and change meet: bodies in four sections orbit a sun in 3D, each sounding a note and a light as it passes the front. Play it with the keys under the view.', 'orrery_choir.dol', {
+  room(3, 'orrery-choir', 'Principle 2 · The Orrery Choir', 'Meaning manifests where life, being and change meet: bodies in four sections orbit a sun in 3D, each sounding a note and a light as it passes the front. Play it with the keys under the view.', 'orrery_choir.dol', {
     source: 'https://github.com/univrs/dol/blob/821ac81a/worlds/apps/orrery_choir.dol',
     tags: ['world', 'dol', 'principle', 'sound', 'music', '3d'],
   }),
