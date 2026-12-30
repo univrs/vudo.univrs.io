@@ -48,5 +48,15 @@
     "note": "the real signed package (univrs author key) from univrs/vudo 843016a demos/orrery-choir: declares world_sound; acts are key presses",
     "package_sha256": "b04d860015d5e1e54d621d6d2b42841da442b05cc31455dfd054f6ef0fab5d64",
     "wasm_sha256": "528042fd35b0094ca220ae5d265cfee1004b246b1185b328701e4134ab4c34f0"
+  },
+  {
+    "abi": "vudo_world_v1",
+    "content_hash": "d9a4b1c6b796d758b85f2493f3126ca06e5da0abda381baa532f677db5483c26",
+    "content_hash_kind": "v2",
+    "file": "world-principle-two.package.json",
+    "name": "126a7b4e7c4594d3d50068dabf8448e53b7c2076ba6dd114fcd06892ea0b948c/principle_two@0.1.0",
+    "note": "the real signed package (univrs author key) from univrs/vudo#75 demos/principle-two, dol 15d66c48: declares world_sound; acts are clicks on buttons drawn in the view",
+    "package_sha256": "7da57cccc72e4bf5c5cd9443795b926de74f1f5067a44cd995902c83b4c7d30c",
+    "wasm_sha256": "58c13a1c3fd22c08aa7d37399d2ae6ecb94e665b8220fa47a99ac023a17719a9"
   }
 ]

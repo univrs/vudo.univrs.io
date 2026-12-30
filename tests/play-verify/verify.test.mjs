@@ -186,18 +186,18 @@ test('spiritName lowercases the author like the node', () => {
   assert.equal(spiritName(m), `${'ab'.repeat(32)}/x@1.2.3-a+b`);
 });
 
-// The Orrery Choir as published on nexus (univrs/vudo#74): it declares
-// world_sound, the capability spirit_runtime appended after world_network.
-// A verifier without it refused the package as malformed.
-const CHOIR = expected.find((p) => p.file === 'world-principle-orrery-choir.package.json');
-for (const impl of IMPLS) {
-  test(`[${impl}] a world declaring world_sound verifies`, async () => {
-    const v = await verifyPackage(new Uint8Array(read(CHOIR.file)), { expectHash: CHOIR.package_sha256, expectName: CHOIR.name, ed25519: impl });
+// The Orrery Choir and Principle 2 as published on nexus (univrs/vudo#74,
+// #75): they declare world_sound, the capability spirit_runtime appended
+// after world_network. A verifier without it refused them as malformed.
+const SOUND_ROOMS = ['world-principle-orrery-choir.package.json', 'world-principle-two.package.json'];
+for (const ROOM of SOUND_ROOMS.map((f) => expected.find((p) => p.file === f))) for (const impl of IMPLS) {
+  test(`[${impl}] ${ROOM.name.split('/')[1]} declares world_sound and verifies`, async () => {
+    const v = await verifyPackage(new Uint8Array(read(ROOM.file)), { expectHash: ROOM.package_sha256, expectName: ROOM.name, ed25519: impl });
     assert.deepEqual(v.checks.filter((c) => !c.ok).map((c) => `${c.id}: ${c.detail}`), []);
     assert.equal(v.verified, true);
     assert.equal(v.world, true);
-    assert.equal(v.contentHash, CHOIR.content_hash);
-    assert.equal(v.wasmSha256, CHOIR.wasm_sha256);
+    assert.equal(v.contentHash, ROOM.content_hash);
+    assert.equal(v.wasmSha256, ROOM.wasm_sha256);
     assert.ok(v.manifest.capabilities.includes('world_sound'));
   });
 }
